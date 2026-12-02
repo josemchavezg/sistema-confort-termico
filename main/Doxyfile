@@ -1,0 +1,28 @@
+# Configuración de Doxygen para el proyecto.
+# Uso: desde la carpeta main/ ejecutar  doxygen Doxyfile
+
+PROJECT_NAME           = "Sistema de Confort Térmico con Control de Acceso"
+PROJECT_BRIEF          = "Arduino Mega 2560 - Arquitectura Computacional, Universidad del Cauca"
+OUTPUT_DIRECTORY       = ../docs
+OUTPUT_LANGUAGE        = Spanish
+
+INPUT                  = .
+INPUT_ENCODING         = UTF-8
+FILE_PATTERNS          = *.ino *.h *.cpp
+EXTENSION_MAPPING      = ino=C++
+RECURSIVE              = NO
+IMAGE_PATH             = ../diagramas
+
+EXTRACT_ALL            = YES
+EXTRACT_STATIC         = YES
+JAVADOC_AUTOBRIEF      = YES
+SOURCE_BROWSER         = YES
+
+GENERATE_HTML          = YES
+HTML_OUTPUT            = html
+GENERATE_LATEX         = NO
+
+# Gráficos de llamadas (requiere Graphviz instalado)
+HAVE_DOT               = YES
+CALL_GRAPH             = YES
+CALLER_GRAPH           = YES

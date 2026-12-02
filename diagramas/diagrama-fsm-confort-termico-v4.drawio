@@ -1,0 +1,114 @@
+<?xml version="1.0" ?>
+<mxfile host="Electron" agent="Mozilla/5.0" version="21.6.8" type="device">
+  <diagram id="fsm_rubrica_completa" name="FSM Confort Termico Rubrica Completa">
+    <mxGraphModel dx="1600" dy="1200" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1200" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="title" value="&lt;b&gt;MÁQUINA DE ESTADOS FINITOS (FSM) - SISTEMA DE CONFORT TÉRMICO Y CONTROL DE ACCESO&lt;/b&gt;&lt;br&gt;Cumplimiento 100% Rúbrica y Aclaraciones (StateMachineLib &amp; AsyncTaskLib)" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=16;fontStyle=1;fontColor=#0D47A1;" vertex="1" parent="1">
+          <mxGeometry x="50" y="20" width="1400" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="st0" value="&lt;b&gt;ST_INICIO
+(Estado 0)&lt;/b&gt;&lt;br&gt;&lt;font size=&quot;1&quot;&gt;Reposo / Espera
+LCD: Ingrese RFID&lt;/font&gt;" style="ellipse;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontStyle=1;fontSize=11;fillColor=#E8F5E9;strokeColor=#2E7D32;fontColor=#1B5E20;strokeWidth=2;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="100" y="300" width="160" height="110" as="geometry"/>
+        </mxCell>
+        <mxCell id="st1" value="&lt;b&gt;ST_LECTURA_RFID
+(Estado 1)&lt;/b&gt;&lt;br&gt;&lt;font size=&quot;1&quot;&gt;Busca UID en EEPROM
+(3 Usuarios)&lt;/font&gt;" style="ellipse;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontStyle=1;fontSize=11;fillColor=#E3F2FD;strokeColor=#1565C0;fontColor=#0D47A1;strokeWidth=2;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="350" y="150" width="160" height="110" as="geometry"/>
+        </mxCell>
+        <mxCell id="st2" value="&lt;b&gt;ST_VALIDAR_CLAVE
+(Estado 2)&lt;/b&gt;&lt;br&gt;&lt;font size=&quot;1&quot;&gt;Lee Keypad 4x4
+Enmascara (*)&lt;/font&gt;" style="ellipse;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontStyle=1;fontSize=11;fillColor=#E1F5FE;strokeColor=#0288D1;fontColor=#01579B;strokeWidth=2;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="650" y="150" width="160" height="110" as="geometry"/>
+        </mxCell>
+        <mxCell id="st3" value="&lt;b&gt;ST_CARGAR_PERFIL
+(Estado 3)&lt;/b&gt;&lt;br&gt;&lt;font size=&quot;1&quot;&gt;Carga Confort PMV
+del Usuario X&lt;/font&gt;" style="ellipse;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontStyle=1;fontSize=11;fillColor=#F3E5F5;strokeColor=#7B1FA2;fontColor=#4A148C;strokeWidth=2;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="950" y="150" width="160" height="110" as="geometry"/>
+        </mxCell>
+        <mxCell id="st4" value="&lt;b&gt;ST_AUTORIZADO
+(Estado 4)&lt;/b&gt;&lt;br&gt;&lt;font size=&quot;1&quot;&gt;Servo 90° | LED Verde
+Buzzer OK&lt;/font&gt;" style="ellipse;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontStyle=1;fontSize=11;fillColor=#C8E6C9;strokeColor=#388E3C;fontColor=#1B5E20;strokeWidth=2;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="1250" y="300" width="160" height="110" as="geometry"/>
+        </mxCell>
+        <mxCell id="st5" value="&lt;b&gt;ST_PUERTA_ABIERTA
+(Estado 5)&lt;/b&gt;&lt;br&gt;&lt;font size=&quot;1&quot;&gt;Monitorea Hall KY-035
+Temporizador Cortesía&lt;/font&gt;" style="ellipse;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontStyle=1;fontSize=11;fillColor=#FFF9C4;strokeColor=#FBC02D;fontColor=#F57F17;strokeWidth=2;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="1250" y="550" width="160" height="110" as="geometry"/>
+        </mxCell>
+        <mxCell id="st6" value="&lt;b&gt;ST_ALARMA_PUERTA
+(Estado 6)&lt;/b&gt;&lt;br&gt;&lt;font size=&quot;1&quot;&gt;Puerta Forzada &gt; 5s
+Alarma Sonora + LED&lt;/font&gt;" style="ellipse;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontStyle=1;fontSize=11;fillColor=#FFE0B2;strokeColor=#F57C00;fontColor=#E65100;strokeWidth=2;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="950" y="550" width="160" height="110" as="geometry"/>
+        </mxCell>
+        <mxCell id="st7" value="&lt;b&gt;ST_INCORRECTO
+(Estado 7)&lt;/b&gt;&lt;br&gt;&lt;font size=&quot;1&quot;&gt;LED Azul | Intentos++
+Timeout 3s (millis)&lt;/font&gt;" style="ellipse;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontStyle=1;fontSize=11;fillColor=#FFF3E0;strokeColor=#E65100;fontColor=#BF360C;strokeWidth=2;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="350" y="450" width="160" height="110" as="geometry"/>
+        </mxCell>
+        <mxCell id="st8" value="&lt;b&gt;ST_BLOQUEADO
+(Estado 8)&lt;/b&gt;&lt;br&gt;&lt;font size=&quot;1&quot;&gt;LED Rojo | Alarma
+Bloqueo 30s (millis)&lt;/font&gt;" style="ellipse;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontStyle=1;fontSize=11;fillColor=#FFEBEE;strokeColor=#C62828;fontColor=#B71C1C;strokeWidth=2;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="650" y="450" width="160" height="110" as="geometry"/>
+        </mxCell>
+        <mxCell id="st9" value="&lt;b&gt;ST_MENU_USUARIO
+(Estado 9)&lt;/b&gt;&lt;br&gt;&lt;font size=&quot;1&quot;&gt;LCD: 1:RED 2:GREEN
+Configuración Confort&lt;/font&gt;" style="ellipse;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontStyle=1;fontSize=11;fillColor=#E0F7FA;strokeColor=#00838F;fontColor=#006064;strokeWidth=2;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="950" y="350" width="160" height="110" as="geometry"/>
+        </mxCell>
+        <mxCell id="start_edge" value="Power ON / Setup()" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;fontColor=#2E7D32;strokeColor=#2E7D32;strokeWidth=2;fontStyle=1;fontSize=10;" edge="1" parent="1" source="" target="st0">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="20" y="355" as="sourcePoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e1" value="Detección RFID / Keypad" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=10;fontStyle=1;strokeWidth=2;labelBackgroundColor=#FFFFFF;entryX=0;entryY=0.5;exitX=0.5;exitY=0" edge="1" parent="1" source="st0" target="st1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e2" value="UID Valido (EEPROM)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=10;fontStyle=1;strokeWidth=2;labelBackgroundColor=#FFFFFF;entryX=0;entryY=0.5;exitX=1;exitY=0.5" edge="1" parent="1" source="st1" target="st2">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e3" value="UID Desconocido" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=10;fontStyle=1;strokeWidth=2;labelBackgroundColor=#FFFFFF;entryX=0.5;entryY=0;exitX=0.5;exitY=1" edge="1" parent="1" source="st1" target="st7">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e4" value="Clave Correcta (#)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=10;fontStyle=1;strokeWidth=2;labelBackgroundColor=#FFFFFF;entryX=0;entryY=0.5;exitX=1;exitY=0.5" edge="1" parent="1" source="st2" target="st3">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e5" value="Clave Errónea (*)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=10;fontStyle=1;strokeWidth=2;labelBackgroundColor=#FFFFFF;entryX=1;entryY=0.5;exitX=0;exitY=1" edge="1" parent="1" source="st2" target="st7">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e6" value="Perfil PMV Cargado" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=10;fontStyle=1;strokeWidth=2;labelBackgroundColor=#FFFFFF;entryX=0.5;entryY=0;exitX=1;exitY=0.5" edge="1" parent="1" source="st3" target="st4">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e7" value="Cortesía 1.5s (millis)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=10;fontStyle=1;strokeWidth=2;labelBackgroundColor=#FFFFFF;entryX=0.5;entryY=0;exitX=0.5;exitY=1" edge="1" parent="1" source="st4" target="st5">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e8" value="Puerta Cerrada (Hall OK)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=10;fontStyle=1;strokeWidth=2;labelBackgroundColor=#FFFFFF;entryX=1;entryY=1;exitX=0;exitY=0.5" edge="1" parent="1" source="st5" target="st9">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e9" value="Puerta Abierta &gt; 5s" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=10;fontStyle=1;strokeWidth=2;labelBackgroundColor=#FFFFFF;entryX=1;entryY=0.5;exitX=0;exitY=1" edge="1" parent="1" source="st5" target="st6">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e10" value="Puerta Cerrada" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=10;fontStyle=1;strokeWidth=2;labelBackgroundColor=#FFFFFF;entryX=0.5;entryY=1;exitX=0.5;exitY=0" edge="1" parent="1" source="st6" target="st5">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e11" value="Timeout Inactividad 5s" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=10;fontStyle=1;strokeWidth=2;labelBackgroundColor=#FFFFFF;entryX=1;entryY=0.5;exitX=0;exitY=0.5" edge="1" parent="1" source="st9" target="st0">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e12" value="Timeout 3s (intentos &lt; 3)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=10;fontStyle=1;strokeWidth=2;labelBackgroundColor=#FFFFFF;entryX=0.5;entryY=1;exitX=0;exitY=0.5" edge="1" parent="1" source="st7" target="st0">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e13" value="intentos &gt;= 3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=10;fontStyle=1;strokeWidth=2;labelBackgroundColor=#FFFFFF;entryX=0;entryY=0.5;exitX=1;exitY=0.5" edge="1" parent="1" source="st7" target="st8">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e14" value="Timeout Bloqueo 30s / Reset" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=10;fontStyle=1;strokeWidth=2;labelBackgroundColor=#FFFFFF;entryX=0.5;entryY=1;exitX=0.5;exitY=0" edge="1" parent="1" source="st8" target="st0">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="rubric_box" value="&lt;b&gt;CUMPLIMIENTO DE RÚBRICA Y TIEMPOS&lt;/b&gt;&lt;br&gt;• &lt;b&gt;StateMachineLib:&lt;/b&gt; 10 Estados finitos no bloqueantes.&lt;br&gt;• &lt;b&gt;AsyncTaskLib:&lt;/b&gt; Muestreo de DHT11 y LDR sin delay().&lt;br&gt;• &lt;b&gt;RFID &amp; EEPROM:&lt;/b&gt; Reconoce 3 usuarios y carga perfil PMV.&lt;br&gt;• &lt;b&gt;Seguridad:&lt;/b&gt; Sensor Hall KY-035 detecta puerta forzada.&lt;br&gt;• &lt;b&gt;Control Tiempos:&lt;/b&gt; millis() gestiona cortesía y bloqueos." style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;darkOpacity=0.05;fillColor=#FFF8E1;strokeColor=#FFA000;fontSize=11;fontColor=#5D4037;align=left;spacingLeft=10;" vertex="1" parent="1">
+          <mxGeometry x="100" y="600" width="420" height="120" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
