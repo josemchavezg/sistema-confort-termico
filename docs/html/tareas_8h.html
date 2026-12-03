@@ -1,0 +1,643 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Sistema de Confort Térmico con Control de Acceso: Referencia del archivo tareas.h</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Sistema de Confort Térmico con Control de Acceso
+   </div>
+   <div id="projectbrief">Arduino Mega 2560 - Arquitectura Computacional, Universidad del Cauca</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generado por Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Buscar" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('tareas_8h.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Cargando...</div>
+<div class="SRStatus" id="Searching">Buscando...</div>
+<div class="SRStatus" id="NoMatches">Nada coincide</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">Referencia del archivo tareas.h</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Tareas periódicas y temporizadores con AsyncTaskLib (Tabla 7 del informe).  
+<a href="#details">Más...</a></p>
+<div class="textblock"><code>#include &lt;Arduino.h&gt;</code><br />
+</div>
+<p><a href="tareas_8h_source.html">Ir al código fuente de este archivo.</a></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-enum-members" class="groupheader"><a id="enum-members" name="enum-members"></a>
+Enumeraciones</h2></td></tr>
+<tr class="memitem:a11c00fb3464ad7097cf3ec796a9cf6fa" id="r_a11c00fb3464ad7097cf3ec796a9cf6fa"><td class="memItemLeft">enum &#160;</td><td class="memItemRight"><a class="el" href="#a11c00fb3464ad7097cf3ec796a9cf6fa">Temporizador</a> { <br />
+&#160;&#160;<a class="el" href="#a11c00fb3464ad7097cf3ec796a9cf6faa893049040f90d99b5ba259fba2315362">TMR_ABIERTO</a>
+, <a class="el" href="#a11c00fb3464ad7097cf3ec796a9cf6faab593750ea8fb8f8959c6192531ed677c">TMR_ALARMA</a>
+, <a class="el" href="#a11c00fb3464ad7097cf3ec796a9cf6faaefa3b5de5747d6ce7a88fa3470dd23c3">TMR_ERROR</a>
+, <a class="el" href="#a11c00fb3464ad7097cf3ec796a9cf6faa6b5931f81aa4baf021de700c3ad73c15">TMR_CLAVE</a>
+, <br />
+&#160;&#160;<a class="el" href="#a11c00fb3464ad7097cf3ec796a9cf6faa37f28394ea37cad7544b53122ae93607">TMR_PUERTA</a>
+, <a class="el" href="#a11c00fb3464ad7097cf3ec796a9cf6faa21b36b273ec12997b1f69e369532fd93">TMR_CAMBIO</a>
+, <a class="el" href="#a11c00fb3464ad7097cf3ec796a9cf6faa4b06d21f2e47862fdc68f25286d99805">TMR_BLOQUEO</a>
+, <a class="el" href="#a11c00fb3464ad7097cf3ec796a9cf6faa5d9d90312721616a6a0a1bb16fd755d4">NUM_TMR</a>
+<br />
+ }</td></tr>
+<tr class="memdesc:a11c00fb3464ad7097cf3ec796a9cf6fa"><td class="mdescLeft">&#160;</td><td class="mdescRight">Temporizadores de una sola vez usados por la máquina de estados.  <a href="#a11c00fb3464ad7097cf3ec796a9cf6fa">Más...</a><br /></td></tr>
+<tr class="memitem:a7da74f7e0cec4ac5bd2468cacacce5bf" id="r_a7da74f7e0cec4ac5bd2468cacacce5bf"><td class="memItemLeft">enum &#160;</td><td class="memItemRight"><a class="el" href="#a7da74f7e0cec4ac5bd2468cacacce5bf">ModoParpadeo</a> { <a class="el" href="#a7da74f7e0cec4ac5bd2468cacacce5bfafc263c2ba85f644d6082035e0cca8857">PARPADEO_NADA</a>
+, <a class="el" href="#a7da74f7e0cec4ac5bd2468cacacce5bfacce2a76c1ba91e9d5995cbd1d0ae7f0a">PARPADEO_ALARMA</a>
+, <a class="el" href="#a7da74f7e0cec4ac5bd2468cacacce5bfafe86f09e2ee1750eae7ab0823af8ec70">PARPADEO_BLOQUEO</a>
+ }</td></tr>
+<tr class="memdesc:a7da74f7e0cec4ac5bd2468cacacce5bf"><td class="mdescLeft">&#160;</td><td class="mdescRight">Modo de la tarea de parpadeo y sonido.  <a href="#a7da74f7e0cec4ac5bd2468cacacce5bf">Más...</a><br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
+Funciones</h2></td></tr>
+<tr class="memitem:affb1eed578973ac38bcb679e46d37608" id="r_affb1eed578973ac38bcb679e46d37608"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#affb1eed578973ac38bcb679e46d37608">iniciarTareas</a> ()</td></tr>
+<tr class="memdesc:affb1eed578973ac38bcb679e46d37608"><td class="mdescLeft">&#160;</td><td class="mdescRight">Crea y arranca las tareas periódicas.  <br /></td></tr>
+<tr class="memitem:a15acc16fc8cdfac83fdf2f718c6b3c9a" id="r_a15acc16fc8cdfac83fdf2f718c6b3c9a"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a15acc16fc8cdfac83fdf2f718c6b3c9a">actualizarTareas</a> ()</td></tr>
+<tr class="memdesc:a15acc16fc8cdfac83fdf2f718c6b3c9a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Actualiza todas las tareas y temporizadores.  <br /></td></tr>
+<tr class="memitem:ada5fd8772ae30455820239e3a46ab513" id="r_ada5fd8772ae30455820239e3a46ab513"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ada5fd8772ae30455820239e3a46ab513">iniciarTemporizador</a> (<a class="el" href="#a11c00fb3464ad7097cf3ec796a9cf6fa">Temporizador</a> t)</td></tr>
+<tr class="memdesc:ada5fd8772ae30455820239e3a46ab513"><td class="mdescLeft">&#160;</td><td class="mdescRight">Arranca (o reinicia) un temporizador.  <br /></td></tr>
+<tr class="memitem:ab7a3d2f1b25f5733d4043d0f434ec933" id="r_ab7a3d2f1b25f5733d4043d0f434ec933"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ab7a3d2f1b25f5733d4043d0f434ec933">detenerTemporizador</a> (<a class="el" href="#a11c00fb3464ad7097cf3ec796a9cf6fa">Temporizador</a> t)</td></tr>
+<tr class="memdesc:ab7a3d2f1b25f5733d4043d0f434ec933"><td class="mdescLeft">&#160;</td><td class="mdescRight">Detiene un temporizador sin marcarlo como vencido.  <br /></td></tr>
+<tr class="memitem:a56b61186cf604f1615854fc549a766dd" id="r_a56b61186cf604f1615854fc549a766dd"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a56b61186cf604f1615854fc549a766dd">temporizadorVencido</a> (<a class="el" href="#a11c00fb3464ad7097cf3ec796a9cf6fa">Temporizador</a> t)</td></tr>
+<tr class="memdesc:a56b61186cf604f1615854fc549a766dd"><td class="mdescLeft">&#160;</td><td class="mdescRight">true si el temporizador terminó su tiempo.  <br /></td></tr>
+<tr class="memitem:a869583a3ac75aa48ad31b9eeb2174716" id="r_a869583a3ac75aa48ad31b9eeb2174716"><td class="memItemLeft">uint8_t&#160;</td><td class="memItemRight"><a class="el" href="#a869583a3ac75aa48ad31b9eeb2174716">segundosRestantes</a> (<a class="el" href="#a11c00fb3464ad7097cf3ec796a9cf6fa">Temporizador</a> t)</td></tr>
+<tr class="memdesc:a869583a3ac75aa48ad31b9eeb2174716"><td class="mdescLeft">&#160;</td><td class="mdescRight">Segundos que le faltan al temporizador (redondeado hacia arriba).  <br /></td></tr>
+<tr class="memitem:a5d00f526e8224615373e4174801012e4" id="r_a5d00f526e8224615373e4174801012e4"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a5d00f526e8224615373e4174801012e4">activarLecturaRFID</a> (bool activa)</td></tr>
+<tr class="memdesc:a5d00f526e8224615373e4174801012e4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Activa o desactiva la búsqueda de tarjetas (solo en INICIO).  <br /></td></tr>
+<tr class="memitem:abe4382140ae43a18aa8aeab7d85d4c90" id="r_abe4382140ae43a18aa8aeab7d85d4c90"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#abe4382140ae43a18aa8aeab7d85d4c90">activarDeteccionGolpe</a> (bool activa)</td></tr>
+<tr class="memdesc:abe4382140ae43a18aa8aeab7d85d4c90"><td class="mdescLeft">&#160;</td><td class="mdescRight">Activa o desactiva la detección de golpes (solo en INICIO).  <br /></td></tr>
+<tr class="memitem:ae8177aced527ab7f1c4ee52e3d94055a" id="r_ae8177aced527ab7f1c4ee52e3d94055a"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ae8177aced527ab7f1c4ee52e3d94055a">activarParpadeo</a> (<a class="el" href="#a7da74f7e0cec4ac5bd2468cacacce5bf">ModoParpadeo</a> modo)</td></tr>
+<tr class="memdesc:ae8177aced527ab7f1c4ee52e3d94055a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cambia el modo de la tarea de parpadeo.  <br /></td></tr>
+<tr class="memitem:a2f77bf0ae74833650a9983d617534739" id="r_a2f77bf0ae74833650a9983d617534739"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a2f77bf0ae74833650a9983d617534739">tomarTarjeta</a> (byte uid[4])</td></tr>
+<tr class="memdesc:a2f77bf0ae74833650a9983d617534739"><td class="mdescLeft">&#160;</td><td class="mdescRight">Entrega la tarjeta leída, si la hay, y borra el evento.  <br /></td></tr>
+<tr class="memitem:ad50b3bdaa4b88ec5abd766b29b126c72" id="r_ad50b3bdaa4b88ec5abd766b29b126c72"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#ad50b3bdaa4b88ec5abd766b29b126c72">tomarGolpe</a> ()</td></tr>
+<tr class="memdesc:ad50b3bdaa4b88ec5abd766b29b126c72"><td class="mdescLeft">&#160;</td><td class="mdescRight">true si hubo un golpe; borra el evento.  <br /></td></tr>
+<tr class="memitem:ac7d581e67befd12fb43d56f75d31886f" id="r_ac7d581e67befd12fb43d56f75d31886f"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ac7d581e67befd12fb43d56f75d31886f">fijarPerfilConfort</a> (float met, float clo)</td></tr>
+<tr class="memdesc:ac7d581e67befd12fb43d56f75d31886f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Fija el perfil de confort de la última persona que entró.  <br /></td></tr>
+<tr class="memitem:a01a5d7c4ac7e8ee45962c77d96599f88" id="r_a01a5d7c4ac7e8ee45962c77d96599f88"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a01a5d7c4ac7e8ee45962c77d96599f88">sumarIngreso</a> ()</td></tr>
+<tr class="memdesc:a01a5d7c4ac7e8ee45962c77d96599f88"><td class="mdescLeft">&#160;</td><td class="mdescRight">Suma un ingreso autorizado al contador del día.  <br /></td></tr>
+<tr class="memitem:adf448dc1bae2eaa5e04071f133edc1c5" id="r_adf448dc1bae2eaa5e04071f133edc1c5"><td class="memItemLeft">uint8_t&#160;</td><td class="memItemRight"><a class="el" href="#adf448dc1bae2eaa5e04071f133edc1c5">ingresosHoy</a> ()</td></tr>
+<tr class="memdesc:adf448dc1bae2eaa5e04071f133edc1c5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Ingresos autorizados en el día.  <br /></td></tr>
+<tr class="memitem:acfc3dcb8da0f0a15646d97fdbf0fc520" id="r_acfc3dcb8da0f0a15646d97fdbf0fc520"><td class="memItemLeft">float&#160;</td><td class="memItemRight"><a class="el" href="#acfc3dcb8da0f0a15646d97fdbf0fc520">pmvActual</a> ()</td></tr>
+<tr class="memdesc:acfc3dcb8da0f0a15646d97fdbf0fc520"><td class="mdescLeft">&#160;</td><td class="mdescRight">Último PMV calculado (NAN si aún no hay datos).  <br /></td></tr>
+<tr class="memitem:add01be2d9841c331b921fc0f1bcca9c6" id="r_add01be2d9841c331b921fc0f1bcca9c6"><td class="memItemLeft">float&#160;</td><td class="memItemRight"><a class="el" href="#add01be2d9841c331b921fc0f1bcca9c6">ppdActual</a> ()</td></tr>
+<tr class="memdesc:add01be2d9841c331b921fc0f1bcca9c6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Último PPD calculado (%).  <br /></td></tr>
+<tr class="memitem:a04065836357933eea17c8c3e4e078f17" id="r_a04065836357933eea17c8c3e4e078f17"><td class="memItemLeft">const char *&#160;</td><td class="memItemRight"><a class="el" href="#a04065836357933eea17c8c3e4e078f17">alertaAmbiente</a> ()</td></tr>
+<tr class="memdesc:a04065836357933eea17c8c3e4e078f17"><td class="mdescLeft">&#160;</td><td class="mdescRight">Texto de la alerta de ambiente activa ("CALOR!", "FRIO!", "ERR DHT") o nullptr.  <br /></td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Descripción detallada</h2>
+<div class="textblock"><p>Tareas periódicas y temporizadores con AsyncTaskLib (Tabla 7 del informe). </p>
+<p>Ninguna tarea usa delay(): cada una revisa con el reloj interno si ya le toca. Las tareas leen sensores, calculan el confort y refrescan la pantalla; los temporizadores miden cuánto lleva la máquina de estados en un estado. </p>
+
+<p class="definition">Definición en el archivo <a class="el" href="tareas_8h_source.html">tareas.h</a>.</p>
+</div><a name="doc-enum-members" id="doc-enum-members"></a><h2 id="header-doc-enum-members" class="groupheader">Documentación de enumeraciones</h2>
+<a id="a7da74f7e0cec4ac5bd2468cacacce5bf" name="a7da74f7e0cec4ac5bd2468cacacce5bf"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7da74f7e0cec4ac5bd2468cacacce5bf">&#9670;&#160;</a></span>ModoParpadeo</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="#a7da74f7e0cec4ac5bd2468cacacce5bf">ModoParpadeo</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Modo de la tarea de parpadeo y sonido. </p>
+<table class="fieldtable">
+<tr><th colspan="2">Valores de enumeraciones</th></tr><tr><td class="fieldname"><a id="a7da74f7e0cec4ac5bd2468cacacce5bfafc263c2ba85f644d6082035e0cca8857" name="a7da74f7e0cec4ac5bd2468cacacce5bfafc263c2ba85f644d6082035e0cca8857"></a>PARPADEO_NADA&#160;</td><td class="fielddoc"><p>Apagada. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a7da74f7e0cec4ac5bd2468cacacce5bfacce2a76c1ba91e9d5995cbd1d0ae7f0a" name="a7da74f7e0cec4ac5bd2468cacacce5bfacce2a76c1ba91e9d5995cbd1d0ae7f0a"></a>PARPADEO_ALARMA&#160;</td><td class="fielddoc"><p>LED rojo intermitente y sirena de dos tonos. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a7da74f7e0cec4ac5bd2468cacacce5bfafe86f09e2ee1750eae7ab0823af8ec70" name="a7da74f7e0cec4ac5bd2468cacacce5bfafe86f09e2ee1750eae7ab0823af8ec70"></a>PARPADEO_BLOQUEO&#160;</td><td class="fielddoc"><p>Pitido intermitente (el LED rojo queda fijo). </p>
+</td></tr>
+</table>
+
+<p class="definition">Definición en la línea <a class="el" href="tareas_8h_source.html#l00027">27</a> del archivo <a class="el" href="tareas_8h_source.html">tareas.h</a>.</p>
+
+</div>
+</div>
+<a id="a11c00fb3464ad7097cf3ec796a9cf6fa" name="a11c00fb3464ad7097cf3ec796a9cf6fa"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a11c00fb3464ad7097cf3ec796a9cf6fa">&#9670;&#160;</a></span>Temporizador</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="#a11c00fb3464ad7097cf3ec796a9cf6fa">Temporizador</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Temporizadores de una sola vez usados por la máquina de estados. </p>
+<table class="fieldtable">
+<tr><th colspan="2">Valores de enumeraciones</th></tr><tr><td class="fieldname"><a id="a11c00fb3464ad7097cf3ec796a9cf6faa893049040f90d99b5ba259fba2315362" name="a11c00fb3464ad7097cf3ec796a9cf6faa893049040f90d99b5ba259fba2315362"></a>TMR_ABIERTO&#160;</td><td class="fielddoc"><p>5 s para abrir la puerta (AUTORIZADO) </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a11c00fb3464ad7097cf3ec796a9cf6faab593750ea8fb8f8959c6192531ed677c" name="a11c00fb3464ad7097cf3ec796a9cf6faab593750ea8fb8f8959c6192531ed677c"></a>TMR_ALARMA&#160;</td><td class="fielddoc"><p>5 s mínimos de alarma </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a11c00fb3464ad7097cf3ec796a9cf6faaefa3b5de5747d6ce7a88fa3470dd23c3" name="a11c00fb3464ad7097cf3ec796a9cf6faaefa3b5de5747d6ce7a88fa3470dd23c3"></a>TMR_ERROR&#160;</td><td class="fielddoc"><p>3 s mostrando el error (INCORRECTO) </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a11c00fb3464ad7097cf3ec796a9cf6faa6b5931f81aa4baf021de700c3ad73c15" name="a11c00fb3464ad7097cf3ec796a9cf6faa6b5931f81aa4baf021de700c3ad73c15"></a>TMR_CLAVE&#160;</td><td class="fielddoc"><p>10 s de inactividad en VALIDAR_CLAVE </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a11c00fb3464ad7097cf3ec796a9cf6faa37f28394ea37cad7544b53122ae93607" name="a11c00fb3464ad7097cf3ec796a9cf6faa37f28394ea37cad7544b53122ae93607"></a>TMR_PUERTA&#160;</td><td class="fielddoc"><p>10 s máximos con la puerta abierta </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a11c00fb3464ad7097cf3ec796a9cf6faa21b36b273ec12997b1f69e369532fd93" name="a11c00fb3464ad7097cf3ec796a9cf6faa21b36b273ec12997b1f69e369532fd93"></a>TMR_CAMBIO&#160;</td><td class="fielddoc"><p>15 s de inactividad en CAMBIO_CLAVE </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a11c00fb3464ad7097cf3ec796a9cf6faa4b06d21f2e47862fdc68f25286d99805" name="a11c00fb3464ad7097cf3ec796a9cf6faa4b06d21f2e47862fdc68f25286d99805"></a>TMR_BLOQUEO&#160;</td><td class="fielddoc"><p>30 s de bloqueo </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a11c00fb3464ad7097cf3ec796a9cf6faa5d9d90312721616a6a0a1bb16fd755d4" name="a11c00fb3464ad7097cf3ec796a9cf6faa5d9d90312721616a6a0a1bb16fd755d4"></a>NUM_TMR&#160;</td><td class="fielddoc"></td></tr>
+</table>
+
+<p class="definition">Definición en la línea <a class="el" href="tareas_8h_source.html#l00015">15</a> del archivo <a class="el" href="tareas_8h_source.html">tareas.h</a>.</p>
+
+</div>
+</div>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Documentación de funciones</h2>
+<a id="abe4382140ae43a18aa8aeab7d85d4c90" name="abe4382140ae43a18aa8aeab7d85d4c90"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abe4382140ae43a18aa8aeab7d85d4c90">&#9670;&#160;</a></span>activarDeteccionGolpe()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void activarDeteccionGolpe </td>
+          <td>(</td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>activa</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Activa o desactiva la detección de golpes (solo en INICIO). </p>
+
+<p class="definition">Definición en la línea <a class="el" href="tareas_8cpp_source.html#l00230">230</a> del archivo <a class="el" href="tareas_8cpp_source.html">tareas.cpp</a>.</p>
+
+</div>
+</div>
+<a id="a5d00f526e8224615373e4174801012e4" name="a5d00f526e8224615373e4174801012e4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5d00f526e8224615373e4174801012e4">&#9670;&#160;</a></span>activarLecturaRFID()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void activarLecturaRFID </td>
+          <td>(</td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>activa</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Activa o desactiva la búsqueda de tarjetas (solo en INICIO). </p>
+
+<p class="definition">Definición en la línea <a class="el" href="tareas_8cpp_source.html#l00225">225</a> del archivo <a class="el" href="tareas_8cpp_source.html">tareas.cpp</a>.</p>
+
+</div>
+</div>
+<a id="ae8177aced527ab7f1c4ee52e3d94055a" name="ae8177aced527ab7f1c4ee52e3d94055a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae8177aced527ab7f1c4ee52e3d94055a">&#9670;&#160;</a></span>activarParpadeo()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void activarParpadeo </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="#a7da74f7e0cec4ac5bd2468cacacce5bf">ModoParpadeo</a></td>          <td class="paramname"><span class="paramname"><em>modo</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Cambia el modo de la tarea de parpadeo. </p>
+
+<p class="definition">Definición en la línea <a class="el" href="tareas_8cpp_source.html#l00235">235</a> del archivo <a class="el" href="tareas_8cpp_source.html">tareas.cpp</a>.</p>
+
+</div>
+</div>
+<a id="a15acc16fc8cdfac83fdf2f718c6b3c9a" name="a15acc16fc8cdfac83fdf2f718c6b3c9a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a15acc16fc8cdfac83fdf2f718c6b3c9a">&#9670;&#160;</a></span>actualizarTareas()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void actualizarTareas </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Actualiza todas las tareas y temporizadores. </p>
+<p>Se llama en cada vuelta de <a class="el" href="main_8ino.html#afe461d27b9c48d5921c00d521181f12f" title="Ciclo principal: teclado, tareas y máquina de estados.">loop()</a>. </p>
+
+<p class="definition">Definición en la línea <a class="el" href="tareas_8cpp_source.html#l00208">208</a> del archivo <a class="el" href="tareas_8cpp_source.html">tareas.cpp</a>.</p>
+
+</div>
+</div>
+<a id="a04065836357933eea17c8c3e4e078f17" name="a04065836357933eea17c8c3e4e078f17"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a04065836357933eea17c8c3e4e078f17">&#9670;&#160;</a></span>alertaAmbiente()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const char * alertaAmbiente </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Texto de la alerta de ambiente activa ("CALOR!", "FRIO!", "ERR DHT") o nullptr. </p>
+
+<p class="definition">Definición en la línea <a class="el" href="tareas_8cpp_source.html#l00266">266</a> del archivo <a class="el" href="tareas_8cpp_source.html">tareas.cpp</a>.</p>
+
+</div>
+</div>
+<a id="ab7a3d2f1b25f5733d4043d0f434ec933" name="ab7a3d2f1b25f5733d4043d0f434ec933"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab7a3d2f1b25f5733d4043d0f434ec933">&#9670;&#160;</a></span>detenerTemporizador()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void detenerTemporizador </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="#a11c00fb3464ad7097cf3ec796a9cf6fa">Temporizador</a></td>          <td class="paramname"><span class="paramname"><em>t</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Detiene un temporizador sin marcarlo como vencido. </p>
+
+<p class="definition">Definición en la línea <a class="el" href="tareas_8cpp_source.html#l00046">46</a> del archivo <a class="el" href="tareas_8cpp_source.html">tareas.cpp</a>.</p>
+
+</div>
+</div>
+<a id="ac7d581e67befd12fb43d56f75d31886f" name="ac7d581e67befd12fb43d56f75d31886f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac7d581e67befd12fb43d56f75d31886f">&#9670;&#160;</a></span>fijarPerfilConfort()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void fijarPerfilConfort </td>
+          <td>(</td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>met</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>clo</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Fija el perfil de confort de la última persona que entró. </p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">met</td><td>Actividad metabólica. </td></tr>
+    <tr><td class="paramname">clo</td><td>Aislamiento de la ropa. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definición en la línea <a class="el" href="tareas_8cpp_source.html#l00254">254</a> del archivo <a class="el" href="tareas_8cpp_source.html">tareas.cpp</a>.</p>
+
+</div>
+</div>
+<a id="adf448dc1bae2eaa5e04071f133edc1c5" name="adf448dc1bae2eaa5e04071f133edc1c5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adf448dc1bae2eaa5e04071f133edc1c5">&#9670;&#160;</a></span>ingresosHoy()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint8_t ingresosHoy </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Ingresos autorizados en el día. </p>
+
+<p class="definition">Definición en la línea <a class="el" href="tareas_8cpp_source.html#l00263">263</a> del archivo <a class="el" href="tareas_8cpp_source.html">tareas.cpp</a>.</p>
+
+</div>
+</div>
+<a id="affb1eed578973ac38bcb679e46d37608" name="affb1eed578973ac38bcb679e46d37608"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#affb1eed578973ac38bcb679e46d37608">&#9670;&#160;</a></span>iniciarTareas()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void iniciarTareas </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Crea y arranca las tareas periódicas. </p>
+<p>Se llama desde <a class="el" href="main_8ino.html#a4fc01d736fe50cf5b977f755b675f11d" title="Inicializa los módulos del sistema.">setup()</a>. </p>
+
+<p class="definition">Definición en la línea <a class="el" href="tareas_8cpp_source.html#l00196">196</a> del archivo <a class="el" href="tareas_8cpp_source.html">tareas.cpp</a>.</p>
+
+</div>
+</div>
+<a id="ada5fd8772ae30455820239e3a46ab513" name="ada5fd8772ae30455820239e3a46ab513"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ada5fd8772ae30455820239e3a46ab513">&#9670;&#160;</a></span>iniciarTemporizador()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void iniciarTemporizador </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="#a11c00fb3464ad7097cf3ec796a9cf6fa">Temporizador</a></td>          <td class="paramname"><span class="paramname"><em>t</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Arranca (o reinicia) un temporizador. </p>
+
+<p class="definition">Definición en la línea <a class="el" href="tareas_8cpp_source.html#l00039">39</a> del archivo <a class="el" href="tareas_8cpp_source.html">tareas.cpp</a>.</p>
+
+</div>
+</div>
+<a id="acfc3dcb8da0f0a15646d97fdbf0fc520" name="acfc3dcb8da0f0a15646d97fdbf0fc520"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acfc3dcb8da0f0a15646d97fdbf0fc520">&#9670;&#160;</a></span>pmvActual()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float pmvActual </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Último PMV calculado (NAN si aún no hay datos). </p>
+
+<p class="definition">Definición en la línea <a class="el" href="tareas_8cpp_source.html#l00264">264</a> del archivo <a class="el" href="tareas_8cpp_source.html">tareas.cpp</a>.</p>
+
+</div>
+</div>
+<a id="add01be2d9841c331b921fc0f1bcca9c6" name="add01be2d9841c331b921fc0f1bcca9c6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#add01be2d9841c331b921fc0f1bcca9c6">&#9670;&#160;</a></span>ppdActual()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float ppdActual </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Último PPD calculado (%). </p>
+
+<p class="definition">Definición en la línea <a class="el" href="tareas_8cpp_source.html#l00265">265</a> del archivo <a class="el" href="tareas_8cpp_source.html">tareas.cpp</a>.</p>
+
+</div>
+</div>
+<a id="a869583a3ac75aa48ad31b9eeb2174716" name="a869583a3ac75aa48ad31b9eeb2174716"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a869583a3ac75aa48ad31b9eeb2174716">&#9670;&#160;</a></span>segundosRestantes()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint8_t segundosRestantes </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="#a11c00fb3464ad7097cf3ec796a9cf6fa">Temporizador</a></td>          <td class="paramname"><span class="paramname"><em>t</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Segundos que le faltan al temporizador (redondeado hacia arriba). </p>
+
+<p class="definition">Definición en la línea <a class="el" href="tareas_8cpp_source.html#l00056">56</a> del archivo <a class="el" href="tareas_8cpp_source.html">tareas.cpp</a>.</p>
+
+</div>
+</div>
+<a id="a01a5d7c4ac7e8ee45962c77d96599f88" name="a01a5d7c4ac7e8ee45962c77d96599f88"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a01a5d7c4ac7e8ee45962c77d96599f88">&#9670;&#160;</a></span>sumarIngreso()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void sumarIngreso </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Suma un ingreso autorizado al contador del día. </p>
+
+<p class="definition">Definición en la línea <a class="el" href="tareas_8cpp_source.html#l00259">259</a> del archivo <a class="el" href="tareas_8cpp_source.html">tareas.cpp</a>.</p>
+
+</div>
+</div>
+<a id="a56b61186cf604f1615854fc549a766dd" name="a56b61186cf604f1615854fc549a766dd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a56b61186cf604f1615854fc549a766dd">&#9670;&#160;</a></span>temporizadorVencido()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool temporizadorVencido </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="#a11c00fb3464ad7097cf3ec796a9cf6fa">Temporizador</a></td>          <td class="paramname"><span class="paramname"><em>t</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>true si el temporizador terminó su tiempo. </p>
+
+<p class="definition">Definición en la línea <a class="el" href="tareas_8cpp_source.html#l00052">52</a> del archivo <a class="el" href="tareas_8cpp_source.html">tareas.cpp</a>.</p>
+
+</div>
+</div>
+<a id="ad50b3bdaa4b88ec5abd766b29b126c72" name="ad50b3bdaa4b88ec5abd766b29b126c72"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad50b3bdaa4b88ec5abd766b29b126c72">&#9670;&#160;</a></span>tomarGolpe()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool tomarGolpe </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>true si hubo un golpe; borra el evento. </p>
+
+<p class="definition">Definición en la línea <a class="el" href="tareas_8cpp_source.html#l00246">246</a> del archivo <a class="el" href="tareas_8cpp_source.html">tareas.cpp</a>.</p>
+
+</div>
+</div>
+<a id="a2f77bf0ae74833650a9983d617534739" name="a2f77bf0ae74833650a9983d617534739"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2f77bf0ae74833650a9983d617534739">&#9670;&#160;</a></span>tomarTarjeta()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool tomarTarjeta </td>
+          <td>(</td>
+          <td class="paramtype">byte</td>          <td class="paramname"><span class="paramname"><em>uid</em></span>[4]</td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Entrega la tarjeta leída, si la hay, y borra el evento. </p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">uid</td><td>Arreglo de 4 bytes donde se copia el UID. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definición en la línea <a class="el" href="tareas_8cpp_source.html#l00239">239</a> del archivo <a class="el" href="tareas_8cpp_source.html">tareas.cpp</a>.</p>
+
+</div>
+</div>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="tareas_8h.html">tareas.h</a></li>
+    <li class="footer">Generado por <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

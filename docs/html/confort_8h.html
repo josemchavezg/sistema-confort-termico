@@ -1,0 +1,353 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Sistema de Confort Térmico con Control de Acceso: Referencia del archivo confort.h</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Sistema de Confort Térmico con Control de Acceso
+   </div>
+   <div id="projectbrief">Arduino Mega 2560 - Arquitectura Computacional, Universidad del Cauca</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generado por Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Buscar" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('confort_8h.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Cargando...</div>
+<div class="SRStatus" id="Searching">Buscando...</div>
+<div class="SRStatus" id="NoMatches">Nada coincide</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">Referencia del archivo confort.h</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Cálculo del confort térmico (PMV y PPD, modelo de Fanger) y control del ventilador.  
+<a href="#details">Más...</a></p>
+<div class="textblock"><code>#include &lt;Arduino.h&gt;</code><br />
+</div>
+<p><a href="confort_8h_source.html">Ir al código fuente de este archivo.</a></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
+Funciones</h2></td></tr>
+<tr class="memitem:ad0516db1c5b8003b8a80f6f475837f8c" id="r_ad0516db1c5b8003b8a80f6f475837f8c"><td class="memItemLeft">float&#160;</td><td class="memItemRight"><a class="el" href="#ad0516db1c5b8003b8a80f6f475837f8c">calcularPMV</a> (float ta, float tr, float vel, float rh, float met, float clo)</td></tr>
+<tr class="memdesc:ad0516db1c5b8003b8a80f6f475837f8c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Calcula el PMV según el modelo de Fanger (ISO 7730).  <br /></td></tr>
+<tr class="memitem:ae79f6cd3dc8b3ba19054c0990c247d23" id="r_ae79f6cd3dc8b3ba19054c0990c247d23"><td class="memItemLeft">float&#160;</td><td class="memItemRight"><a class="el" href="#ae79f6cd3dc8b3ba19054c0990c247d23">calcularPPD</a> (float pmv)</td></tr>
+<tr class="memdesc:ae79f6cd3dc8b3ba19054c0990c247d23"><td class="mdescLeft">&#160;</td><td class="mdescRight">Porcentaje estimado de personas inconformes.  <br /></td></tr>
+<tr class="memitem:aad3cd7e01a40100163e1033302d8694e" id="r_aad3cd7e01a40100163e1033302d8694e"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#aad3cd7e01a40100163e1033302d8694e">iniciarVentilador</a> ()</td></tr>
+<tr class="memdesc:aad3cd7e01a40100163e1033302d8694e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Deja el pin del relé como salida, con el ventilador apagado.  <br /></td></tr>
+<tr class="memitem:a33ee25aee383dfc6cd0d4dd7b282a631" id="r_a33ee25aee383dfc6cd0d4dd7b282a631"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a33ee25aee383dfc6cd0d4dd7b282a631">controlarVentilador</a> (float pmv, uint8_t ingresos)</td></tr>
+<tr class="memdesc:a33ee25aee383dfc6cd0d4dd7b282a631"><td class="mdescLeft">&#160;</td><td class="mdescRight">Decide si el ventilador debe estar encendido según el PMV.  <br /></td></tr>
+<tr class="memitem:a5e2c645e5a996c7aedc163d9e41a2657" id="r_a5e2c645e5a996c7aedc163d9e41a2657"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a5e2c645e5a996c7aedc163d9e41a2657">fijarVentilador</a> (bool encendido)</td></tr>
+<tr class="memdesc:a5e2c645e5a996c7aedc163d9e41a2657"><td class="mdescLeft">&#160;</td><td class="mdescRight">Enciende o apaga el ventilador de inmediato (se usa si falla el DHT11).  <br /></td></tr>
+<tr class="memitem:a2e0fe75b593524542c9fa611b85d299b" id="r_a2e0fe75b593524542c9fa611b85d299b"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a2e0fe75b593524542c9fa611b85d299b">ventiladorEncendido</a> ()</td></tr>
+<tr class="memdesc:a2e0fe75b593524542c9fa611b85d299b"><td class="mdescLeft">&#160;</td><td class="mdescRight">true si el ventilador está encendido.  <br /></td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Descripción detallada</h2>
+<div class="textblock"><p>Cálculo del confort térmico (PMV y PPD, modelo de Fanger) y control del ventilador. </p>
+
+<p class="definition">Definición en el archivo <a class="el" href="confort_8h_source.html">confort.h</a>.</p>
+</div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Documentación de funciones</h2>
+<a id="ad0516db1c5b8003b8a80f6f475837f8c" name="ad0516db1c5b8003b8a80f6f475837f8c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad0516db1c5b8003b8a80f6f475837f8c">&#9670;&#160;</a></span>calcularPMV()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float calcularPMV </td>
+          <td>(</td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>ta</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>tr</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>vel</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>rh</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>met</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>clo</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Calcula el PMV según el modelo de Fanger (ISO 7730). </p>
+<p>La temperatura superficial de la ropa se obtiene de forma iterativa. </p><dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">ta</td><td>Temperatura del aire (°C). </td></tr>
+    <tr><td class="paramname">tr</td><td>Temperatura radiante media (°C). Se supone igual a ta. </td></tr>
+    <tr><td class="paramname">vel</td><td>Velocidad del aire (m/s). </td></tr>
+    <tr><td class="paramname">rh</td><td>Humedad relativa (%). </td></tr>
+    <tr><td class="paramname">met</td><td>Actividad metabólica (met). </td></tr>
+    <tr><td class="paramname">clo</td><td>Aislamiento de la ropa (clo). </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Devuelve</dt><dd>PMV, o NAN si el cálculo no converge. </dd></dl>
+
+<p class="definition">Definición en la línea <a class="el" href="confort_8cpp_source.html#l00014">14</a> del archivo <a class="el" href="confort_8cpp_source.html">confort.cpp</a>.</p>
+
+</div>
+</div>
+<a id="ae79f6cd3dc8b3ba19054c0990c247d23" name="ae79f6cd3dc8b3ba19054c0990c247d23"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae79f6cd3dc8b3ba19054c0990c247d23">&#9670;&#160;</a></span>calcularPPD()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float calcularPPD </td>
+          <td>(</td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>pmv</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Porcentaje estimado de personas inconformes. </p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">pmv</td><td>Índice PMV. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Devuelve</dt><dd>PPD en %, mínimo 5 %. </dd></dl>
+
+<p class="definition">Definición en la línea <a class="el" href="confort_8cpp_source.html#l00062">62</a> del archivo <a class="el" href="confort_8cpp_source.html">confort.cpp</a>.</p>
+
+</div>
+</div>
+<a id="a33ee25aee383dfc6cd0d4dd7b282a631" name="a33ee25aee383dfc6cd0d4dd7b282a631"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a33ee25aee383dfc6cd0d4dd7b282a631">&#9670;&#160;</a></span>controlarVentilador()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void controlarVentilador </td>
+          <td>(</td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>pmv</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint8_t</td>          <td class="paramname"><span class="paramname"><em>ingresos</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Decide si el ventilador debe estar encendido según el PMV. </p>
+<p>El ventilador va por un relé, así que solo se enciende o se apaga (no hay velocidades).</p><ul>
+<li>Calor: se enciende con PMV &gt; PMV_CALOR y se apaga solo cuando baja de PMV_APAGAR (histéresis).</li>
+<li>Cómodo: apagado, o encendido para circular aire si ya hubo INGRESOS_VENTILAR ingresos en el día.</li>
+<li>Frío: apagado (no hay calefacción).</li>
+</ul>
+<p>Entre un cambio y otro deben pasar al menos T_MIN_RELE ms. </p><dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">pmv</td><td>PMV calculado. </td></tr>
+    <tr><td class="paramname">ingresos</td><td>Ingresos autorizados del día. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definición en la línea <a class="el" href="confort_8cpp_source.html#l00091">91</a> del archivo <a class="el" href="confort_8cpp_source.html">confort.cpp</a>.</p>
+
+</div>
+</div>
+<a id="a5e2c645e5a996c7aedc163d9e41a2657" name="a5e2c645e5a996c7aedc163d9e41a2657"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5e2c645e5a996c7aedc163d9e41a2657">&#9670;&#160;</a></span>fijarVentilador()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void fijarVentilador </td>
+          <td>(</td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>encendido</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Enciende o apaga el ventilador de inmediato (se usa si falla el DHT11). </p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">encendido</td><td>true para encender. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definición en la línea <a class="el" href="confort_8cpp_source.html#l00082">82</a> del archivo <a class="el" href="confort_8cpp_source.html">confort.cpp</a>.</p>
+
+</div>
+</div>
+<a id="aad3cd7e01a40100163e1033302d8694e" name="aad3cd7e01a40100163e1033302d8694e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aad3cd7e01a40100163e1033302d8694e">&#9670;&#160;</a></span>iniciarVentilador()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void iniciarVentilador </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Deja el pin del relé como salida, con el ventilador apagado. </p>
+<p>Se llama desde <a class="el" href="main_8ino.html#a4fc01d736fe50cf5b977f755b675f11d" title="Inicializa los módulos del sistema.">setup()</a>. </p>
+
+<p class="definition">Definición en la línea <a class="el" href="confort_8cpp_source.html#l00075">75</a> del archivo <a class="el" href="confort_8cpp_source.html">confort.cpp</a>.</p>
+
+</div>
+</div>
+<a id="a2e0fe75b593524542c9fa611b85d299b" name="a2e0fe75b593524542c9fa611b85d299b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2e0fe75b593524542c9fa611b85d299b">&#9670;&#160;</a></span>ventiladorEncendido()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool ventiladorEncendido </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>true si el ventilador está encendido. </p>
+
+<p class="definition">Definición en la línea <a class="el" href="confort_8cpp_source.html#l00112">112</a> del archivo <a class="el" href="confort_8cpp_source.html">confort.cpp</a>.</p>
+
+</div>
+</div>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="confort_8h.html">confort.h</a></li>
+    <li class="footer">Generado por <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

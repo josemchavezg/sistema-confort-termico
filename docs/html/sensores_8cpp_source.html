@@ -1,0 +1,377 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Sistema de Confort Térmico con Control de Acceso: Archivo de código fuente sensores.cpp</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Sistema de Confort Térmico con Control de Acceso
+   </div>
+   <div id="projectbrief">Arduino Mega 2560 - Arquitectura Computacional, Universidad del Cauca</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generado por Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Buscar" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('sensores_8cpp_source.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Cargando...</div>
+<div class="SRStatus" id="Searching">Buscando...</div>
+<div class="SRStatus" id="NoMatches">Nada coincide</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">sensores.cpp</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="sensores_8cpp.html">Ir a la documentación de este archivo.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span></div>
+<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="preprocessor">#include &quot;<a class="code" href="sensores_8h.html">sensores.h</a>&quot;</span></div>
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="preprocessor">#include &quot;<a class="code" href="config_8h.html">config.h</a>&quot;</span></div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span><span class="preprocessor">#include &lt;SPI.h&gt;</span></div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="preprocessor">#include &lt;MFRC522.h&gt;</span></div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="preprocessor">#include &lt;DHT.h&gt;</span></div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span><span class="preprocessor">#include &lt;Average.h&gt;</span></div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span> </div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno"><a class="line" href="sensores_8cpp.html#a837e940f469b5527cfdf848e584ffb9b">   12</a></span><span class="keyword">static</span> DHT <a class="code hl_function" href="sensores_8cpp.html#a837e940f469b5527cfdf848e584ffb9b">dht</a>(<a class="code hl_define" href="config_8h.html#ae31e73ed29a89d681154d60c736d8892">PIN_DHT</a>, DHT11);</div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno"><a class="line" href="sensores_8cpp.html#a0cc55b6c0079caeb7a16fa6bf84eaf99">   13</a></span><span class="keyword">static</span> MFRC522 <a class="code hl_function" href="sensores_8cpp.html#a0cc55b6c0079caeb7a16fa6bf84eaf99">rfid</a>(<a class="code hl_define" href="config_8h.html#a94f682f71b4a56080ed71d61ff11566b">PIN_RFID_SS</a>, <a class="code hl_define" href="config_8h.html#ab4be5758bd0984dd6d300315e574d47f">PIN_RFID_RST</a>);</div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span> </div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span><span class="comment">// Últimas lecturas de cada sensor (tamaños de la Tabla 3 del informe).</span></div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno"><a class="line" href="sensores_8cpp.html#a8be2f69eed154cdbeb99605148a062cd">   16</a></span><span class="keyword">static</span> Average&lt;float&gt; <a class="code hl_function" href="sensores_8cpp.html#a8be2f69eed154cdbeb99605148a062cd">temps</a>(10);</div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno"><a class="line" href="sensores_8cpp.html#af6b215dc298ba04e3133ea468ab2abff">   17</a></span><span class="keyword">static</span> Average&lt;float&gt; <a class="code hl_function" href="sensores_8cpp.html#af6b215dc298ba04e3133ea468ab2abff">hums</a>(10);</div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno"><a class="line" href="sensores_8cpp.html#a085a76274e18ebf096a7e51337071c3c">   18</a></span><span class="keyword">static</span> Average&lt;int&gt;   <a class="code hl_function" href="sensores_8cpp.html#a085a76274e18ebf096a7e51337071c3c">luz</a>(20);</div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno"><a class="line" href="sensores_8cpp.html#a9825b111375f7b6959aad1f907d7b46e">   19</a></span><span class="keyword">static</span> Average&lt;int&gt;   <a class="code hl_function" href="sensores_8cpp.html#a9825b111375f7b6959aad1f907d7b46e">ruido</a>(40);</div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span> </div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno"><a class="line" href="sensores_8cpp.html#ace85b2b045f6191e43d239885b68e1b3">   21</a></span><span class="keyword">static</span> uint8_t <a class="code hl_variable" href="sensores_8cpp.html#ace85b2b045f6191e43d239885b68e1b3">fallasSeguidas</a> = 0;</div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno"><a class="line" href="sensores_8cpp.html#a8e010c226d1b88da1cafbaab1bd2939a">   22</a></span><span class="keyword">static</span> <span class="keywordtype">bool</span>    <a class="code hl_variable" href="sensores_8cpp.html#a8e010c226d1b88da1cafbaab1bd2939a">abierta</a> = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span> </div>
+<div class="foldopen" id="foldopen00024" data-start="{" data-end="}">
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno"><a class="line" href="sensores_8cpp.html#a97d7b63434444c128288c3c5ddbbe067">   24</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="sensores_8cpp.html#a97d7b63434444c128288c3c5ddbbe067">iniciarSensores</a>() {</div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span>  <a class="code hl_function" href="sensores_8cpp.html#a837e940f469b5527cfdf848e584ffb9b">dht</a>.begin();</div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span>  SPI.begin();</div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span>  <a class="code hl_function" href="sensores_8cpp.html#a0cc55b6c0079caeb7a16fa6bf84eaf99">rfid</a>.PCD_Init();</div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span>  pinMode(<a class="code hl_define" href="config_8h.html#a456010749e02571badfd3c3741165fd8">PIN_LUZ</a>, INPUT);</div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span>  pinMode(<a class="code hl_define" href="config_8h.html#a355ecb7b234a50fc7a4d31ba26c4184b">PIN_MIC</a>, INPUT);</div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span>  pinMode(<a class="code hl_define" href="config_8h.html#a9c80d45f4c5f9729887dcd301a26a342">PIN_HALL</a>, INPUT);</div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span>  <a class="code hl_function" href="sensores_8cpp.html#ac1a8e39098c32e953fe49fd79a5b6509">leerPuerta</a>();</div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span>}</div>
+</div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span> </div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span><span class="comment">// ---------------- DHT11 ----------------</span></div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span> </div>
+<div class="foldopen" id="foldopen00036" data-start="{" data-end="}">
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno"><a class="line" href="sensores_8cpp.html#a4ad5c05447ae52e6aa276a917e13cd7d">   36</a></span><span class="keywordtype">bool</span> <a class="code hl_function" href="sensores_8cpp.html#a4ad5c05447ae52e6aa276a917e13cd7d">leerDHT</a>() {</div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span>  <span class="keywordtype">float</span> t = <a class="code hl_function" href="sensores_8cpp.html#a837e940f469b5527cfdf848e584ffb9b">dht</a>.readTemperature();</div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span>  <span class="keywordtype">float</span> h = <a class="code hl_function" href="sensores_8cpp.html#a837e940f469b5527cfdf848e584ffb9b">dht</a>.readHumidity();</div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>  <span class="keywordflow">if</span> (isnan(t) || isnan(h)) {</div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span>    <span class="keywordflow">if</span> (<a class="code hl_variable" href="sensores_8cpp.html#ace85b2b045f6191e43d239885b68e1b3">fallasSeguidas</a> &lt; 255) <a class="code hl_variable" href="sensores_8cpp.html#ace85b2b045f6191e43d239885b68e1b3">fallasSeguidas</a>++;</div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>    <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>  }</div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>  <a class="code hl_variable" href="sensores_8cpp.html#ace85b2b045f6191e43d239885b68e1b3">fallasSeguidas</a> = 0;</div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>  <a class="code hl_function" href="sensores_8cpp.html#a8be2f69eed154cdbeb99605148a062cd">temps</a>.push(t);</div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>  <a class="code hl_function" href="sensores_8cpp.html#af6b215dc298ba04e3133ea468ab2abff">hums</a>.push(h);</div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>  <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>}</div>
+</div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span> </div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno"><a class="line" href="sensores_8cpp.html#adacce988c059968b6ae7f21372fbc4b1">   49</a></span><span class="keywordtype">bool</span> <a class="code hl_function" href="sensores_8cpp.html#adacce988c059968b6ae7f21372fbc4b1">hayDatosDHT</a>()        { <span class="keywordflow">return</span> <a class="code hl_function" href="sensores_8cpp.html#a8be2f69eed154cdbeb99605148a062cd">temps</a>.getCount() &gt; 0; }</div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno"><a class="line" href="sensores_8cpp.html#ab74d540fa94857bc404983e32c772359">   50</a></span><span class="keywordtype">bool</span> <a class="code hl_function" href="sensores_8cpp.html#ab74d540fa94857bc404983e32c772359">fallaDHT</a>()           { <span class="keywordflow">return</span> <a class="code hl_variable" href="sensores_8cpp.html#ace85b2b045f6191e43d239885b68e1b3">fallasSeguidas</a> &gt;= <a class="code hl_define" href="config_8h.html#a10875724384d3a1955758a57b4d8b01e">FALLAS_DHT</a>; }</div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno"><a class="line" href="sensores_8cpp.html#a57fb13bf99c2e31bec3d121af4e871e4">   51</a></span><span class="keywordtype">float</span> <a class="code hl_function" href="sensores_8cpp.html#a57fb13bf99c2e31bec3d121af4e871e4">temperaturaMedia</a>()  { <span class="keywordflow">return</span> <a class="code hl_function" href="sensores_8cpp.html#adacce988c059968b6ae7f21372fbc4b1">hayDatosDHT</a>() ? <a class="code hl_function" href="sensores_8cpp.html#a8be2f69eed154cdbeb99605148a062cd">temps</a>.mean() : NAN; }</div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno"><a class="line" href="sensores_8cpp.html#a0a933f6b24e82b10785bc1e77b3f0036">   52</a></span><span class="keywordtype">float</span> <a class="code hl_function" href="sensores_8cpp.html#a0a933f6b24e82b10785bc1e77b3f0036">humedadMedia</a>()      { <span class="keywordflow">return</span> <a class="code hl_function" href="sensores_8cpp.html#adacce988c059968b6ae7f21372fbc4b1">hayDatosDHT</a>() ? <a class="code hl_function" href="sensores_8cpp.html#af6b215dc298ba04e3133ea468ab2abff">hums</a>.mean()  : NAN; }</div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span> </div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span><span class="comment">// ---------------- Luz ----------------</span></div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span> </div>
+<div class="foldopen" id="foldopen00056" data-start="{" data-end="}">
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno"><a class="line" href="sensores_8cpp.html#a6d28d5b7e28850d29ef1f2745fd6d610">   56</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="sensores_8cpp.html#a6d28d5b7e28850d29ef1f2745fd6d610">leerLuz</a>() {</div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span>  <a class="code hl_function" href="sensores_8cpp.html#a085a76274e18ebf096a7e51337071c3c">luz</a>.push(analogRead(<a class="code hl_define" href="config_8h.html#a456010749e02571badfd3c3741165fd8">PIN_LUZ</a>));</div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>}</div>
+</div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span> </div>
+<div class="foldopen" id="foldopen00060" data-start="{" data-end="}">
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno"><a class="line" href="sensores_8cpp.html#a773bf8adf710f43e3c7bbe35d58fe15e">   60</a></span><span class="keyword">const</span> <span class="keywordtype">char</span> *<a class="code hl_function" href="sensores_8cpp.html#a773bf8adf710f43e3c7bbe35d58fe15e">nivelLuz</a>() {</div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>  <span class="keywordflow">if</span> (<a class="code hl_function" href="sensores_8cpp.html#a085a76274e18ebf096a7e51337071c3c">luz</a>.getCount() == 0) <span class="keywordflow">return</span> <span class="stringliteral">&quot;--&quot;</span>;</div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>  <span class="keywordtype">float</span> m = <a class="code hl_function" href="sensores_8cpp.html#a085a76274e18ebf096a7e51337071c3c">luz</a>.mean();</div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>  <span class="keywordflow">if</span> (m &lt; <a class="code hl_define" href="config_8h.html#afbe3cdd79976a5ba83674d3619771741">LUZ_BAJA</a>) <span class="keywordflow">return</span> <span class="stringliteral">&quot;Baja&quot;</span>;</div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>  <span class="keywordflow">if</span> (m &gt; <a class="code hl_define" href="config_8h.html#a0ef9a27a38a7854c4d20432f8043b342">LUZ_ALTA</a>) <span class="keywordflow">return</span> <span class="stringliteral">&quot;Alta&quot;</span>;</div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>  <span class="keywordflow">return</span> <span class="stringliteral">&quot;OK&quot;</span>;</div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>}</div>
+</div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span> </div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span><span class="comment">// ---------------- Micrófono ----------------</span></div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span> </div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno"><a class="line" href="sensores_8cpp.html#a5b7729830bd4e7d5e88759ab5db0cfb0">   70</a></span><span class="keyword">static</span> <span class="keywordtype">int</span> <a class="code hl_variable" href="sensores_8cpp.html#a5b7729830bd4e7d5e88759ab5db0cfb0">micMin</a> = 1023;</div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno"><a class="line" href="sensores_8cpp.html#ad39f9a6fd683e90405a03c54e3b866c2">   71</a></span><span class="keyword">static</span> <span class="keywordtype">int</span> <a class="code hl_variable" href="sensores_8cpp.html#ad39f9a6fd683e90405a03c54e3b866c2">micMax</a> = 0;</div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno"><a class="line" href="sensores_8cpp.html#a6dd040297962905bdefdb62bbf748631">   72</a></span><span class="keyword">static</span> <span class="keywordtype">int</span> <a class="code hl_variable" href="sensores_8cpp.html#a6dd040297962905bdefdb62bbf748631">picoRuido</a> = 0;     <span class="comment">// Mayor amplitud desde la última consulta de estadísticas</span></div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span> </div>
+<div class="foldopen" id="foldopen00074" data-start="{" data-end="}">
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno"><a class="line" href="sensores_8cpp.html#abf4988621185351de70cd1bf21ba0cb4">   74</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="sensores_8cpp.html#abf4988621185351de70cd1bf21ba0cb4">muestrearMicrofono</a>() {</div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span>  <span class="keywordtype">int</span> v = analogRead(<a class="code hl_define" href="config_8h.html#a355ecb7b234a50fc7a4d31ba26c4184b">PIN_MIC</a>);</div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span>  <span class="keywordflow">if</span> (v &lt; <a class="code hl_variable" href="sensores_8cpp.html#a5b7729830bd4e7d5e88759ab5db0cfb0">micMin</a>) <a class="code hl_variable" href="sensores_8cpp.html#a5b7729830bd4e7d5e88759ab5db0cfb0">micMin</a> = v;</div>
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span>  <span class="keywordflow">if</span> (v &gt; <a class="code hl_variable" href="sensores_8cpp.html#ad39f9a6fd683e90405a03c54e3b866c2">micMax</a>) <a class="code hl_variable" href="sensores_8cpp.html#ad39f9a6fd683e90405a03c54e3b866c2">micMax</a> = v;</div>
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span>}</div>
+</div>
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span> </div>
+<div class="foldopen" id="foldopen00080" data-start="{" data-end="}">
+<div class="line"><a id="l00080" name="l00080"></a><span class="lineno"><a class="line" href="sensores_8cpp.html#af29e7a3b6cde1ed9b03ac0d9a98bf6c1">   80</a></span><span class="keywordtype">int</span> <a class="code hl_function" href="sensores_8cpp.html#af29e7a3b6cde1ed9b03ac0d9a98bf6c1">leerMicrofono</a>() {</div>
+<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span>  <span class="keywordtype">int</span> amplitud = (<a class="code hl_variable" href="sensores_8cpp.html#ad39f9a6fd683e90405a03c54e3b866c2">micMax</a> &gt;= <a class="code hl_variable" href="sensores_8cpp.html#a5b7729830bd4e7d5e88759ab5db0cfb0">micMin</a>) ? <a class="code hl_variable" href="sensores_8cpp.html#ad39f9a6fd683e90405a03c54e3b866c2">micMax</a> - <a class="code hl_variable" href="sensores_8cpp.html#a5b7729830bd4e7d5e88759ab5db0cfb0">micMin</a> : 0;</div>
+<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span>  <a class="code hl_variable" href="sensores_8cpp.html#a5b7729830bd4e7d5e88759ab5db0cfb0">micMin</a> = 1023;</div>
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span>  <a class="code hl_variable" href="sensores_8cpp.html#ad39f9a6fd683e90405a03c54e3b866c2">micMax</a> = 0;</div>
+<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span>  <span class="keywordflow">if</span> (amplitud &gt; <a class="code hl_variable" href="sensores_8cpp.html#a6dd040297962905bdefdb62bbf748631">picoRuido</a>) <a class="code hl_variable" href="sensores_8cpp.html#a6dd040297962905bdefdb62bbf748631">picoRuido</a> = amplitud;</div>
+<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span>  <span class="keywordflow">if</span> (amplitud &gt;= <a class="code hl_define" href="config_8h.html#afaaf16a1d40dcb77ad86404317e0dd9e">UMBRAL_GOLPE</a> / 2) {          <span class="comment">// Registro de sonidos fuertes, para calibrar</span></div>
+<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span>    Serial.print(F(<span class="stringliteral">&quot;Sonido fuerte: amplitud=&quot;</span>));</div>
+<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span>    Serial.println(amplitud);</div>
+<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span>  }</div>
+<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span>  <span class="keywordflow">return</span> amplitud;</div>
+<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span>}</div>
+</div>
+<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span> </div>
+<div class="foldopen" id="foldopen00092" data-start="{" data-end="}">
+<div class="line"><a id="l00092" name="l00092"></a><span class="lineno"><a class="line" href="sensores_8cpp.html#a26f7d85ea0c90ac9b7982bc4e06705b6">   92</a></span><span class="keywordtype">bool</span> <a class="code hl_function" href="sensores_8cpp.html#a26f7d85ea0c90ac9b7982bc4e06705b6">esGolpe</a>(<span class="keywordtype">int</span> amplitud) {</div>
+<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span>  <span class="comment">// Primero se compara contra el ruido de fondo SIN incluir esta lectura,</span></div>
+<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span>  <span class="comment">// y después se guarda; así un golpe no &quot;sube&quot; su propio umbral.</span></div>
+<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span>  <span class="keywordtype">bool</span> golpe = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span>  <span class="keywordflow">if</span> (amplitud &gt;= <a class="code hl_define" href="config_8h.html#afaaf16a1d40dcb77ad86404317e0dd9e">UMBRAL_GOLPE</a>) {</div>
+<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span>    <span class="keywordflow">if</span> (<a class="code hl_function" href="sensores_8cpp.html#a9825b111375f7b6959aad1f907d7b46e">ruido</a>.getCount() &lt; 5) {</div>
+<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span>      golpe = <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span>    } <span class="keywordflow">else</span> {</div>
+<div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span>      <span class="keywordtype">float</span> limite = <a class="code hl_function" href="sensores_8cpp.html#a9825b111375f7b6959aad1f907d7b46e">ruido</a>.mean() + <a class="code hl_define" href="config_8h.html#a6b481aec1fc75962c643385ba62418cd">K_GOLPE</a> * <a class="code hl_function" href="sensores_8cpp.html#a9825b111375f7b6959aad1f907d7b46e">ruido</a>.stddev();</div>
+<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span>      golpe = amplitud &gt; limite;</div>
+<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span>    }</div>
+<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span>  }</div>
+<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span>  <a class="code hl_function" href="sensores_8cpp.html#a9825b111375f7b6959aad1f907d7b46e">ruido</a>.push(amplitud);</div>
+<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span>  <span class="keywordflow">return</span> golpe;</div>
+<div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span>}</div>
+</div>
+<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span> </div>
+<div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span><span class="comment">// ---------------- Puerta ----------------</span></div>
+<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span> </div>
+<div class="foldopen" id="foldopen00110" data-start="{" data-end="}">
+<div class="line"><a id="l00110" name="l00110"></a><span class="lineno"><a class="line" href="sensores_8cpp.html#ac1a8e39098c32e953fe49fd79a5b6509">  110</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="sensores_8cpp.html#ac1a8e39098c32e953fe49fd79a5b6509">leerPuerta</a>() {</div>
+<div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span>  <span class="keywordtype">int</span> v = analogRead(<a class="code hl_define" href="config_8h.html#a9c80d45f4c5f9729887dcd301a26a342">PIN_HALL</a>);</div>
+<div class="line"><a id="l00112" name="l00112"></a><span class="lineno">  112</span>  <span class="keywordtype">int</span> desvio = abs(v - <a class="code hl_define" href="config_8h.html#a50e08cfe2fa436c80e0a9f4f9dba3169">HALL_REPOSO</a>);</div>
+<div class="line"><a id="l00113" name="l00113"></a><span class="lineno">  113</span>  <span class="comment">// Histéresis: para cambiar de estado hay que pasar el margen con holgura,</span></div>
+<div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span>  <span class="comment">// así una lectura justo en el límite no hace que &quot;abra y cierre&quot; sola.</span></div>
+<div class="line"><a id="l00115" name="l00115"></a><span class="lineno">  115</span>  <span class="keywordflow">if</span> (<a class="code hl_variable" href="sensores_8cpp.html#a8e010c226d1b88da1cafbaab1bd2939a">abierta</a> &amp;&amp; desvio &gt; <a class="code hl_define" href="config_8h.html#a4d570f8c01436f140ed43e910174e4d3">HALL_MARGEN</a> + 10) <a class="code hl_variable" href="sensores_8cpp.html#a8e010c226d1b88da1cafbaab1bd2939a">abierta</a> = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00116" name="l00116"></a><span class="lineno">  116</span>  <span class="keywordflow">else</span> <span class="keywordflow">if</span> (!<a class="code hl_variable" href="sensores_8cpp.html#a8e010c226d1b88da1cafbaab1bd2939a">abierta</a> &amp;&amp; desvio &lt; <a class="code hl_define" href="config_8h.html#a4d570f8c01436f140ed43e910174e4d3">HALL_MARGEN</a> - 10) <a class="code hl_variable" href="sensores_8cpp.html#a8e010c226d1b88da1cafbaab1bd2939a">abierta</a> = <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00117" name="l00117"></a><span class="lineno">  117</span>}</div>
+</div>
+<div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span> </div>
+<div class="foldopen" id="foldopen00119" data-start="{" data-end="}">
+<div class="line"><a id="l00119" name="l00119"></a><span class="lineno"><a class="line" href="sensores_8cpp.html#aa261b89c5e980d244318df85ecb75625">  119</a></span><span class="keywordtype">bool</span> <a class="code hl_function" href="sensores_8cpp.html#aa261b89c5e980d244318df85ecb75625">puertaAbierta</a>() {</div>
+<div class="line"><a id="l00120" name="l00120"></a><span class="lineno">  120</span><span class="preprocessor">#if USAR_HALL</span></div>
+<div class="line"><a id="l00121" name="l00121"></a><span class="lineno">  121</span>  <span class="keywordflow">return</span> <a class="code hl_variable" href="sensores_8cpp.html#a8e010c226d1b88da1cafbaab1bd2939a">abierta</a>;</div>
+<div class="line"><a id="l00122" name="l00122"></a><span class="lineno">  122</span><span class="preprocessor">#else</span></div>
+<div class="line"><a id="l00123" name="l00123"></a><span class="lineno">  123</span>  <span class="keywordflow">return</span> <span class="keyword">false</span>;  <span class="comment">// Sin imán: se ignora el sensor para poder probar lo demás</span></div>
+<div class="line"><a id="l00124" name="l00124"></a><span class="lineno">  124</span><span class="preprocessor">#endif</span></div>
+<div class="line"><a id="l00125" name="l00125"></a><span class="lineno">  125</span>}</div>
+</div>
+<div class="line"><a id="l00126" name="l00126"></a><span class="lineno">  126</span> </div>
+<div class="line"><a id="l00127" name="l00127"></a><span class="lineno">  127</span><span class="comment">// ---------------- RFID ----------------</span></div>
+<div class="line"><a id="l00128" name="l00128"></a><span class="lineno">  128</span> </div>
+<div class="foldopen" id="foldopen00129" data-start="{" data-end="}">
+<div class="line"><a id="l00129" name="l00129"></a><span class="lineno"><a class="line" href="sensores_8cpp.html#a333f690ad67dd67e35b1317d2d697502">  129</a></span><span class="keywordtype">bool</span> <a class="code hl_function" href="sensores_8cpp.html#a333f690ad67dd67e35b1317d2d697502">leerTarjeta</a>(<span class="keywordtype">byte</span> uid[4]) {</div>
+<div class="line"><a id="l00130" name="l00130"></a><span class="lineno">  130</span>  <span class="keywordflow">if</span> (!<a class="code hl_function" href="sensores_8cpp.html#a0cc55b6c0079caeb7a16fa6bf84eaf99">rfid</a>.PICC_IsNewCardPresent()) <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00131" name="l00131"></a><span class="lineno">  131</span>  <span class="keywordflow">if</span> (!<a class="code hl_function" href="sensores_8cpp.html#a0cc55b6c0079caeb7a16fa6bf84eaf99">rfid</a>.PICC_ReadCardSerial()) <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00132" name="l00132"></a><span class="lineno">  132</span>  <span class="keywordflow">for</span> (uint8_t i = 0; i &lt; 4; i++) {</div>
+<div class="line"><a id="l00133" name="l00133"></a><span class="lineno">  133</span>    uid[i] = (i &lt; <a class="code hl_function" href="sensores_8cpp.html#a0cc55b6c0079caeb7a16fa6bf84eaf99">rfid</a>.uid.size) ? <a class="code hl_function" href="sensores_8cpp.html#a0cc55b6c0079caeb7a16fa6bf84eaf99">rfid</a>.uid.uidByte[i] : 0;</div>
+<div class="line"><a id="l00134" name="l00134"></a><span class="lineno">  134</span>  }</div>
+<div class="line"><a id="l00135" name="l00135"></a><span class="lineno">  135</span>  <a class="code hl_function" href="sensores_8cpp.html#a0cc55b6c0079caeb7a16fa6bf84eaf99">rfid</a>.PICC_HaltA();       <span class="comment">// Detiene la tarjeta para no leerla dos veces</span></div>
+<div class="line"><a id="l00136" name="l00136"></a><span class="lineno">  136</span>  <a class="code hl_function" href="sensores_8cpp.html#a0cc55b6c0079caeb7a16fa6bf84eaf99">rfid</a>.PCD_StopCrypto1();</div>
+<div class="line"><a id="l00137" name="l00137"></a><span class="lineno">  137</span>  <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00138" name="l00138"></a><span class="lineno">  138</span>}</div>
+</div>
+<div class="line"><a id="l00139" name="l00139"></a><span class="lineno">  139</span> </div>
+<div class="line"><a id="l00140" name="l00140"></a><span class="lineno">  140</span><span class="comment">// ---------------- Estadísticas ----------------</span></div>
+<div class="line"><a id="l00141" name="l00141"></a><span class="lineno">  141</span> </div>
+<div class="foldopen" id="foldopen00142" data-start="{" data-end="}">
+<div class="line"><a id="l00142" name="l00142"></a><span class="lineno"><a class="line" href="sensores_8cpp.html#a86761ed160846b9686ddce42a25927af">  142</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="sensores_8cpp.html#a86761ed160846b9686ddce42a25927af">imprimirEstadisticas</a>() {</div>
+<div class="line"><a id="l00143" name="l00143"></a><span class="lineno">  143</span>  Serial.println(F(<span class="stringliteral">&quot;---- Estadisticas (Average) ----&quot;</span>));</div>
+<div class="line"><a id="l00144" name="l00144"></a><span class="lineno">  144</span>  <span class="keywordflow">if</span> (<a class="code hl_function" href="sensores_8cpp.html#adacce988c059968b6ae7f21372fbc4b1">hayDatosDHT</a>()) {</div>
+<div class="line"><a id="l00145" name="l00145"></a><span class="lineno">  145</span>    Serial.print(F(<span class="stringliteral">&quot;Temp  n=&quot;</span>)); Serial.print(<a class="code hl_function" href="sensores_8cpp.html#a8be2f69eed154cdbeb99605148a062cd">temps</a>.getCount());</div>
+<div class="line"><a id="l00146" name="l00146"></a><span class="lineno">  146</span>    Serial.print(F(<span class="stringliteral">&quot; media=&quot;</span>)); Serial.print(<a class="code hl_function" href="sensores_8cpp.html#a8be2f69eed154cdbeb99605148a062cd">temps</a>.mean(), 2);</div>
+<div class="line"><a id="l00147" name="l00147"></a><span class="lineno">  147</span>    Serial.print(F(<span class="stringliteral">&quot; moda=&quot;</span>));  Serial.print(<a class="code hl_function" href="sensores_8cpp.html#a8be2f69eed154cdbeb99605148a062cd">temps</a>.mode(), 1);</div>
+<div class="line"><a id="l00148" name="l00148"></a><span class="lineno">  148</span>    Serial.print(F(<span class="stringliteral">&quot; min=&quot;</span>));   Serial.print(<a class="code hl_function" href="sensores_8cpp.html#a8be2f69eed154cdbeb99605148a062cd">temps</a>.minimum(), 1);</div>
+<div class="line"><a id="l00149" name="l00149"></a><span class="lineno">  149</span>    Serial.print(F(<span class="stringliteral">&quot; max=&quot;</span>));   Serial.print(<a class="code hl_function" href="sensores_8cpp.html#a8be2f69eed154cdbeb99605148a062cd">temps</a>.maximum(), 1);</div>
+<div class="line"><a id="l00150" name="l00150"></a><span class="lineno">  150</span>    Serial.print(F(<span class="stringliteral">&quot; desv=&quot;</span>));  Serial.println(<a class="code hl_function" href="sensores_8cpp.html#a8be2f69eed154cdbeb99605148a062cd">temps</a>.stddev(), 2);</div>
+<div class="line"><a id="l00151" name="l00151"></a><span class="lineno">  151</span> </div>
+<div class="line"><a id="l00152" name="l00152"></a><span class="lineno">  152</span>    Serial.print(F(<span class="stringliteral">&quot;Humed n=&quot;</span>)); Serial.print(<a class="code hl_function" href="sensores_8cpp.html#af6b215dc298ba04e3133ea468ab2abff">hums</a>.getCount());</div>
+<div class="line"><a id="l00153" name="l00153"></a><span class="lineno">  153</span>    Serial.print(F(<span class="stringliteral">&quot; media=&quot;</span>)); Serial.print(<a class="code hl_function" href="sensores_8cpp.html#af6b215dc298ba04e3133ea468ab2abff">hums</a>.mean(), 2);</div>
+<div class="line"><a id="l00154" name="l00154"></a><span class="lineno">  154</span>    Serial.print(F(<span class="stringliteral">&quot; min=&quot;</span>));   Serial.print(<a class="code hl_function" href="sensores_8cpp.html#af6b215dc298ba04e3133ea468ab2abff">hums</a>.minimum(), 1);</div>
+<div class="line"><a id="l00155" name="l00155"></a><span class="lineno">  155</span>    Serial.print(F(<span class="stringliteral">&quot; max=&quot;</span>));   Serial.print(<a class="code hl_function" href="sensores_8cpp.html#af6b215dc298ba04e3133ea468ab2abff">hums</a>.maximum(), 1);</div>
+<div class="line"><a id="l00156" name="l00156"></a><span class="lineno">  156</span>    Serial.print(F(<span class="stringliteral">&quot; desv=&quot;</span>));  Serial.println(<a class="code hl_function" href="sensores_8cpp.html#af6b215dc298ba04e3133ea468ab2abff">hums</a>.stddev(), 2);</div>
+<div class="line"><a id="l00157" name="l00157"></a><span class="lineno">  157</span> </div>
+<div class="line"><a id="l00158" name="l00158"></a><span class="lineno">  158</span>    <span class="comment">// Histograma: cuántas lecturas de temperatura caen en cada grado.</span></div>
+<div class="line"><a id="l00159" name="l00159"></a><span class="lineno">  159</span>    <span class="keywordtype">int</span> tMin = (int)floor(<a class="code hl_function" href="sensores_8cpp.html#a8be2f69eed154cdbeb99605148a062cd">temps</a>.minimum());</div>
+<div class="line"><a id="l00160" name="l00160"></a><span class="lineno">  160</span>    <span class="keywordtype">int</span> tMax = (int)floor(<a class="code hl_function" href="sensores_8cpp.html#a8be2f69eed154cdbeb99605148a062cd">temps</a>.maximum());</div>
+<div class="line"><a id="l00161" name="l00161"></a><span class="lineno">  161</span>    Serial.println(F(<span class="stringliteral">&quot;Histograma de temperatura:&quot;</span>));</div>
+<div class="line"><a id="l00162" name="l00162"></a><span class="lineno">  162</span>    <span class="keywordflow">for</span> (<span class="keywordtype">int</span> g = tMin; g &lt;= tMax; g++) {</div>
+<div class="line"><a id="l00163" name="l00163"></a><span class="lineno">  163</span>      uint8_t cuenta = 0;</div>
+<div class="line"><a id="l00164" name="l00164"></a><span class="lineno">  164</span>      <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = 0; i &lt; <a class="code hl_function" href="sensores_8cpp.html#a8be2f69eed154cdbeb99605148a062cd">temps</a>.getCount(); i++) {</div>
+<div class="line"><a id="l00165" name="l00165"></a><span class="lineno">  165</span>        <span class="keywordflow">if</span> ((<span class="keywordtype">int</span>)floor(<a class="code hl_function" href="sensores_8cpp.html#a8be2f69eed154cdbeb99605148a062cd">temps</a>.get(i)) == g) cuenta++;</div>
+<div class="line"><a id="l00166" name="l00166"></a><span class="lineno">  166</span>      }</div>
+<div class="line"><a id="l00167" name="l00167"></a><span class="lineno">  167</span>      Serial.print(F(<span class="stringliteral">&quot;  &quot;</span>)); Serial.print(g); Serial.print(F(<span class="stringliteral">&quot;C: &quot;</span>));</div>
+<div class="line"><a id="l00168" name="l00168"></a><span class="lineno">  168</span>      <span class="keywordflow">for</span> (uint8_t k = 0; k &lt; cuenta; k++) Serial.print(<span class="charliteral">&#39;#&#39;</span>);</div>
+<div class="line"><a id="l00169" name="l00169"></a><span class="lineno">  169</span>      Serial.print(<span class="charliteral">&#39; &#39;</span>); Serial.println(cuenta);</div>
+<div class="line"><a id="l00170" name="l00170"></a><span class="lineno">  170</span>    }</div>
+<div class="line"><a id="l00171" name="l00171"></a><span class="lineno">  171</span>  } <span class="keywordflow">else</span> {</div>
+<div class="line"><a id="l00172" name="l00172"></a><span class="lineno">  172</span>    Serial.println(F(<span class="stringliteral">&quot;Sin datos del DHT11&quot;</span>));</div>
+<div class="line"><a id="l00173" name="l00173"></a><span class="lineno">  173</span>  }</div>
+<div class="line"><a id="l00174" name="l00174"></a><span class="lineno">  174</span> </div>
+<div class="line"><a id="l00175" name="l00175"></a><span class="lineno">  175</span>  <span class="keywordflow">if</span> (<a class="code hl_function" href="sensores_8cpp.html#a085a76274e18ebf096a7e51337071c3c">luz</a>.getCount() &gt; 0) {</div>
+<div class="line"><a id="l00176" name="l00176"></a><span class="lineno">  176</span>    Serial.print(F(<span class="stringliteral">&quot;Luz   media=&quot;</span>)); Serial.print(<a class="code hl_function" href="sensores_8cpp.html#a085a76274e18ebf096a7e51337071c3c">luz</a>.mean(), 1);</div>
+<div class="line"><a id="l00177" name="l00177"></a><span class="lineno">  177</span>    Serial.print(F(<span class="stringliteral">&quot; min=&quot;</span>)); Serial.print(<a class="code hl_function" href="sensores_8cpp.html#a085a76274e18ebf096a7e51337071c3c">luz</a>.minimum());</div>
+<div class="line"><a id="l00178" name="l00178"></a><span class="lineno">  178</span>    Serial.print(F(<span class="stringliteral">&quot; max=&quot;</span>)); Serial.print(<a class="code hl_function" href="sensores_8cpp.html#a085a76274e18ebf096a7e51337071c3c">luz</a>.maximum());</div>
+<div class="line"><a id="l00179" name="l00179"></a><span class="lineno">  179</span>    Serial.print(F(<span class="stringliteral">&quot; nivel=&quot;</span>)); Serial.println(<a class="code hl_function" href="sensores_8cpp.html#a773bf8adf710f43e3c7bbe35d58fe15e">nivelLuz</a>());</div>
+<div class="line"><a id="l00180" name="l00180"></a><span class="lineno">  180</span>  }</div>
+<div class="line"><a id="l00181" name="l00181"></a><span class="lineno">  181</span>  <span class="keywordflow">if</span> (<a class="code hl_function" href="sensores_8cpp.html#a9825b111375f7b6959aad1f907d7b46e">ruido</a>.getCount() &gt; 0) {</div>
+<div class="line"><a id="l00182" name="l00182"></a><span class="lineno">  182</span>    Serial.print(F(<span class="stringliteral">&quot;Ruido media=&quot;</span>)); Serial.print(<a class="code hl_function" href="sensores_8cpp.html#a9825b111375f7b6959aad1f907d7b46e">ruido</a>.mean(), 1);</div>
+<div class="line"><a id="l00183" name="l00183"></a><span class="lineno">  183</span>    Serial.print(F(<span class="stringliteral">&quot; desv=&quot;</span>)); Serial.print(<a class="code hl_function" href="sensores_8cpp.html#a9825b111375f7b6959aad1f907d7b46e">ruido</a>.stddev(), 1);</div>
+<div class="line"><a id="l00184" name="l00184"></a><span class="lineno">  184</span>    Serial.print(F(<span class="stringliteral">&quot; max=&quot;</span>)); Serial.print(<a class="code hl_function" href="sensores_8cpp.html#a9825b111375f7b6959aad1f907d7b46e">ruido</a>.maximum());</div>
+<div class="line"><a id="l00185" name="l00185"></a><span class="lineno">  185</span>  }</div>
+<div class="line"><a id="l00186" name="l00186"></a><span class="lineno">  186</span>  Serial.print(F(<span class="stringliteral">&quot; | pico desde la ultima consulta=&quot;</span>)); Serial.println(<a class="code hl_variable" href="sensores_8cpp.html#a6dd040297962905bdefdb62bbf748631">picoRuido</a>);</div>
+<div class="line"><a id="l00187" name="l00187"></a><span class="lineno">  187</span>  <a class="code hl_variable" href="sensores_8cpp.html#a6dd040297962905bdefdb62bbf748631">picoRuido</a> = 0;</div>
+<div class="line"><a id="l00188" name="l00188"></a><span class="lineno">  188</span>  Serial.print(F(<span class="stringliteral">&quot;Hall  lectura=&quot;</span>)); Serial.print(analogRead(<a class="code hl_define" href="config_8h.html#a9c80d45f4c5f9729887dcd301a26a342">PIN_HALL</a>));</div>
+<div class="line"><a id="l00189" name="l00189"></a><span class="lineno">  189</span>  Serial.print(F(<span class="stringliteral">&quot; puerta=&quot;</span>)); Serial.println(<a class="code hl_variable" href="sensores_8cpp.html#a8e010c226d1b88da1cafbaab1bd2939a">abierta</a> ? F(<span class="stringliteral">&quot;ABIERTA&quot;</span>) : F(<span class="stringliteral">&quot;cerrada&quot;</span>));</div>
+<div class="line"><a id="l00190" name="l00190"></a><span class="lineno">  190</span>}</div>
+</div>
+<div class="ttc" id="aconfig_8h_html"><div class="ttname"><a href="config_8h.html">config.h</a></div><div class="ttdoc">Pines, tiempos y límites del sistema, reunidos en un solo lugar.</div></div>
+<div class="ttc" id="aconfig_8h_html_a0ef9a27a38a7854c4d20432f8043b342"><div class="ttname"><a href="config_8h.html#a0ef9a27a38a7854c4d20432f8043b342">LUZ_ALTA</a></div><div class="ttdeci">#define LUZ_ALTA</div><div class="ttdoc">Promedio de luz por encima del cual se considera &quot;Alta&quot; (calibrar).</div><div class="ttdef"><b>Definición</b> <a href="config_8h_source.html#l00072">config.h:72</a></div></div>
+<div class="ttc" id="aconfig_8h_html_a10875724384d3a1955758a57b4d8b01e"><div class="ttname"><a href="config_8h.html#a10875724384d3a1955758a57b4d8b01e">FALLAS_DHT</a></div><div class="ttdeci">#define FALLAS_DHT</div><div class="ttdoc">Lecturas fallidas seguidas para la alarma A7.</div><div class="ttdef"><b>Definición</b> <a href="config_8h_source.html#l00091">config.h:91</a></div></div>
+<div class="ttc" id="aconfig_8h_html_a355ecb7b234a50fc7a4d31ba26c4184b"><div class="ttname"><a href="config_8h.html#a355ecb7b234a50fc7a4d31ba26c4184b">PIN_MIC</a></div><div class="ttdeci">#define PIN_MIC</div><div class="ttdoc">Micrófono KY-037.</div><div class="ttdef"><b>Definición</b> <a href="config_8h_source.html#l00030">config.h:30</a></div></div>
+<div class="ttc" id="aconfig_8h_html_a456010749e02571badfd3c3741165fd8"><div class="ttname"><a href="config_8h.html#a456010749e02571badfd3c3741165fd8">PIN_LUZ</a></div><div class="ttdeci">#define PIN_LUZ</div><div class="ttdoc">Sensor de luz KY-018.</div><div class="ttdef"><b>Definición</b> <a href="config_8h_source.html#l00029">config.h:29</a></div></div>
+<div class="ttc" id="aconfig_8h_html_a4d570f8c01436f140ed43e910174e4d3"><div class="ttname"><a href="config_8h.html#a4d570f8c01436f140ed43e910174e4d3">HALL_MARGEN</a></div><div class="ttdeci">#define HALL_MARGEN</div><div class="ttdoc">Desvío desde el reposo que indica imán cerca (calibrar con el imán).</div><div class="ttdef"><b>Definición</b> <a href="config_8h_source.html#l00068">config.h:68</a></div></div>
+<div class="ttc" id="aconfig_8h_html_a50e08cfe2fa436c80e0a9f4f9dba3169"><div class="ttname"><a href="config_8h.html#a50e08cfe2fa436c80e0a9f4f9dba3169">HALL_REPOSO</a></div><div class="ttdeci">#define HALL_REPOSO</div><div class="ttdoc">Lectura del Hall sin imán (medida: 512).</div><div class="ttdef"><b>Definición</b> <a href="config_8h_source.html#l00067">config.h:67</a></div></div>
+<div class="ttc" id="aconfig_8h_html_a6b481aec1fc75962c643385ba62418cd"><div class="ttname"><a href="config_8h.html#a6b481aec1fc75962c643385ba62418cd">K_GOLPE</a></div><div class="ttdeci">#define K_GOLPE</div><div class="ttdoc">Además del umbral, el golpe debe superar media + K_GOLPE * desviación del ruido.</div><div class="ttdef"><b>Definición</b> <a href="config_8h_source.html#l00070">config.h:70</a></div></div>
+<div class="ttc" id="aconfig_8h_html_a94f682f71b4a56080ed71d61ff11566b"><div class="ttname"><a href="config_8h.html#a94f682f71b4a56080ed71d61ff11566b">PIN_RFID_SS</a></div><div class="ttdeci">#define PIN_RFID_SS</div><div class="ttdoc">SDA / SS del lector RFID.</div><div class="ttdef"><b>Definición</b> <a href="config_8h_source.html#l00013">config.h:13</a></div></div>
+<div class="ttc" id="aconfig_8h_html_a9c80d45f4c5f9729887dcd301a26a342"><div class="ttname"><a href="config_8h.html#a9c80d45f4c5f9729887dcd301a26a342">PIN_HALL</a></div><div class="ttdeci">#define PIN_HALL</div><div class="ttdoc">Sensor Hall KY-024 (salida analógica A0).</div><div class="ttdef"><b>Definición</b> <a href="config_8h_source.html#l00031">config.h:31</a></div></div>
+<div class="ttc" id="aconfig_8h_html_ab4be5758bd0984dd6d300315e574d47f"><div class="ttname"><a href="config_8h.html#ab4be5758bd0984dd6d300315e574d47f">PIN_RFID_RST</a></div><div class="ttdeci">#define PIN_RFID_RST</div><div class="ttdoc">Reset del lector RFID.</div><div class="ttdef"><b>Definición</b> <a href="config_8h_source.html#l00014">config.h:14</a></div></div>
+<div class="ttc" id="aconfig_8h_html_ae31e73ed29a89d681154d60c736d8892"><div class="ttname"><a href="config_8h.html#ae31e73ed29a89d681154d60c736d8892">PIN_DHT</a></div><div class="ttdeci">#define PIN_DHT</div><div class="ttdoc">Dato del DHT11 (con pull-up de 10 kΩ).</div><div class="ttdef"><b>Definición</b> <a href="config_8h_source.html#l00028">config.h:28</a></div></div>
+<div class="ttc" id="aconfig_8h_html_afaaf16a1d40dcb77ad86404317e0dd9e"><div class="ttname"><a href="config_8h.html#afaaf16a1d40dcb77ad86404317e0dd9e">UMBRAL_GOLPE</a></div><div class="ttdeci">#define UMBRAL_GOLPE</div><div class="ttdoc">Amplitud del micrófono que cuenta como golpe (silencio 1, aplauso 984; falta medir voz).</div><div class="ttdef"><b>Definición</b> <a href="config_8h_source.html#l00069">config.h:69</a></div></div>
+<div class="ttc" id="aconfig_8h_html_afbe3cdd79976a5ba83674d3619771741"><div class="ttname"><a href="config_8h.html#afbe3cdd79976a5ba83674d3619771741">LUZ_BAJA</a></div><div class="ttdeci">#define LUZ_BAJA</div><div class="ttdoc">Promedio de luz por debajo del cual se considera &quot;Baja&quot; (calibrar).</div><div class="ttdef"><b>Definición</b> <a href="config_8h_source.html#l00071">config.h:71</a></div></div>
+<div class="ttc" id="asensores_8cpp_html_a085a76274e18ebf096a7e51337071c3c"><div class="ttname"><a href="sensores_8cpp.html#a085a76274e18ebf096a7e51337071c3c">luz</a></div><div class="ttdeci">static Average&lt; int &gt; luz(20)</div></div>
+<div class="ttc" id="asensores_8cpp_html_a0a933f6b24e82b10785bc1e77b3f0036"><div class="ttname"><a href="sensores_8cpp.html#a0a933f6b24e82b10785bc1e77b3f0036">humedadMedia</a></div><div class="ttdeci">float humedadMedia()</div><div class="ttdoc">Promedio de las últimas 10 humedades (%).</div><div class="ttdef"><b>Definición</b> <a href="#l00052">sensores.cpp:52</a></div></div>
+<div class="ttc" id="asensores_8cpp_html_a0cc55b6c0079caeb7a16fa6bf84eaf99"><div class="ttname"><a href="sensores_8cpp.html#a0cc55b6c0079caeb7a16fa6bf84eaf99">rfid</a></div><div class="ttdeci">static MFRC522 rfid(PIN_RFID_SS, PIN_RFID_RST)</div></div>
+<div class="ttc" id="asensores_8cpp_html_a26f7d85ea0c90ac9b7982bc4e06705b6"><div class="ttname"><a href="sensores_8cpp.html#a26f7d85ea0c90ac9b7982bc4e06705b6">esGolpe</a></div><div class="ttdeci">bool esGolpe(int amplitud)</div><div class="ttdoc">Decide si una amplitud es un golpe.</div><div class="ttdef"><b>Definición</b> <a href="#l00092">sensores.cpp:92</a></div></div>
+<div class="ttc" id="asensores_8cpp_html_a333f690ad67dd67e35b1317d2d697502"><div class="ttname"><a href="sensores_8cpp.html#a333f690ad67dd67e35b1317d2d697502">leerTarjeta</a></div><div class="ttdeci">bool leerTarjeta(byte uid[4])</div><div class="ttdoc">Revisa si hay una tarjeta nueva y lee su UID.</div><div class="ttdef"><b>Definición</b> <a href="#l00129">sensores.cpp:129</a></div></div>
+<div class="ttc" id="asensores_8cpp_html_a4ad5c05447ae52e6aa276a917e13cd7d"><div class="ttname"><a href="sensores_8cpp.html#a4ad5c05447ae52e6aa276a917e13cd7d">leerDHT</a></div><div class="ttdeci">bool leerDHT()</div><div class="ttdoc">Lee el DHT11 y guarda temperatura y humedad en sus promedios.</div><div class="ttdef"><b>Definición</b> <a href="#l00036">sensores.cpp:36</a></div></div>
+<div class="ttc" id="asensores_8cpp_html_a57fb13bf99c2e31bec3d121af4e871e4"><div class="ttname"><a href="sensores_8cpp.html#a57fb13bf99c2e31bec3d121af4e871e4">temperaturaMedia</a></div><div class="ttdeci">float temperaturaMedia()</div><div class="ttdoc">Promedio de las últimas 10 temperaturas (°C).</div><div class="ttdef"><b>Definición</b> <a href="#l00051">sensores.cpp:51</a></div></div>
+<div class="ttc" id="asensores_8cpp_html_a5b7729830bd4e7d5e88759ab5db0cfb0"><div class="ttname"><a href="sensores_8cpp.html#a5b7729830bd4e7d5e88759ab5db0cfb0">micMin</a></div><div class="ttdeci">static int micMin</div><div class="ttdef"><b>Definición</b> <a href="#l00070">sensores.cpp:70</a></div></div>
+<div class="ttc" id="asensores_8cpp_html_a6d28d5b7e28850d29ef1f2745fd6d610"><div class="ttname"><a href="sensores_8cpp.html#a6d28d5b7e28850d29ef1f2745fd6d610">leerLuz</a></div><div class="ttdeci">void leerLuz()</div><div class="ttdoc">Lee el sensor de luz y lo agrega a su promedio.</div><div class="ttdef"><b>Definición</b> <a href="#l00056">sensores.cpp:56</a></div></div>
+<div class="ttc" id="asensores_8cpp_html_a6dd040297962905bdefdb62bbf748631"><div class="ttname"><a href="sensores_8cpp.html#a6dd040297962905bdefdb62bbf748631">picoRuido</a></div><div class="ttdeci">static int picoRuido</div><div class="ttdef"><b>Definición</b> <a href="#l00072">sensores.cpp:72</a></div></div>
+<div class="ttc" id="asensores_8cpp_html_a773bf8adf710f43e3c7bbe35d58fe15e"><div class="ttname"><a href="sensores_8cpp.html#a773bf8adf710f43e3c7bbe35d58fe15e">nivelLuz</a></div><div class="ttdeci">const char * nivelLuz()</div><div class="ttdoc">Nivel de luz según el promedio: &quot;Baja&quot;, &quot;OK&quot; o &quot;Alta&quot;.</div><div class="ttdef"><b>Definición</b> <a href="#l00060">sensores.cpp:60</a></div></div>
+<div class="ttc" id="asensores_8cpp_html_a837e940f469b5527cfdf848e584ffb9b"><div class="ttname"><a href="sensores_8cpp.html#a837e940f469b5527cfdf848e584ffb9b">dht</a></div><div class="ttdeci">static DHT dht(PIN_DHT, DHT11)</div></div>
+<div class="ttc" id="asensores_8cpp_html_a86761ed160846b9686ddce42a25927af"><div class="ttname"><a href="sensores_8cpp.html#a86761ed160846b9686ddce42a25927af">imprimirEstadisticas</a></div><div class="ttdeci">void imprimirEstadisticas()</div><div class="ttdoc">Imprime por Serial las estadísticas de Average y el histograma de temperatura.</div><div class="ttdef"><b>Definición</b> <a href="#l00142">sensores.cpp:142</a></div></div>
+<div class="ttc" id="asensores_8cpp_html_a8be2f69eed154cdbeb99605148a062cd"><div class="ttname"><a href="sensores_8cpp.html#a8be2f69eed154cdbeb99605148a062cd">temps</a></div><div class="ttdeci">static Average&lt; float &gt; temps(10)</div></div>
+<div class="ttc" id="asensores_8cpp_html_a8e010c226d1b88da1cafbaab1bd2939a"><div class="ttname"><a href="sensores_8cpp.html#a8e010c226d1b88da1cafbaab1bd2939a">abierta</a></div><div class="ttdeci">static bool abierta</div><div class="ttdef"><b>Definición</b> <a href="#l00022">sensores.cpp:22</a></div></div>
+<div class="ttc" id="asensores_8cpp_html_a97d7b63434444c128288c3c5ddbbe067"><div class="ttname"><a href="sensores_8cpp.html#a97d7b63434444c128288c3c5ddbbe067">iniciarSensores</a></div><div class="ttdeci">void iniciarSensores()</div><div class="ttdoc">Inicializa el DHT11, el lector RFID y los pines analógicos.</div><div class="ttdef"><b>Definición</b> <a href="#l00024">sensores.cpp:24</a></div></div>
+<div class="ttc" id="asensores_8cpp_html_a9825b111375f7b6959aad1f907d7b46e"><div class="ttname"><a href="sensores_8cpp.html#a9825b111375f7b6959aad1f907d7b46e">ruido</a></div><div class="ttdeci">static Average&lt; int &gt; ruido(40)</div></div>
+<div class="ttc" id="asensores_8cpp_html_aa261b89c5e980d244318df85ecb75625"><div class="ttname"><a href="sensores_8cpp.html#aa261b89c5e980d244318df85ecb75625">puertaAbierta</a></div><div class="ttdeci">bool puertaAbierta()</div><div class="ttdoc">Estado de la puerta según la última lectura.</div><div class="ttdef"><b>Definición</b> <a href="#l00119">sensores.cpp:119</a></div></div>
+<div class="ttc" id="asensores_8cpp_html_ab74d540fa94857bc404983e32c772359"><div class="ttname"><a href="sensores_8cpp.html#ab74d540fa94857bc404983e32c772359">fallaDHT</a></div><div class="ttdeci">bool fallaDHT()</div><div class="ttdoc">true si el DHT11 lleva FALLAS_DHT lecturas fallidas seguidas (alarma A7).</div><div class="ttdef"><b>Definición</b> <a href="#l00050">sensores.cpp:50</a></div></div>
+<div class="ttc" id="asensores_8cpp_html_abf4988621185351de70cd1bf21ba0cb4"><div class="ttname"><a href="sensores_8cpp.html#abf4988621185351de70cd1bf21ba0cb4">muestrearMicrofono</a></div><div class="ttdeci">void muestrearMicrofono()</div><div class="ttdoc">Toma una lectura del micrófono y actualiza el mínimo y el máximo del periodo.</div><div class="ttdef"><b>Definición</b> <a href="#l00074">sensores.cpp:74</a></div></div>
+<div class="ttc" id="asensores_8cpp_html_ac1a8e39098c32e953fe49fd79a5b6509"><div class="ttname"><a href="sensores_8cpp.html#ac1a8e39098c32e953fe49fd79a5b6509">leerPuerta</a></div><div class="ttdeci">void leerPuerta()</div><div class="ttdoc">Lee el sensor Hall y actualiza el estado de la puerta.</div><div class="ttdef"><b>Definición</b> <a href="#l00110">sensores.cpp:110</a></div></div>
+<div class="ttc" id="asensores_8cpp_html_ace85b2b045f6191e43d239885b68e1b3"><div class="ttname"><a href="sensores_8cpp.html#ace85b2b045f6191e43d239885b68e1b3">fallasSeguidas</a></div><div class="ttdeci">static uint8_t fallasSeguidas</div><div class="ttdef"><b>Definición</b> <a href="#l00021">sensores.cpp:21</a></div></div>
+<div class="ttc" id="asensores_8cpp_html_ad39f9a6fd683e90405a03c54e3b866c2"><div class="ttname"><a href="sensores_8cpp.html#ad39f9a6fd683e90405a03c54e3b866c2">micMax</a></div><div class="ttdeci">static int micMax</div><div class="ttdef"><b>Definición</b> <a href="#l00071">sensores.cpp:71</a></div></div>
+<div class="ttc" id="asensores_8cpp_html_adacce988c059968b6ae7f21372fbc4b1"><div class="ttname"><a href="sensores_8cpp.html#adacce988c059968b6ae7f21372fbc4b1">hayDatosDHT</a></div><div class="ttdeci">bool hayDatosDHT()</div><div class="ttdoc">true si hay al menos una lectura válida del DHT11.</div><div class="ttdef"><b>Definición</b> <a href="#l00049">sensores.cpp:49</a></div></div>
+<div class="ttc" id="asensores_8cpp_html_af29e7a3b6cde1ed9b03ac0d9a98bf6c1"><div class="ttname"><a href="sensores_8cpp.html#af29e7a3b6cde1ed9b03ac0d9a98bf6c1">leerMicrofono</a></div><div class="ttdeci">int leerMicrofono()</div><div class="ttdoc">Entrega la amplitud del sonido desde la última llamada y reinicia la medición.</div><div class="ttdef"><b>Definición</b> <a href="#l00080">sensores.cpp:80</a></div></div>
+<div class="ttc" id="asensores_8cpp_html_af6b215dc298ba04e3133ea468ab2abff"><div class="ttname"><a href="sensores_8cpp.html#af6b215dc298ba04e3133ea468ab2abff">hums</a></div><div class="ttdeci">static Average&lt; float &gt; hums(10)</div></div>
+<div class="ttc" id="asensores_8h_html"><div class="ttname"><a href="sensores_8h.html">sensores.h</a></div><div class="ttdoc">Lectura de DHT11, luz, micrófono, sensor Hall y lector RFID.</div></div>
+</div><!-- fragment --></div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="sensores_8cpp.html">sensores.cpp</a></li>
+    <li class="footer">Generado por <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

@@ -1,0 +1,783 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Sistema de Confort Térmico con Control de Acceso: Referencia del archivo perfiles.cpp</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Sistema de Confort Térmico con Control de Acceso
+   </div>
+   <div id="projectbrief">Arduino Mega 2560 - Arquitectura Computacional, Universidad del Cauca</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generado por Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Buscar" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('perfiles_8cpp.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Cargando...</div>
+<div class="SRStatus" id="Searching">Buscando...</div>
+<div class="SRStatus" id="NoMatches">Nada coincide</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">Referencia del archivo perfiles.cpp</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Implementación de usuarios en EEPROM, validación y hora con millis().  
+<a href="#details">Más...</a></p>
+<div class="textblock"><code>#include &quot;<a class="el" href="perfiles_8h_source.html">perfiles.h</a>&quot;</code><br />
+<code>#include &lt;EEPROM.h&gt;</code><br />
+</div>
+<p><a href="perfiles_8cpp_source.html">Ir al código fuente de este archivo.</a></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-define-members" class="groupheader"><a id="define-members" name="define-members"></a>
+defines</h2></td></tr>
+<tr class="memitem:ada049cda22974930adac085f619c22f0" id="r_ada049cda22974930adac085f619c22f0"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#ada049cda22974930adac085f619c22f0">DIR_MARCA</a>&#160;&#160;&#160;0</td></tr>
+<tr class="memdesc:ada049cda22974930adac085f619c22f0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Dirección de la marca de inicialización.  <br /></td></tr>
+<tr class="memitem:a4caa828e8e04f5b518b89b202abf32cb" id="r_a4caa828e8e04f5b518b89b202abf32cb"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a4caa828e8e04f5b518b89b202abf32cb">VALOR_MARCA</a>&#160;&#160;&#160;0xC0F2</td></tr>
+<tr class="memdesc:a4caa828e8e04f5b518b89b202abf32cb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Si cambia la estructura, cambiar este valor para reescribir.  <br /></td></tr>
+<tr class="memitem:aeea22102375df8592513f7103ce9371c" id="r_aeea22102375df8592513f7103ce9371c"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#aeea22102375df8592513f7103ce9371c">DIR_USUARIOS</a>&#160;&#160;&#160;16</td></tr>
+<tr class="memdesc:aeea22102375df8592513f7103ce9371c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Dirección del primer usuario.  <br /></td></tr>
+<tr class="memitem:a8321c726039b1734a27e6e611c62d67f" id="r_a8321c726039b1734a27e6e611c62d67f"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a8321c726039b1734a27e6e611c62d67f">TAM_USUARIO</a>&#160;&#160;&#160;64</td></tr>
+<tr class="memdesc:a8321c726039b1734a27e6e611c62d67f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Espacio reservado por usuario.  <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
+Funciones</h2></td></tr>
+<tr class="memitem:ae3a5ccbe6630a0425719ceeff13f819f" id="r_ae3a5ccbe6630a0425719ceeff13f819f"><td class="memItemLeft">static int&#160;</td><td class="memItemRight"><a class="el" href="#ae3a5ccbe6630a0425719ceeff13f819f">direccion</a> (int8_t idx)</td></tr>
+<tr class="memitem:ab36ab9727be82a40c08547d5b453ba44" id="r_ab36ab9727be82a40c08547d5b453ba44"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#ab36ab9727be82a40c08547d5b453ba44">guardar</a> (int8_t idx)</td></tr>
+<tr class="memitem:aa49ebfab8ad8101fd21ec2065d0b76d4" id="r_aa49ebfab8ad8101fd21ec2065d0b76d4"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#aa49ebfab8ad8101fd21ec2065d0b76d4">restaurarUsuarios</a> ()</td></tr>
+<tr class="memdesc:aa49ebfab8ad8101fd21ec2065d0b76d4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Vuelve a escribir los usuarios por defecto en la EEPROM.  <br /></td></tr>
+<tr class="memitem:a50e9f325fdcedf54cb00517b34b2ae49" id="r_a50e9f325fdcedf54cb00517b34b2ae49"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a50e9f325fdcedf54cb00517b34b2ae49">iniciarPerfiles</a> ()</td></tr>
+<tr class="memdesc:a50e9f325fdcedf54cb00517b34b2ae49"><td class="mdescLeft">&#160;</td><td class="mdescRight">Carga los usuarios de la EEPROM.  <br /></td></tr>
+<tr class="memitem:aae7e6727d166dcb191154f61ccd9ed64" id="r_aae7e6727d166dcb191154f61ccd9ed64"><td class="memItemLeft">int8_t&#160;</td><td class="memItemRight"><a class="el" href="#aae7e6727d166dcb191154f61ccd9ed64">buscarUsuario</a> (const byte uid[4])</td></tr>
+<tr class="memdesc:aae7e6727d166dcb191154f61ccd9ed64"><td class="mdescLeft">&#160;</td><td class="mdescRight">Busca una tarjeta entre los usuarios registrados.  <br /></td></tr>
+<tr class="memitem:a6177c271d13b86ee867ede85816c0963" id="r_a6177c271d13b86ee867ede85816c0963"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a6177c271d13b86ee867ede85816c0963">enHorario</a> (int8_t idx)</td></tr>
+<tr class="memdesc:a6177c271d13b86ee867ede85816c0963"><td class="mdescLeft">&#160;</td><td class="mdescRight">Revisa si la hora actual está dentro del horario del usuario.  <br /></td></tr>
+<tr class="memitem:a83ae4d175b11be42f33cecf2bc95cc6e" id="r_a83ae4d175b11be42f33cecf2bc95cc6e"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a83ae4d175b11be42f33cecf2bc95cc6e">claveCorrecta</a> (int8_t idx, const char *clave)</td></tr>
+<tr class="memdesc:a83ae4d175b11be42f33cecf2bc95cc6e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Compara la clave escrita con la del usuario.  <br /></td></tr>
+<tr class="memitem:ad9b786637e688ab6b34731988d671ac4" id="r_ad9b786637e688ab6b34731988d671ac4"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#ad9b786637e688ab6b34731988d671ac4">claveNuevaValida</a> (int8_t idx, const char *nueva)</td></tr>
+<tr class="memdesc:ad9b786637e688ab6b34731988d671ac4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Revisa si una clave nueva se puede aceptar.  <br /></td></tr>
+<tr class="memitem:adf1c09414b00af2e0a69a1d494f7a866" id="r_adf1c09414b00af2e0a69a1d494f7a866"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#adf1c09414b00af2e0a69a1d494f7a866">cambiarClave</a> (int8_t idx, const char *nueva)</td></tr>
+<tr class="memdesc:adf1c09414b00af2e0a69a1d494f7a866"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cambia la clave: la actual pasa a ser la anterior y el ingreso cuenta como primer uso.  <br /></td></tr>
+<tr class="memitem:a81b788ba335a87d3667578350b36c5aa" id="r_a81b788ba335a87d3667578350b36c5aa"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a81b788ba335a87d3667578350b36c5aa">debeCambiarClave</a> (int8_t idx)</td></tr>
+<tr class="memdesc:a81b788ba335a87d3667578350b36c5aa"><td class="mdescLeft">&#160;</td><td class="mdescRight">true si el usuario ya usó su clave MAX_USOS_CLAVE veces y debe cambiarla.  <br /></td></tr>
+<tr class="memitem:a8205446be262a58fe07b2cd116deb08e" id="r_a8205446be262a58fe07b2cd116deb08e"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a8205446be262a58fe07b2cd116deb08e">registrarUso</a> (int8_t idx)</td></tr>
+<tr class="memdesc:a8205446be262a58fe07b2cd116deb08e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Suma un uso a la clave del usuario y lo guarda en EEPROM.  <br /></td></tr>
+<tr class="memitem:a389d77e5eefd2150897f36eda1dbcd70" id="r_a389d77e5eefd2150897f36eda1dbcd70"><td class="memItemLeft">const <a class="el" href="struct_usuario.html">Usuario</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a389d77e5eefd2150897f36eda1dbcd70">usuario</a> (int8_t idx)</td></tr>
+<tr class="memdesc:a389d77e5eefd2150897f36eda1dbcd70"><td class="mdescLeft">&#160;</td><td class="mdescRight">Acceso de solo lectura a los datos de un usuario.  <br /></td></tr>
+<tr class="memitem:a8041274c291f1fd662fc965befd689db" id="r_a8041274c291f1fd662fc965befd689db"><td class="memItemLeft">static uint32_t&#160;</td><td class="memItemRight"><a class="el" href="#a8041274c291f1fd662fc965befd689db">minutosTotales</a> ()</td></tr>
+<tr class="memitem:a938fb122dbcf9b5f12d3d8ff6889a7ea" id="r_a938fb122dbcf9b5f12d3d8ff6889a7ea"><td class="memItemLeft">uint16_t&#160;</td><td class="memItemRight"><a class="el" href="#a938fb122dbcf9b5f12d3d8ff6889a7ea">minutosDelDia</a> ()</td></tr>
+<tr class="memdesc:a938fb122dbcf9b5f12d3d8ff6889a7ea"><td class="mdescLeft">&#160;</td><td class="mdescRight">Minutos transcurridos del día actual (0 a 1439).  <br /></td></tr>
+<tr class="memitem:a15ca2d01dfc79bea3ca94274f56708f1" id="r_a15ca2d01dfc79bea3ca94274f56708f1"><td class="memItemLeft">uint16_t&#160;</td><td class="memItemRight"><a class="el" href="#a15ca2d01dfc79bea3ca94274f56708f1">diaActual</a> ()</td></tr>
+<tr class="memdesc:a15ca2d01dfc79bea3ca94274f56708f1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Número de días desde el encendido (para reiniciar el contador de ingresos).  <br /></td></tr>
+<tr class="memitem:a413d1d384c2a226bbceadd3950251eac" id="r_a413d1d384c2a226bbceadd3950251eac"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a413d1d384c2a226bbceadd3950251eac">ajustarHora</a> (uint8_t hora, uint8_t minuto)</td></tr>
+<tr class="memdesc:a413d1d384c2a226bbceadd3950251eac"><td class="mdescLeft">&#160;</td><td class="mdescRight">Ajusta la hora del sistema.  <br /></td></tr>
+<tr class="memitem:a601780bd9812985660d94837dcca0b1b" id="r_a601780bd9812985660d94837dcca0b1b"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a601780bd9812985660d94837dcca0b1b">imprimirUsuarios</a> ()</td></tr>
+<tr class="memdesc:a601780bd9812985660d94837dcca0b1b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Imprime por Serial la hora y los usuarios (sin mostrar las claves).  <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
+Variables</h2></td></tr>
+<tr class="memitem:a8b5d07d8c2fa61b00358fb0fd15618ee" id="r_a8b5d07d8c2fa61b00358fb0fd15618ee"><td class="memItemLeft">static <a class="el" href="struct_usuario.html">Usuario</a>&#160;</td><td class="memItemRight"><a class="el" href="#a8b5d07d8c2fa61b00358fb0fd15618ee">usuarios</a> [<a class="el" href="config_8h.html#ab11501e61381e82b6d8c497b80e40f8c">NUM_USUARIOS</a>]</td></tr>
+<tr class="memitem:a20e1343f49be52c7992983c4bab5f2b8" id="r_a20e1343f49be52c7992983c4bab5f2b8"><td class="memItemLeft">static int32_t&#160;</td><td class="memItemRight"><a class="el" href="#a20e1343f49be52c7992983c4bab5f2b8">desfaseMin</a> = (int32_t)<a class="el" href="config_8h.html#aa8ec7428cefe838c5f4d9832a8933c99">HORA_INICIAL</a> * 60</td></tr>
+<tr class="memitem:a5db95ce06c1fa5852b027b6e8206e4b2" id="r_a5db95ce06c1fa5852b027b6e8206e4b2"><td class="memItemLeft">static const <a class="el" href="struct_usuario.html">Usuario</a>&#160;</td><td class="memItemRight"><a class="el" href="#a5db95ce06c1fa5852b027b6e8206e4b2">POR_DEFECTO</a> [<a class="el" href="config_8h.html#ab11501e61381e82b6d8c497b80e40f8c">NUM_USUARIOS</a>]</td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Descripción detallada</h2>
+<div class="textblock"><p>Implementación de usuarios en EEPROM, validación y hora con millis(). </p>
+
+<p class="definition">Definición en el archivo <a class="el" href="perfiles_8cpp_source.html">perfiles.cpp</a>.</p>
+</div><a name="doc-define-members" id="doc-define-members"></a><h2 id="header-doc-define-members" class="groupheader">Documentación de «define»</h2>
+<a id="ada049cda22974930adac085f619c22f0" name="ada049cda22974930adac085f619c22f0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ada049cda22974930adac085f619c22f0">&#9670;&#160;</a></span>DIR_MARCA</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define DIR_MARCA&#160;&#160;&#160;0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Dirección de la marca de inicialización. </p>
+
+<p class="definition">Definición en la línea <a class="el" href="perfiles_8cpp_source.html#l00009">9</a> del archivo <a class="el" href="perfiles_8cpp_source.html">perfiles.cpp</a>.</p>
+
+</div>
+</div>
+<a id="aeea22102375df8592513f7103ce9371c" name="aeea22102375df8592513f7103ce9371c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aeea22102375df8592513f7103ce9371c">&#9670;&#160;</a></span>DIR_USUARIOS</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define DIR_USUARIOS&#160;&#160;&#160;16</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Dirección del primer usuario. </p>
+
+<p class="definition">Definición en la línea <a class="el" href="perfiles_8cpp_source.html#l00011">11</a> del archivo <a class="el" href="perfiles_8cpp_source.html">perfiles.cpp</a>.</p>
+
+</div>
+</div>
+<a id="a8321c726039b1734a27e6e611c62d67f" name="a8321c726039b1734a27e6e611c62d67f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8321c726039b1734a27e6e611c62d67f">&#9670;&#160;</a></span>TAM_USUARIO</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define TAM_USUARIO&#160;&#160;&#160;64</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Espacio reservado por usuario. </p>
+
+<p class="definition">Definición en la línea <a class="el" href="perfiles_8cpp_source.html#l00012">12</a> del archivo <a class="el" href="perfiles_8cpp_source.html">perfiles.cpp</a>.</p>
+
+</div>
+</div>
+<a id="a4caa828e8e04f5b518b89b202abf32cb" name="a4caa828e8e04f5b518b89b202abf32cb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4caa828e8e04f5b518b89b202abf32cb">&#9670;&#160;</a></span>VALOR_MARCA</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define VALOR_MARCA&#160;&#160;&#160;0xC0F2</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Si cambia la estructura, cambiar este valor para reescribir. </p>
+
+<p class="definition">Definición en la línea <a class="el" href="perfiles_8cpp_source.html#l00010">10</a> del archivo <a class="el" href="perfiles_8cpp_source.html">perfiles.cpp</a>.</p>
+
+</div>
+</div>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Documentación de funciones</h2>
+<a id="a413d1d384c2a226bbceadd3950251eac" name="a413d1d384c2a226bbceadd3950251eac"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a413d1d384c2a226bbceadd3950251eac">&#9670;&#160;</a></span>ajustarHora()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void ajustarHora </td>
+          <td>(</td>
+          <td class="paramtype">uint8_t</td>          <td class="paramname"><span class="paramname"><em>hora</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint8_t</td>          <td class="paramname"><span class="paramname"><em>minuto</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Ajusta la hora del sistema. </p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">hora</td><td>0 a 23. </td></tr>
+    <tr><td class="paramname">minuto</td><td>0 a 59. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definición en la línea <a class="el" href="perfiles_8cpp_source.html#l00118">118</a> del archivo <a class="el" href="perfiles_8cpp_source.html">perfiles.cpp</a>.</p>
+
+</div>
+</div>
+<a id="aae7e6727d166dcb191154f61ccd9ed64" name="aae7e6727d166dcb191154f61ccd9ed64"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aae7e6727d166dcb191154f61ccd9ed64">&#9670;&#160;</a></span>buscarUsuario()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int8_t buscarUsuario </td>
+          <td>(</td>
+          <td class="paramtype">const byte</td>          <td class="paramname"><span class="paramname"><em>uid</em></span>[4]</td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Busca una tarjeta entre los usuarios registrados. </p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">uid</td><td>UID de 4 bytes. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Devuelve</dt><dd>Índice del usuario (0 a NUM_USUARIOS-1) o -1 si no está registrada. </dd></dl>
+
+<p class="definition">Definición en la línea <a class="el" href="perfiles_8cpp_source.html#l00056">56</a> del archivo <a class="el" href="perfiles_8cpp_source.html">perfiles.cpp</a>.</p>
+
+</div>
+</div>
+<a id="adf1c09414b00af2e0a69a1d494f7a866" name="adf1c09414b00af2e0a69a1d494f7a866"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adf1c09414b00af2e0a69a1d494f7a866">&#9670;&#160;</a></span>cambiarClave()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void cambiarClave </td>
+          <td>(</td>
+          <td class="paramtype">int8_t</td>          <td class="paramname"><span class="paramname"><em>idx</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const char *</td>          <td class="paramname"><span class="paramname"><em>nueva</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Cambia la clave: la actual pasa a ser la anterior y el ingreso cuenta como primer uso. </p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">idx</td><td>Índice del usuario. </td></tr>
+    <tr><td class="paramname">nueva</td><td>Clave nueva (ya validada). </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definición en la línea <a class="el" href="perfiles_8cpp_source.html#l00083">83</a> del archivo <a class="el" href="perfiles_8cpp_source.html">perfiles.cpp</a>.</p>
+
+</div>
+</div>
+<a id="a83ae4d175b11be42f33cecf2bc95cc6e" name="a83ae4d175b11be42f33cecf2bc95cc6e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a83ae4d175b11be42f33cecf2bc95cc6e">&#9670;&#160;</a></span>claveCorrecta()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool claveCorrecta </td>
+          <td>(</td>
+          <td class="paramtype">int8_t</td>          <td class="paramname"><span class="paramname"><em>idx</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const char *</td>          <td class="paramname"><span class="paramname"><em>clave</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Compara la clave escrita con la del usuario. </p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">idx</td><td>Índice del usuario. </td></tr>
+    <tr><td class="paramname">clave</td><td>Clave escrita (texto terminado en '\0'). </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definición en la línea <a class="el" href="perfiles_8cpp_source.html#l00068">68</a> del archivo <a class="el" href="perfiles_8cpp_source.html">perfiles.cpp</a>.</p>
+
+</div>
+</div>
+<a id="ad9b786637e688ab6b34731988d671ac4" name="ad9b786637e688ab6b34731988d671ac4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad9b786637e688ab6b34731988d671ac4">&#9670;&#160;</a></span>claveNuevaValida()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool claveNuevaValida </td>
+          <td>(</td>
+          <td class="paramtype">int8_t</td>          <td class="paramname"><span class="paramname"><em>idx</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const char *</td>          <td class="paramname"><span class="paramname"><em>nueva</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Revisa si una clave nueva se puede aceptar. </p>
+<p>Debe tener de CLAVE_MIN a CLAVE_MAX dígitos y ser distinta de la actual y de la anterior. </p><dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">idx</td><td>Índice del usuario. </td></tr>
+    <tr><td class="paramname">nueva</td><td>Clave propuesta. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definición en la línea <a class="el" href="perfiles_8cpp_source.html#l00072">72</a> del archivo <a class="el" href="perfiles_8cpp_source.html">perfiles.cpp</a>.</p>
+
+</div>
+</div>
+<a id="a81b788ba335a87d3667578350b36c5aa" name="a81b788ba335a87d3667578350b36c5aa"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a81b788ba335a87d3667578350b36c5aa">&#9670;&#160;</a></span>debeCambiarClave()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool debeCambiarClave </td>
+          <td>(</td>
+          <td class="paramtype">int8_t</td>          <td class="paramname"><span class="paramname"><em>idx</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>true si el usuario ya usó su clave MAX_USOS_CLAVE veces y debe cambiarla. </p>
+
+<p class="definition">Definición en la línea <a class="el" href="perfiles_8cpp_source.html#l00091">91</a> del archivo <a class="el" href="perfiles_8cpp_source.html">perfiles.cpp</a>.</p>
+
+</div>
+</div>
+<a id="a15ca2d01dfc79bea3ca94274f56708f1" name="a15ca2d01dfc79bea3ca94274f56708f1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a15ca2d01dfc79bea3ca94274f56708f1">&#9670;&#160;</a></span>diaActual()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint16_t diaActual </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Número de días desde el encendido (para reiniciar el contador de ingresos). </p>
+
+<p class="definition">Definición en la línea <a class="el" href="perfiles_8cpp_source.html#l00114">114</a> del archivo <a class="el" href="perfiles_8cpp_source.html">perfiles.cpp</a>.</p>
+
+</div>
+</div>
+<a id="ae3a5ccbe6630a0425719ceeff13f819f" name="ae3a5ccbe6630a0425719ceeff13f819f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae3a5ccbe6630a0425719ceeff13f819f">&#9670;&#160;</a></span>direccion()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int direccion </td>
+          <td>(</td>
+          <td class="paramtype">int8_t</td>          <td class="paramname"><span class="paramname"><em>idx</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="perfiles_8cpp_source.html#l00027">27</a> del archivo <a class="el" href="perfiles_8cpp_source.html">perfiles.cpp</a>.</p>
+
+</div>
+</div>
+<a id="a6177c271d13b86ee867ede85816c0963" name="a6177c271d13b86ee867ede85816c0963"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6177c271d13b86ee867ede85816c0963">&#9670;&#160;</a></span>enHorario()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool enHorario </td>
+          <td>(</td>
+          <td class="paramtype">int8_t</td>          <td class="paramname"><span class="paramname"><em>idx</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Revisa si la hora actual está dentro del horario del usuario. </p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">idx</td><td>Índice del usuario. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definición en la línea <a class="el" href="perfiles_8cpp_source.html#l00063">63</a> del archivo <a class="el" href="perfiles_8cpp_source.html">perfiles.cpp</a>.</p>
+
+</div>
+</div>
+<a id="ab36ab9727be82a40c08547d5b453ba44" name="ab36ab9727be82a40c08547d5b453ba44"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab36ab9727be82a40c08547d5b453ba44">&#9670;&#160;</a></span>guardar()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void guardar </td>
+          <td>(</td>
+          <td class="paramtype">int8_t</td>          <td class="paramname"><span class="paramname"><em>idx</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="perfiles_8cpp_source.html#l00031">31</a> del archivo <a class="el" href="perfiles_8cpp_source.html">perfiles.cpp</a>.</p>
+
+</div>
+</div>
+<a id="a601780bd9812985660d94837dcca0b1b" name="a601780bd9812985660d94837dcca0b1b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a601780bd9812985660d94837dcca0b1b">&#9670;&#160;</a></span>imprimirUsuarios()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void imprimirUsuarios </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Imprime por Serial la hora y los usuarios (sin mostrar las claves). </p>
+
+<p class="definition">Definición en la línea <a class="el" href="perfiles_8cpp_source.html#l00126">126</a> del archivo <a class="el" href="perfiles_8cpp_source.html">perfiles.cpp</a>.</p>
+
+</div>
+</div>
+<a id="a50e9f325fdcedf54cb00517b34b2ae49" name="a50e9f325fdcedf54cb00517b34b2ae49"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a50e9f325fdcedf54cb00517b34b2ae49">&#9670;&#160;</a></span>iniciarPerfiles()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void iniciarPerfiles </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Carga los usuarios de la EEPROM. </p>
+<p>Si no encuentra la marca de inicialización (primer encendido), escribe los usuarios por defecto. </p>
+
+<p class="definition">Definición en la línea <a class="el" href="perfiles_8cpp_source.html#l00044">44</a> del archivo <a class="el" href="perfiles_8cpp_source.html">perfiles.cpp</a>.</p>
+
+</div>
+</div>
+<a id="a938fb122dbcf9b5f12d3d8ff6889a7ea" name="a938fb122dbcf9b5f12d3d8ff6889a7ea"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a938fb122dbcf9b5f12d3d8ff6889a7ea">&#9670;&#160;</a></span>minutosDelDia()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint16_t minutosDelDia </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Minutos transcurridos del día actual (0 a 1439). </p>
+
+<p class="definition">Definición en la línea <a class="el" href="perfiles_8cpp_source.html#l00110">110</a> del archivo <a class="el" href="perfiles_8cpp_source.html">perfiles.cpp</a>.</p>
+
+</div>
+</div>
+<a id="a8041274c291f1fd662fc965befd689db" name="a8041274c291f1fd662fc965befd689db"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8041274c291f1fd662fc965befd689db">&#9670;&#160;</a></span>minutosTotales()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint32_t minutosTotales </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="perfiles_8cpp_source.html#l00106">106</a> del archivo <a class="el" href="perfiles_8cpp_source.html">perfiles.cpp</a>.</p>
+
+</div>
+</div>
+<a id="a8205446be262a58fe07b2cd116deb08e" name="a8205446be262a58fe07b2cd116deb08e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8205446be262a58fe07b2cd116deb08e">&#9670;&#160;</a></span>registrarUso()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void registrarUso </td>
+          <td>(</td>
+          <td class="paramtype">int8_t</td>          <td class="paramname"><span class="paramname"><em>idx</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Suma un uso a la clave del usuario y lo guarda en EEPROM. </p>
+
+<p class="definition">Definición en la línea <a class="el" href="perfiles_8cpp_source.html#l00095">95</a> del archivo <a class="el" href="perfiles_8cpp_source.html">perfiles.cpp</a>.</p>
+
+</div>
+</div>
+<a id="aa49ebfab8ad8101fd21ec2065d0b76d4" name="aa49ebfab8ad8101fd21ec2065d0b76d4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa49ebfab8ad8101fd21ec2065d0b76d4">&#9670;&#160;</a></span>restaurarUsuarios()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void restaurarUsuarios </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Vuelve a escribir los usuarios por defecto en la EEPROM. </p>
+
+<p class="definition">Definición en la línea <a class="el" href="perfiles_8cpp_source.html#l00036">36</a> del archivo <a class="el" href="perfiles_8cpp_source.html">perfiles.cpp</a>.</p>
+
+</div>
+</div>
+<a id="a389d77e5eefd2150897f36eda1dbcd70" name="a389d77e5eefd2150897f36eda1dbcd70"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a389d77e5eefd2150897f36eda1dbcd70">&#9670;&#160;</a></span>usuario()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="struct_usuario.html">Usuario</a> &amp; usuario </td>
+          <td>(</td>
+          <td class="paramtype">int8_t</td>          <td class="paramname"><span class="paramname"><em>idx</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Acceso de solo lectura a los datos de un usuario. </p>
+
+<p class="definition">Definición en la línea <a class="el" href="perfiles_8cpp_source.html#l00100">100</a> del archivo <a class="el" href="perfiles_8cpp_source.html">perfiles.cpp</a>.</p>
+
+</div>
+</div>
+<a name="doc-var-members" id="doc-var-members"></a><h2 id="header-doc-var-members" class="groupheader">Documentación de variables</h2>
+<a id="a20e1343f49be52c7992983c4bab5f2b8" name="a20e1343f49be52c7992983c4bab5f2b8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a20e1343f49be52c7992983c4bab5f2b8">&#9670;&#160;</a></span>desfaseMin</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int32_t desfaseMin = (int32_t)<a class="el" href="config_8h.html#aa8ec7428cefe838c5f4d9832a8933c99">HORA_INICIAL</a> * 60</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="perfiles_8cpp_source.html#l00017">17</a> del archivo <a class="el" href="perfiles_8cpp_source.html">perfiles.cpp</a>.</p>
+
+</div>
+</div>
+<a id="a5db95ce06c1fa5852b027b6e8206e4b2" name="a5db95ce06c1fa5852b027b6e8206e4b2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5db95ce06c1fa5852b027b6e8206e4b2">&#9670;&#160;</a></span>POR_DEFECTO</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="struct_usuario.html">Usuario</a> POR_DEFECTO[<a class="el" href="config_8h.html#ab11501e61381e82b6d8c497b80e40f8c">NUM_USUARIOS</a>]</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<b>Valor inicial:</b><div class="fragment"><div class="line">                                 = {</div>
+<div class="line">  </div>
+<div class="line">  { {0xA1, 0x9C, 0x54, 0x66}, <span class="stringliteral">&quot;Gerente&quot;</span>,     <span class="stringliteral">&quot;1234&quot;</span>,  <span class="stringliteral">&quot;&quot;</span>,      0,   0,      1439,  1.0f, 1.0f },</div>
+<div class="line">  { {0x00, 0x48, 0x27, 0x53}, <span class="stringliteral">&quot;Coordin.&quot;</span>,   <span class="stringliteral">&quot;5678&quot;</span>,  <span class="stringliteral">&quot;&quot;</span>,      0,   7 * 60, 19 * 60, 1.2f, 0.7f },</div>
+<div class="line">  { {0x3C, 0xBA, 0x76, 0xDC}, <span class="stringliteral">&quot;Operario&quot;</span>,    <span class="stringliteral">&quot;2468&quot;</span>,  <span class="stringliteral">&quot;&quot;</span>,      0,   6 * 60, 14 * 60, 1.6f, 0.5f },</div>
+<div class="line">}</div>
+</div><!-- fragment -->
+<p class="definition">Definición en la línea <a class="el" href="perfiles_8cpp_source.html#l00020">20</a> del archivo <a class="el" href="perfiles_8cpp_source.html">perfiles.cpp</a>.</p>
+
+</div>
+</div>
+<a id="a8b5d07d8c2fa61b00358fb0fd15618ee" name="a8b5d07d8c2fa61b00358fb0fd15618ee"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8b5d07d8c2fa61b00358fb0fd15618ee">&#9670;&#160;</a></span>usuarios</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="struct_usuario.html">Usuario</a> usuarios[<a class="el" href="config_8h.html#ab11501e61381e82b6d8c497b80e40f8c">NUM_USUARIOS</a>]</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="perfiles_8cpp_source.html#l00014">14</a> del archivo <a class="el" href="perfiles_8cpp_source.html">perfiles.cpp</a>.</p>
+
+</div>
+</div>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="perfiles_8cpp.html">perfiles.cpp</a></li>
+    <li class="footer">Generado por <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

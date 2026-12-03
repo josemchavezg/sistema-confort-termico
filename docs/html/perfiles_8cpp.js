@@ -1,0 +1,27 @@
+var perfiles_8cpp =
+[
+    [ "DIR_MARCA", "perfiles_8cpp.html#ada049cda22974930adac085f619c22f0", null ],
+    [ "DIR_USUARIOS", "perfiles_8cpp.html#aeea22102375df8592513f7103ce9371c", null ],
+    [ "TAM_USUARIO", "perfiles_8cpp.html#a8321c726039b1734a27e6e611c62d67f", null ],
+    [ "VALOR_MARCA", "perfiles_8cpp.html#a4caa828e8e04f5b518b89b202abf32cb", null ],
+    [ "ajustarHora", "perfiles_8cpp.html#a413d1d384c2a226bbceadd3950251eac", null ],
+    [ "buscarUsuario", "perfiles_8cpp.html#aae7e6727d166dcb191154f61ccd9ed64", null ],
+    [ "cambiarClave", "perfiles_8cpp.html#adf1c09414b00af2e0a69a1d494f7a866", null ],
+    [ "claveCorrecta", "perfiles_8cpp.html#a83ae4d175b11be42f33cecf2bc95cc6e", null ],
+    [ "claveNuevaValida", "perfiles_8cpp.html#ad9b786637e688ab6b34731988d671ac4", null ],
+    [ "debeCambiarClave", "perfiles_8cpp.html#a81b788ba335a87d3667578350b36c5aa", null ],
+    [ "diaActual", "perfiles_8cpp.html#a15ca2d01dfc79bea3ca94274f56708f1", null ],
+    [ "direccion", "perfiles_8cpp.html#ae3a5ccbe6630a0425719ceeff13f819f", null ],
+    [ "enHorario", "perfiles_8cpp.html#a6177c271d13b86ee867ede85816c0963", null ],
+    [ "guardar", "perfiles_8cpp.html#ab36ab9727be82a40c08547d5b453ba44", null ],
+    [ "imprimirUsuarios", "perfiles_8cpp.html#a601780bd9812985660d94837dcca0b1b", null ],
+    [ "iniciarPerfiles", "perfiles_8cpp.html#a50e9f325fdcedf54cb00517b34b2ae49", null ],
+    [ "minutosDelDia", "perfiles_8cpp.html#a938fb122dbcf9b5f12d3d8ff6889a7ea", null ],
+    [ "minutosTotales", "perfiles_8cpp.html#a8041274c291f1fd662fc965befd689db", null ],
+    [ "registrarUso", "perfiles_8cpp.html#a8205446be262a58fe07b2cd116deb08e", null ],
+    [ "restaurarUsuarios", "perfiles_8cpp.html#aa49ebfab8ad8101fd21ec2065d0b76d4", null ],
+    [ "usuario", "perfiles_8cpp.html#a389d77e5eefd2150897f36eda1dbcd70", null ],
+    [ "desfaseMin", "perfiles_8cpp.html#a20e1343f49be52c7992983c4bab5f2b8", null ],
+    [ "POR_DEFECTO", "perfiles_8cpp.html#a5db95ce06c1fa5852b027b6e8206e4b2", null ],
+    [ "usuarios", "perfiles_8cpp.html#a8b5d07d8c2fa61b00358fb0fd15618ee", null ]
+];
