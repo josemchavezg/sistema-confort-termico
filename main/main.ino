@@ -6,6 +6,17 @@
  * en un Arduino Mega 2560. Proyecto final de Arquitectura Computacional,
  * Universidad del Cauca.
  *
+ * El programa nunca usa delay(): en cada vuelta de loop() se lee el teclado,
+ * se actualizan las tareas (AsyncTaskLib) y se revisa la máquina de estados
+ * (StateMachineLib). Así el monitoreo del ambiente sigue funcionando aunque
+ * el acceso esté bloqueado o esperando una clave.
+ *
+ * Comandos por el monitor serie (9600 baudios, "Nueva línea"):
+ * - S        Estadísticas de los sensores (Average) y lista de usuarios
+ * - H hh:mm  Ajusta la hora del sistema (por ejemplo H 15:00)
+ * - R        Restaura los usuarios y claves por defecto en la EEPROM
+ * - ?        Ayuda
+ *
  * @author José Manuel Chávez Guancha
  * @author Diego Alexander Vega
  * @author José Miguel Tapia Realpe
@@ -16,32 +27,58 @@
 
 #include "config.h"
 #include "interfaz.h"
-
-// ---------------------------------------------------------------------------
-// PRUEBA TEMPORAL DEL MÓDULO INTERFAZ.
-// Recorre las pantallas de la Tabla 6 del informe, una cada 2 segundos,
-// usando millis() (sin delay). Se reemplaza cuando se integre la máquina de estados.
-// ---------------------------------------------------------------------------
-static uint8_t paso = 0;
-static unsigned long ultimoCambio = 0;
-static unsigned long ultimoBlink = 0;
+#include "sensores.h"
+#include "confort.h"
+#include "perfiles.h"
+#include "tareas.h"
+#include "fsm.h"
 
 /**
- * @brief Muestra una de las pantallas de prueba.
- * @param n Número de la pantalla.
+ * @brief Imprime la lista de comandos del monitor serie.
  */
-void pantallaDePrueba(uint8_t n) {
-  limpiarPantalla();
-  buzzerApagar();
-  ledApagar();
-  switch (n) {
-    case 0: mostrarAmbiente("IDLE", 24.6, 58.2); mostrarMensaje("Acerque tarjeta");          break;
-    case 1: mostrarAmbiente("IDLE", 24.6, 58.2); mostrarConfort(0.3, "OK");                  break;
-    case 2: mostrarEstado("IDLE", "Operario");   mostrarClave("Clave:", 4); clicTecla();     break;
-    case 3: mostrarEstado("OPEN", "Bienvenido"); mostrarCuenta("Abra puerta", 5); ledRGB(0, 255, 0); tonoOK(); break;
-    case 4: mostrarEstado("ERR", "Intento 2/3"); mostrarMensaje("Clave incorrecta"); ledRGB(0, 0, 255); tonoError(); break;
-    case 5: mostrarEstado("ALR", "BLOQUEADO");   mostrarCuenta("Espere", 30); ledRGB(255, 0, 0); break;
-    case 6: mostrarEstado("ALR", "INTRUSION");   mostrarCuenta("Cierre puerta", 5);           break;
+void imprimirAyuda() {
+  Serial.println(F("Comandos: S = estadisticas | H hh:mm = ajustar hora | R = restaurar usuarios | ? = ayuda"));
+}
+
+/**
+ * @brief Lee y ejecuta los comandos que llegan por el monitor serie.
+ *
+ * Lee carácter por carácter sin bloquear, y ejecuta el comando al recibir
+ * el salto de línea.
+ */
+void atenderSerial() {
+  static char linea[16];
+  static uint8_t n = 0;
+
+  while (Serial.available() > 0) {
+    char c = Serial.read();
+    if (c == '\r') continue;
+    if (c != '\n') {
+      if (n < sizeof(linea) - 1) linea[n++] = c;
+      continue;
+    }
+    linea[n] = '\0';
+    n = 0;
+
+    char cmd = toupper(linea[0]);
+    if (cmd == 'S') {
+      imprimirEstadisticas();
+      imprimirUsuarios();
+    } else if (cmd == 'H') {
+      int h = -1, m = 0;
+      if (sscanf(linea + 1, " %d:%d", &h, &m) >= 1 && h >= 0 && h < 24 && m >= 0 && m < 60) {
+        ajustarHora(h, m);
+        imprimirUsuarios();
+      } else {
+        Serial.println(F("Formato: H 15:00"));
+      }
+    } else if (cmd == 'R') {
+      restaurarUsuarios();
+      Serial.println(F("Usuarios restaurados"));
+      imprimirUsuarios();
+    } else if (cmd == '?') {
+      imprimirAyuda();
+    }
   }
 }
 
@@ -51,26 +88,28 @@ void pantallaDePrueba(uint8_t n) {
 void setup() {
   Serial.begin(9600);
   iniciarInterfaz();
-  pantallaDePrueba(paso);
-  ultimoCambio = millis();
+  mostrarEstado("IDLE", "Iniciando");
+  mostrarMensaje("Confort termico");
+
+  iniciarPerfiles();     // Usuarios desde la EEPROM
+  iniciarSensores();     // DHT11, RFID, analógicos
+  iniciarVentilador();  // Relé del ventilador apagado
+  iniciarTareas();       // Tareas periódicas (AsyncTaskLib)
+  iniciarFSM();          // Máquina de estados (StateMachineLib), arranca en INICIO
+
+  Serial.println(F("Sistema de Confort Termico con Control de Acceso"));
+  imprimirAyuda();
+  imprimirUsuarios();
 }
 
 /**
- * @brief Ciclo principal (por ahora, solo la prueba de la interfaz).
+ * @brief Ciclo principal: teclado, tareas y máquina de estados.
+ *
+ * No se usa delay(); todos los tiempos se manejan con AsyncTaskLib.
  */
 void loop() {
-  unsigned long ahora = millis();
-
-  if (ahora - ultimoCambio >= 2000) {   // Cambiar de pantalla cada 2 s
-    ultimoCambio = ahora;
-    paso = (paso + 1) % 7;
-    pantallaDePrueba(paso);
-  }
-
-  // En BLOQUEADO: pitido intermitente. En ALARMA: LED rojo parpadeando y sirena.
-  if (ahora - ultimoBlink >= P_BLINK) {
-    ultimoBlink = ahora;
-    if (paso == 5) pitido();
-    if (paso == 6) { parpadeoRojo(); sirena(); }
-  }
+  procesarTeclado();     // El teclado se lee en cada vuelta para no perder teclas
+  actualizarTareas();
+  actualizarFSM();
+  atenderSerial();
 }
