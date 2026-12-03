@@ -12,6 +12,10 @@ Sistema hecho en un **Arduino Mega 2560** que controla el ingreso a una sala y c
 - **Confort térmico:** con la temperatura y la humedad del DHT11, más los datos del usuario que entró, se calcula el índice **PMV** (modelo de Fanger). Según ese valor se prende un ventilador.
 - **Interfaz:** pantalla LCD 16x2, LED RGB y buzzer. La pantalla muestra el estado del sistema (IDLE, ERR, OPEN o ALR).
 
+## Video de demostración
+
+[Ver el video en YouTube](https://youtu.be/4NGSVDYf-3k)
+
 ## Integrantes
 
 - José Manuel Chávez Guancha
@@ -28,10 +32,10 @@ Sistema hecho en un **Arduino Mega 2560** que controla el ingreso a una sala y c
 | DHT11 | Temperatura y humedad |
 | Sensor de luz KY-018 | Iluminación |
 | Micrófono KY-037 | Detección de golpes |
-| Sensor Hall KY-035 + imán | Estado de la puerta |
-| LCD 16x2 + potenciómetro 10 kΩ | Pantalla |
-| LED RGB + buzzer | Indicaciones de acceso y alarmas |
-| Ventilador DC 5 V + TIP120 + diodo 1N4007 | Ventilación automática |
+| Sensor Hall KY-024 + imán | Estado de la puerta |
+| LCD 16x2 con módulo I2C | Pantalla |
+| LED RGB + buzzer pasivo | Indicaciones de acceso y alarmas |
+| Ventilador de 12 V + módulo de relé de 5 V + fuente de 12 V | Ventilación automática |
 
 La conexión de cada pin está en [`diagramas/diagrama_conexiones.png`](diagramas/diagrama_conexiones.png) y en [`main/config.h`](main/config.h).
 
@@ -44,7 +48,8 @@ Se instalan desde el Gestor de Librerías del Arduino IDE:
 - **MFRC522**
 - **Keypad**
 - **DHT sensor library** (Adafruit)
-- **LiquidCrystal** y **EEPROM** (vienen con el Arduino IDE)
+- **LiquidCrystal I2C** (Frank de Brabander)
+- **EEPROM** (viene con el Arduino IDE)
 
 ## Estructura del repositorio
 
