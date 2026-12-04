@@ -1,0 +1,205 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Sistema de Confort Térmico con Control de Acceso: Archivo de código fuente perfiles.h</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Sistema de Confort Térmico con Control de Acceso
+   </div>
+   <div id="projectbrief">Arduino Mega 2560 - Arquitectura Computacional, Universidad del Cauca</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generado por Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Buscar" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('perfiles_8h_source.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Cargando...</div>
+<div class="SRStatus" id="Searching">Buscando...</div>
+<div class="SRStatus" id="NoMatches">Nada coincide</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">perfiles.h</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="perfiles_8h.html">Ir a la documentación de este archivo.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span></div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="preprocessor">#ifndef PERFILES_H</span></div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="preprocessor">#define PERFILES_H</span></div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span> </div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="preprocessor">#include &lt;Arduino.h&gt;</span></div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="preprocessor">#include &quot;<a class="code" href="config_8h.html">config.h</a>&quot;</span></div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span></div>
+<div class="foldopen" id="foldopen00015" data-start="{" data-end="};">
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno"><a class="line" href="struct_usuario.html">   15</a></span><span class="keyword">struct </span><a class="code hl_struct" href="struct_usuario.html">Usuario</a> {</div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno"><a class="line" href="struct_usuario.html#a4f314852a0612c8ff7befc0d2cb6b606">   16</a></span>  <span class="keywordtype">byte</span>     <a class="code hl_variable" href="struct_usuario.html#a4f314852a0612c8ff7befc0d2cb6b606">uid</a>[4];                    </div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno"><a class="line" href="struct_usuario.html#a3f9714527084934b6c25334ffd692372">   17</a></span>  <span class="keywordtype">char</span>     <a class="code hl_variable" href="struct_usuario.html#a3f9714527084934b6c25334ffd692372">nombre</a>[10];                </div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno"><a class="line" href="struct_usuario.html#a2a63099ce8482a3bfa1b33a082521ad0">   18</a></span>  <span class="keywordtype">char</span>     <a class="code hl_variable" href="struct_usuario.html#a2a63099ce8482a3bfa1b33a082521ad0">clave</a>[<a class="code hl_define" href="config_8h.html#a1d758b733862eb7be18ec13c00972f82">CLAVE_MAX</a> + 1];      </div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno"><a class="line" href="struct_usuario.html#a2621517270feadb460f86bbd642c3fd2">   19</a></span>  <span class="keywordtype">char</span>     <a class="code hl_variable" href="struct_usuario.html#a2621517270feadb460f86bbd642c3fd2">claveAnterior</a>[<a class="code hl_define" href="config_8h.html#a1d758b733862eb7be18ec13c00972f82">CLAVE_MAX</a> + 1]; </div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno"><a class="line" href="struct_usuario.html#a917959884a57c40c2328e954962f21a4">   20</a></span>  uint8_t  <a class="code hl_variable" href="struct_usuario.html#a917959884a57c40c2328e954962f21a4">usos</a>;                      </div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno"><a class="line" href="struct_usuario.html#a740ddf01807d642da83bbc5366bdda92">   21</a></span>  uint16_t <a class="code hl_variable" href="struct_usuario.html#a740ddf01807d642da83bbc5366bdda92">horaInicio</a>;                </div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno"><a class="line" href="struct_usuario.html#a8aa8bc1853b71b7186d0133a6c931ea0">   22</a></span>  uint16_t <a class="code hl_variable" href="struct_usuario.html#a8aa8bc1853b71b7186d0133a6c931ea0">horaFin</a>;                   </div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno"><a class="line" href="struct_usuario.html#af560ad49a489f1aad7f08e4964f44201">   23</a></span>  <span class="keywordtype">float</span>    <a class="code hl_variable" href="struct_usuario.html#af560ad49a489f1aad7f08e4964f44201">met</a>;                       </div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno"><a class="line" href="struct_usuario.html#a494372bb766fdf2eb068c963ac355d16">   24</a></span>  <span class="keywordtype">float</span>    <a class="code hl_variable" href="struct_usuario.html#a494372bb766fdf2eb068c963ac355d16">clo</a>;                       </div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span>};</div>
+</div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span></div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span><span class="keywordtype">void</span> <a class="code hl_function" href="perfiles_8cpp.html#a50e9f325fdcedf54cb00517b34b2ae49">iniciarPerfiles</a>();</div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span></div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span><span class="keywordtype">void</span> <a class="code hl_function" href="perfiles_8cpp.html#aa49ebfab8ad8101fd21ec2065d0b76d4">restaurarUsuarios</a>();</div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span></div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>int8_t <a class="code hl_function" href="perfiles_8cpp.html#aae7e6727d166dcb191154f61ccd9ed64">buscarUsuario</a>(<span class="keyword">const</span> <span class="keywordtype">byte</span> uid[4]);</div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span></div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span><span class="keywordtype">bool</span> <a class="code hl_function" href="perfiles_8cpp.html#a6177c271d13b86ee867ede85816c0963">enHorario</a>(int8_t idx);</div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span></div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span><span class="keywordtype">bool</span> <a class="code hl_function" href="perfiles_8cpp.html#a83ae4d175b11be42f33cecf2bc95cc6e">claveCorrecta</a>(int8_t idx, <span class="keyword">const</span> <span class="keywordtype">char</span> *clave);</div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span></div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span><span class="keywordtype">bool</span> <a class="code hl_function" href="perfiles_8cpp.html#ad9b786637e688ab6b34731988d671ac4">claveNuevaValida</a>(int8_t idx, <span class="keyword">const</span> <span class="keywordtype">char</span> *nueva);</div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span></div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span><span class="keywordtype">void</span> <a class="code hl_function" href="perfiles_8cpp.html#adf1c09414b00af2e0a69a1d494f7a866">cambiarClave</a>(int8_t idx, <span class="keyword">const</span> <span class="keywordtype">char</span> *nueva);</div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span></div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span><span class="keywordtype">bool</span> <a class="code hl_function" href="perfiles_8cpp.html#a81b788ba335a87d3667578350b36c5aa">debeCambiarClave</a>(int8_t idx);</div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span></div>
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span><span class="keywordtype">void</span> <a class="code hl_function" href="perfiles_8cpp.html#a8205446be262a58fe07b2cd116deb08e">registrarUso</a>(int8_t idx);</div>
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span></div>
+<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span><span class="keyword">const</span> <a class="code hl_struct" href="struct_usuario.html">Usuario</a> &amp;<a class="code hl_function" href="perfiles_8cpp.html#a389d77e5eefd2150897f36eda1dbcd70">usuario</a>(int8_t idx);</div>
+<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span> </div>
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span><span class="comment">// ---------------- Hora ----------------</span></div>
+<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span></div>
+<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span>uint16_t <a class="code hl_function" href="perfiles_8cpp.html#a938fb122dbcf9b5f12d3d8ff6889a7ea">minutosDelDia</a>();</div>
+<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span></div>
+<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span>uint16_t <a class="code hl_function" href="perfiles_8cpp.html#a15ca2d01dfc79bea3ca94274f56708f1">diaActual</a>();</div>
+<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span></div>
+<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span><span class="keywordtype">void</span> <a class="code hl_function" href="perfiles_8cpp.html#a413d1d384c2a226bbceadd3950251eac">ajustarHora</a>(uint8_t hora, uint8_t minuto);</div>
+<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span></div>
+<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span><span class="keywordtype">void</span> <a class="code hl_function" href="perfiles_8cpp.html#a601780bd9812985660d94837dcca0b1b">imprimirUsuarios</a>();</div>
+<div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span> </div>
+<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span><span class="preprocessor">#endif</span></div>
+<div class="ttc" id="aconfig_8h_html"><div class="ttname"><a href="config_8h.html">config.h</a></div><div class="ttdoc">Pines, tiempos y límites del sistema, reunidos en un solo lugar.</div></div>
+<div class="ttc" id="aconfig_8h_html_a1d758b733862eb7be18ec13c00972f82"><div class="ttname"><a href="config_8h.html#a1d758b733862eb7be18ec13c00972f82">CLAVE_MAX</a></div><div class="ttdeci">#define CLAVE_MAX</div><div class="ttdoc">Dígitos máximos de una clave.</div><div class="ttdef"><b>Definición</b> <a href="config_8h_source.html#l00076">config.h:76</a></div></div>
+<div class="ttc" id="aperfiles_8cpp_html_a15ca2d01dfc79bea3ca94274f56708f1"><div class="ttname"><a href="perfiles_8cpp.html#a15ca2d01dfc79bea3ca94274f56708f1">diaActual</a></div><div class="ttdeci">uint16_t diaActual()</div><div class="ttdoc">Número de días desde el encendido (para reiniciar el contador de ingresos).</div><div class="ttdef"><b>Definición</b> <a href="perfiles_8cpp_source.html#l00114">perfiles.cpp:114</a></div></div>
+<div class="ttc" id="aperfiles_8cpp_html_a389d77e5eefd2150897f36eda1dbcd70"><div class="ttname"><a href="perfiles_8cpp.html#a389d77e5eefd2150897f36eda1dbcd70">usuario</a></div><div class="ttdeci">const Usuario &amp; usuario(int8_t idx)</div><div class="ttdoc">Acceso de solo lectura a los datos de un usuario.</div><div class="ttdef"><b>Definición</b> <a href="perfiles_8cpp_source.html#l00100">perfiles.cpp:100</a></div></div>
+<div class="ttc" id="aperfiles_8cpp_html_a413d1d384c2a226bbceadd3950251eac"><div class="ttname"><a href="perfiles_8cpp.html#a413d1d384c2a226bbceadd3950251eac">ajustarHora</a></div><div class="ttdeci">void ajustarHora(uint8_t hora, uint8_t minuto)</div><div class="ttdoc">Ajusta la hora del sistema.</div><div class="ttdef"><b>Definición</b> <a href="perfiles_8cpp_source.html#l00118">perfiles.cpp:118</a></div></div>
+<div class="ttc" id="aperfiles_8cpp_html_a50e9f325fdcedf54cb00517b34b2ae49"><div class="ttname"><a href="perfiles_8cpp.html#a50e9f325fdcedf54cb00517b34b2ae49">iniciarPerfiles</a></div><div class="ttdeci">void iniciarPerfiles()</div><div class="ttdoc">Carga los usuarios de la EEPROM.</div><div class="ttdef"><b>Definición</b> <a href="perfiles_8cpp_source.html#l00044">perfiles.cpp:44</a></div></div>
+<div class="ttc" id="aperfiles_8cpp_html_a601780bd9812985660d94837dcca0b1b"><div class="ttname"><a href="perfiles_8cpp.html#a601780bd9812985660d94837dcca0b1b">imprimirUsuarios</a></div><div class="ttdeci">void imprimirUsuarios()</div><div class="ttdoc">Imprime por Serial la hora y los usuarios (sin mostrar las claves).</div><div class="ttdef"><b>Definición</b> <a href="perfiles_8cpp_source.html#l00126">perfiles.cpp:126</a></div></div>
+<div class="ttc" id="aperfiles_8cpp_html_a6177c271d13b86ee867ede85816c0963"><div class="ttname"><a href="perfiles_8cpp.html#a6177c271d13b86ee867ede85816c0963">enHorario</a></div><div class="ttdeci">bool enHorario(int8_t idx)</div><div class="ttdoc">Revisa si la hora actual está dentro del horario del usuario.</div><div class="ttdef"><b>Definición</b> <a href="perfiles_8cpp_source.html#l00063">perfiles.cpp:63</a></div></div>
+<div class="ttc" id="aperfiles_8cpp_html_a81b788ba335a87d3667578350b36c5aa"><div class="ttname"><a href="perfiles_8cpp.html#a81b788ba335a87d3667578350b36c5aa">debeCambiarClave</a></div><div class="ttdeci">bool debeCambiarClave(int8_t idx)</div><div class="ttdoc">true si el usuario ya usó su clave MAX_USOS_CLAVE veces y debe cambiarla.</div><div class="ttdef"><b>Definición</b> <a href="perfiles_8cpp_source.html#l00091">perfiles.cpp:91</a></div></div>
+<div class="ttc" id="aperfiles_8cpp_html_a8205446be262a58fe07b2cd116deb08e"><div class="ttname"><a href="perfiles_8cpp.html#a8205446be262a58fe07b2cd116deb08e">registrarUso</a></div><div class="ttdeci">void registrarUso(int8_t idx)</div><div class="ttdoc">Suma un uso a la clave del usuario y lo guarda en EEPROM.</div><div class="ttdef"><b>Definición</b> <a href="perfiles_8cpp_source.html#l00095">perfiles.cpp:95</a></div></div>
+<div class="ttc" id="aperfiles_8cpp_html_a83ae4d175b11be42f33cecf2bc95cc6e"><div class="ttname"><a href="perfiles_8cpp.html#a83ae4d175b11be42f33cecf2bc95cc6e">claveCorrecta</a></div><div class="ttdeci">bool claveCorrecta(int8_t idx, const char *clave)</div><div class="ttdoc">Compara la clave escrita con la del usuario.</div><div class="ttdef"><b>Definición</b> <a href="perfiles_8cpp_source.html#l00068">perfiles.cpp:68</a></div></div>
+<div class="ttc" id="aperfiles_8cpp_html_a938fb122dbcf9b5f12d3d8ff6889a7ea"><div class="ttname"><a href="perfiles_8cpp.html#a938fb122dbcf9b5f12d3d8ff6889a7ea">minutosDelDia</a></div><div class="ttdeci">uint16_t minutosDelDia()</div><div class="ttdoc">Minutos transcurridos del día actual (0 a 1439).</div><div class="ttdef"><b>Definición</b> <a href="perfiles_8cpp_source.html#l00110">perfiles.cpp:110</a></div></div>
+<div class="ttc" id="aperfiles_8cpp_html_aa49ebfab8ad8101fd21ec2065d0b76d4"><div class="ttname"><a href="perfiles_8cpp.html#aa49ebfab8ad8101fd21ec2065d0b76d4">restaurarUsuarios</a></div><div class="ttdeci">void restaurarUsuarios()</div><div class="ttdoc">Vuelve a escribir los usuarios por defecto en la EEPROM.</div><div class="ttdef"><b>Definición</b> <a href="perfiles_8cpp_source.html#l00036">perfiles.cpp:36</a></div></div>
+<div class="ttc" id="aperfiles_8cpp_html_aae7e6727d166dcb191154f61ccd9ed64"><div class="ttname"><a href="perfiles_8cpp.html#aae7e6727d166dcb191154f61ccd9ed64">buscarUsuario</a></div><div class="ttdeci">int8_t buscarUsuario(const byte uid[4])</div><div class="ttdoc">Busca una tarjeta entre los usuarios registrados.</div><div class="ttdef"><b>Definición</b> <a href="perfiles_8cpp_source.html#l00056">perfiles.cpp:56</a></div></div>
+<div class="ttc" id="aperfiles_8cpp_html_ad9b786637e688ab6b34731988d671ac4"><div class="ttname"><a href="perfiles_8cpp.html#ad9b786637e688ab6b34731988d671ac4">claveNuevaValida</a></div><div class="ttdeci">bool claveNuevaValida(int8_t idx, const char *nueva)</div><div class="ttdoc">Revisa si una clave nueva se puede aceptar.</div><div class="ttdef"><b>Definición</b> <a href="perfiles_8cpp_source.html#l00072">perfiles.cpp:72</a></div></div>
+<div class="ttc" id="aperfiles_8cpp_html_adf1c09414b00af2e0a69a1d494f7a866"><div class="ttname"><a href="perfiles_8cpp.html#adf1c09414b00af2e0a69a1d494f7a866">cambiarClave</a></div><div class="ttdeci">void cambiarClave(int8_t idx, const char *nueva)</div><div class="ttdoc">Cambia la clave: la actual pasa a ser la anterior y el ingreso cuenta como primer uso.</div><div class="ttdef"><b>Definición</b> <a href="perfiles_8cpp_source.html#l00083">perfiles.cpp:83</a></div></div>
+<div class="ttc" id="astruct_usuario_html"><div class="ttname"><a href="struct_usuario.html">Usuario</a></div><div class="ttdoc">Datos de un usuario (Tabla 2 del informe).</div><div class="ttdef"><b>Definición</b> <a href="#l00015">perfiles.h:15</a></div></div>
+<div class="ttc" id="astruct_usuario_html_a2621517270feadb460f86bbd642c3fd2"><div class="ttname"><a href="struct_usuario.html#a2621517270feadb460f86bbd642c3fd2">Usuario::claveAnterior</a></div><div class="ttdeci">char claveAnterior[CLAVE_MAX+1]</div><div class="ttdoc">Clave previa, para no repetirla.</div><div class="ttdef"><b>Definición</b> <a href="#l00019">perfiles.h:19</a></div></div>
+<div class="ttc" id="astruct_usuario_html_a2a63099ce8482a3bfa1b33a082521ad0"><div class="ttname"><a href="struct_usuario.html#a2a63099ce8482a3bfa1b33a082521ad0">Usuario::clave</a></div><div class="ttdeci">char clave[CLAVE_MAX+1]</div><div class="ttdoc">Clave actual (4 a 6 dígitos).</div><div class="ttdef"><b>Definición</b> <a href="#l00018">perfiles.h:18</a></div></div>
+<div class="ttc" id="astruct_usuario_html_a3f9714527084934b6c25334ffd692372"><div class="ttname"><a href="struct_usuario.html#a3f9714527084934b6c25334ffd692372">Usuario::nombre</a></div><div class="ttdeci">char nombre[10]</div><div class="ttdoc">Nombre que aparece en la pantalla.</div><div class="ttdef"><b>Definición</b> <a href="#l00017">perfiles.h:17</a></div></div>
+<div class="ttc" id="astruct_usuario_html_a494372bb766fdf2eb068c963ac355d16"><div class="ttname"><a href="struct_usuario.html#a494372bb766fdf2eb068c963ac355d16">Usuario::clo</a></div><div class="ttdeci">float clo</div><div class="ttdoc">Aislamiento de la ropa.</div><div class="ttdef"><b>Definición</b> <a href="#l00024">perfiles.h:24</a></div></div>
+<div class="ttc" id="astruct_usuario_html_a4f314852a0612c8ff7befc0d2cb6b606"><div class="ttname"><a href="struct_usuario.html#a4f314852a0612c8ff7befc0d2cb6b606">Usuario::uid</a></div><div class="ttdeci">byte uid[4]</div><div class="ttdoc">UID de la tarjeta RFID.</div><div class="ttdef"><b>Definición</b> <a href="#l00016">perfiles.h:16</a></div></div>
+<div class="ttc" id="astruct_usuario_html_a740ddf01807d642da83bbc5366bdda92"><div class="ttname"><a href="struct_usuario.html#a740ddf01807d642da83bbc5366bdda92">Usuario::horaInicio</a></div><div class="ttdeci">uint16_t horaInicio</div><div class="ttdoc">Inicio del horario, en minutos del día.</div><div class="ttdef"><b>Definición</b> <a href="#l00021">perfiles.h:21</a></div></div>
+<div class="ttc" id="astruct_usuario_html_a8aa8bc1853b71b7186d0133a6c931ea0"><div class="ttname"><a href="struct_usuario.html#a8aa8bc1853b71b7186d0133a6c931ea0">Usuario::horaFin</a></div><div class="ttdeci">uint16_t horaFin</div><div class="ttdoc">Fin del horario, en minutos del día.</div><div class="ttdef"><b>Definición</b> <a href="#l00022">perfiles.h:22</a></div></div>
+<div class="ttc" id="astruct_usuario_html_a917959884a57c40c2328e954962f21a4"><div class="ttname"><a href="struct_usuario.html#a917959884a57c40c2328e954962f21a4">Usuario::usos</a></div><div class="ttdeci">uint8_t usos</div><div class="ttdoc">Veces que se ha usado la clave actual.</div><div class="ttdef"><b>Definición</b> <a href="#l00020">perfiles.h:20</a></div></div>
+<div class="ttc" id="astruct_usuario_html_af560ad49a489f1aad7f08e4964f44201"><div class="ttname"><a href="struct_usuario.html#af560ad49a489f1aad7f08e4964f44201">Usuario::met</a></div><div class="ttdeci">float met</div><div class="ttdoc">Actividad metabólica.</div><div class="ttdef"><b>Definición</b> <a href="#l00023">perfiles.h:23</a></div></div>
+</div><!-- fragment --></div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="perfiles_8h.html">perfiles.h</a></li>
+    <li class="footer">Generado por <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

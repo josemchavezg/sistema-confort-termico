@@ -1,0 +1,351 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Sistema de Confort Térmico con Control de Acceso: Archivo de código fuente interfaz.cpp</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Sistema de Confort Térmico con Control de Acceso
+   </div>
+   <div id="projectbrief">Arduino Mega 2560 - Arquitectura Computacional, Universidad del Cauca</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generado por Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Buscar" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('interfaz_8cpp_source.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Cargando...</div>
+<div class="SRStatus" id="Searching">Buscando...</div>
+<div class="SRStatus" id="NoMatches">Nada coincide</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">interfaz.cpp</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="interfaz_8cpp.html">Ir a la documentación de este archivo.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span></div>
+<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="preprocessor">#include &quot;<a class="code" href="interfaz_8h.html">interfaz.h</a>&quot;</span></div>
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="preprocessor">#include &quot;<a class="code" href="config_8h.html">config.h</a>&quot;</span></div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span><span class="preprocessor">#include &lt;Wire.h&gt;</span></div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="preprocessor">#include &lt;LiquidCrystal_I2C.h&gt;</span></div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span> </div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span><span class="comment">// Objeto de la pantalla. Es &quot;static&quot;: solo existe dentro de este archivo.</span></div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno"><a class="line" href="interfaz_8cpp.html#a2f4c52623cf5735b11bfbeab00fc3338">   11</a></span><span class="keyword">static</span> LiquidCrystal_I2C <a class="code hl_function" href="interfaz_8cpp.html#a2f4c52623cf5735b11bfbeab00fc3338">lcd</a>(<a class="code hl_define" href="config_8h.html#a9da84286e82a2eb43e422ff32209429f">LCD_DIR</a>, <a class="code hl_define" href="config_8h.html#a2b30f23734b969d70a1a592bf6b66aab">LCD_COLUMNAS</a>, <a class="code hl_define" href="config_8h.html#a9ee221db30c3d57cbc3a946c35507b8f">LCD_FILAS</a>);</div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span> </div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="comment">// Última línea escrita en cada fila. Sirve para no reescribir lo mismo:</span></div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span><span class="comment">// por I2C cada carácter tarda, y reescribir sin cambios hace parpadear la pantalla.</span></div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno"><a class="line" href="interfaz_8cpp.html#a04d9b6d845ae699fa8d7356fcd7380b2">   15</a></span><span class="keyword">static</span> <span class="keywordtype">char</span> <a class="code hl_variable" href="interfaz_8cpp.html#a04d9b6d845ae699fa8d7356fcd7380b2">ultimaLinea</a>[<a class="code hl_define" href="config_8h.html#a9ee221db30c3d57cbc3a946c35507b8f">LCD_FILAS</a>][<a class="code hl_define" href="config_8h.html#a2b30f23734b969d70a1a592bf6b66aab">LCD_COLUMNAS</a> + 1];</div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span> </div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span><span class="comment">// Estado interno del parpadeo y la sirena.</span></div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno"><a class="line" href="interfaz_8cpp.html#a94193dadc07a914fb89714a82bd9146b">   18</a></span><span class="keyword">static</span> <span class="keywordtype">bool</span> <a class="code hl_variable" href="interfaz_8cpp.html#a94193dadc07a914fb89714a82bd9146b">rojoEncendido</a> = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno"><a class="line" href="interfaz_8cpp.html#a7dee847a34a30e49562c30972817da51">   19</a></span><span class="keyword">static</span> <span class="keywordtype">bool</span> <a class="code hl_variable" href="interfaz_8cpp.html#a7dee847a34a30e49562c30972817da51">tonoAlto</a> = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span> </div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span><span class="comment">// ---------------------------------------------------------------------------</span></div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span><span class="comment">// Función interna: escribe una fila completa, rellenando con espacios.</span></div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span><span class="comment">// Rellenar evita que queden restos del texto anterior sin usar clear().</span></div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span><span class="comment">// ---------------------------------------------------------------------------</span></div>
+<div class="foldopen" id="foldopen00025" data-start="{" data-end="}">
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno"><a class="line" href="interfaz_8cpp.html#a003047dc100562400c825cebe7e97a29">   25</a></span><span class="keyword">static</span> <span class="keywordtype">void</span> <a class="code hl_function" href="interfaz_8cpp.html#a003047dc100562400c825cebe7e97a29">escribirLinea</a>(uint8_t fila, <span class="keyword">const</span> <span class="keywordtype">char</span> *texto) {</div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span>  <span class="keywordtype">char</span> buf[<a class="code hl_define" href="config_8h.html#a2b30f23734b969d70a1a592bf6b66aab">LCD_COLUMNAS</a> + 1];</div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span>  uint8_t i = 0;</div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span>  <span class="keywordflow">while</span> (i &lt; <a class="code hl_define" href="config_8h.html#a2b30f23734b969d70a1a592bf6b66aab">LCD_COLUMNAS</a> &amp;&amp; texto[i] != <span class="charliteral">&#39;\0&#39;</span>) {</div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span>    buf[i] = texto[i];</div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span>    i++;</div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span>  }</div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span>  <span class="keywordflow">while</span> (i &lt; <a class="code hl_define" href="config_8h.html#a2b30f23734b969d70a1a592bf6b66aab">LCD_COLUMNAS</a>) {</div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span>    buf[i++] = <span class="charliteral">&#39; &#39;</span>;</div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span>  }</div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span>  buf[<a class="code hl_define" href="config_8h.html#a2b30f23734b969d70a1a592bf6b66aab">LCD_COLUMNAS</a>] = <span class="charliteral">&#39;\0&#39;</span>;</div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span> </div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span>  <span class="keywordflow">if</span> (strcmp(buf, <a class="code hl_variable" href="interfaz_8cpp.html#a04d9b6d845ae699fa8d7356fcd7380b2">ultimaLinea</a>[fila]) == 0) <span class="keywordflow">return</span>;  <span class="comment">// Nada cambió</span></div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span>  strcpy(<a class="code hl_variable" href="interfaz_8cpp.html#a04d9b6d845ae699fa8d7356fcd7380b2">ultimaLinea</a>[fila], buf);</div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span> </div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span>  <a class="code hl_function" href="interfaz_8cpp.html#a2f4c52623cf5735b11bfbeab00fc3338">lcd</a>.setCursor(0, fila);</div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>  <a class="code hl_function" href="interfaz_8cpp.html#a2f4c52623cf5735b11bfbeab00fc3338">lcd</a>.print(buf);</div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>}</div>
+</div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span> </div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span><span class="comment">// ======================= Inicio =======================</span></div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span> </div>
+<div class="foldopen" id="foldopen00046" data-start="{" data-end="}">
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno"><a class="line" href="interfaz_8cpp.html#a4c6d6a2ab5593014ac0d688cc0afd76e">   46</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="interfaz_8cpp.html#a4c6d6a2ab5593014ac0d688cc0afd76e">iniciarInterfaz</a>() {</div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>  <a class="code hl_function" href="interfaz_8cpp.html#a2f4c52623cf5735b11bfbeab00fc3338">lcd</a>.init();</div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>  <a class="code hl_function" href="interfaz_8cpp.html#a2f4c52623cf5735b11bfbeab00fc3338">lcd</a>.backlight();</div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>  <a class="code hl_function" href="interfaz_8cpp.html#a992195e3c23fb4ae0d8d6edfb65f8fa8">limpiarPantalla</a>();</div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span> </div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>  pinMode(<a class="code hl_define" href="config_8h.html#a525b92c4e8270a8bb32473c8828efd4b">PIN_LED_R</a>, OUTPUT);</div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>  pinMode(<a class="code hl_define" href="config_8h.html#ae3b8d6412a037a8602ae91319cb98424">PIN_LED_G</a>, OUTPUT);</div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>  pinMode(<a class="code hl_define" href="config_8h.html#a8b5601f5c41efdc4d1dbb26dc8e2f223">PIN_LED_B</a>, OUTPUT);</div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>  pinMode(<a class="code hl_define" href="config_8h.html#a192ea8eaba652d29bfc08675edebb6a2">PIN_BUZZER</a>, OUTPUT);</div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span> </div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>  <a class="code hl_function" href="interfaz_8cpp.html#a622770b4d5f939fba12a84fbdb41d6a5">ledApagar</a>();</div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span>  <a class="code hl_function" href="interfaz_8cpp.html#affdaff0019dd7fc9b315039690226e10">buzzerApagar</a>();</div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>}</div>
+</div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span> </div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span><span class="comment">// ======================= Pantalla =======================</span></div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span> </div>
+<div class="foldopen" id="foldopen00062" data-start="{" data-end="}">
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno"><a class="line" href="interfaz_8cpp.html#a5f4c97f01ff483fbe844546c31af008a">   62</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="interfaz_8cpp.html#a5f4c97f01ff483fbe844546c31af008a">mostrarEstado</a>(<span class="keyword">const</span> <span class="keywordtype">char</span> *cod, <span class="keyword">const</span> <span class="keywordtype">char</span> *detalle) {</div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>  <span class="keywordtype">char</span> buf[<a class="code hl_define" href="config_8h.html#a2b30f23734b969d70a1a592bf6b66aab">LCD_COLUMNAS</a> + 1];</div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>  snprintf(buf, <span class="keyword">sizeof</span>(buf), <span class="stringliteral">&quot;%s %s&quot;</span>, cod, detalle);</div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>  <a class="code hl_function" href="interfaz_8cpp.html#a003047dc100562400c825cebe7e97a29">escribirLinea</a>(0, buf);</div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>}</div>
+</div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span> </div>
+<div class="foldopen" id="foldopen00068" data-start="{" data-end="}">
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno"><a class="line" href="interfaz_8cpp.html#a1d8c7c48256550abf2413b2bc8e5d85e">   68</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="interfaz_8cpp.html#a1d8c7c48256550abf2413b2bc8e5d85e">mostrarAmbiente</a>(<span class="keyword">const</span> <span class="keywordtype">char</span> *cod, <span class="keywordtype">float</span> t, <span class="keywordtype">float</span> hr) {</div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>  <span class="comment">// En Arduino, snprintf NO soporta %f: los decimales se convierten con dtostrf.</span></div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>  <span class="keywordtype">char</span> sT[6];</div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span>  dtostrf(t, 4, 1, sT);  <span class="comment">// ancho 4, 1 decimal -&gt; &quot;24.6&quot;</span></div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>  <span class="keywordtype">char</span> buf[<a class="code hl_define" href="config_8h.html#a2b30f23734b969d70a1a592bf6b66aab">LCD_COLUMNAS</a> + 1];</div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>  snprintf(buf, <span class="keyword">sizeof</span>(buf), <span class="stringliteral">&quot;%s %sC %d%%&quot;</span>, cod, sT, (<span class="keywordtype">int</span>)(hr + 0.5));</div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>  <a class="code hl_function" href="interfaz_8cpp.html#a003047dc100562400c825cebe7e97a29">escribirLinea</a>(0, buf);</div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span>}</div>
+</div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span> </div>
+<div class="foldopen" id="foldopen00077" data-start="{" data-end="}">
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno"><a class="line" href="interfaz_8cpp.html#a2f313e4996a9b335e41504a84a353917">   77</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="interfaz_8cpp.html#a2f313e4996a9b335e41504a84a353917">mostrarMensaje</a>(<span class="keyword">const</span> <span class="keywordtype">char</span> *msg) {</div>
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span>  <a class="code hl_function" href="interfaz_8cpp.html#a003047dc100562400c825cebe7e97a29">escribirLinea</a>(1, msg);</div>
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span>}</div>
+</div>
+<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span> </div>
+<div class="foldopen" id="foldopen00081" data-start="{" data-end="}">
+<div class="line"><a id="l00081" name="l00081"></a><span class="lineno"><a class="line" href="interfaz_8cpp.html#a6e040333da5aa44b8c1110f965b8e7c1">   81</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="interfaz_8cpp.html#a6e040333da5aa44b8c1110f965b8e7c1">mostrarCuenta</a>(<span class="keyword">const</span> <span class="keywordtype">char</span> *msg, uint8_t seg) {</div>
+<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span>  <span class="keywordtype">char</span> buf[<a class="code hl_define" href="config_8h.html#a2b30f23734b969d70a1a592bf6b66aab">LCD_COLUMNAS</a> + 1];</div>
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span>  snprintf(buf, <span class="keyword">sizeof</span>(buf), <span class="stringliteral">&quot;%s %us&quot;</span>, msg, seg);</div>
+<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span>  <a class="code hl_function" href="interfaz_8cpp.html#a003047dc100562400c825cebe7e97a29">escribirLinea</a>(1, buf);</div>
+<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span>}</div>
+</div>
+<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span> </div>
+<div class="foldopen" id="foldopen00087" data-start="{" data-end="}">
+<div class="line"><a id="l00087" name="l00087"></a><span class="lineno"><a class="line" href="interfaz_8cpp.html#a6cf5aadeb7ea269d839e9c84294e005a">   87</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="interfaz_8cpp.html#a6cf5aadeb7ea269d839e9c84294e005a">mostrarClave</a>(<span class="keyword">const</span> <span class="keywordtype">char</span> *prefijo, uint8_t n) {</div>
+<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span>  <span class="keywordtype">char</span> buf[<a class="code hl_define" href="config_8h.html#a2b30f23734b969d70a1a592bf6b66aab">LCD_COLUMNAS</a> + 1];</div>
+<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span>  <span class="keywordtype">int</span> i = snprintf(buf, <span class="keyword">sizeof</span>(buf), <span class="stringliteral">&quot;%s &quot;</span>, prefijo);</div>
+<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span>  <span class="keywordflow">if</span> (i &gt; <a class="code hl_define" href="config_8h.html#a2b30f23734b969d70a1a592bf6b66aab">LCD_COLUMNAS</a>) i = <a class="code hl_define" href="config_8h.html#a2b30f23734b969d70a1a592bf6b66aab">LCD_COLUMNAS</a>;</div>
+<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span>  <span class="keywordflow">for</span> (uint8_t k = 0; k &lt; n &amp;&amp; i &lt; <a class="code hl_define" href="config_8h.html#a2b30f23734b969d70a1a592bf6b66aab">LCD_COLUMNAS</a>; k++) {</div>
+<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span>    buf[i++] = <span class="charliteral">&#39;*&#39;</span>;</div>
+<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span>  }</div>
+<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span>  buf[i] = <span class="charliteral">&#39;\0&#39;</span>;</div>
+<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span>  <a class="code hl_function" href="interfaz_8cpp.html#a003047dc100562400c825cebe7e97a29">escribirLinea</a>(1, buf);</div>
+<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span>}</div>
+</div>
+<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span> </div>
+<div class="foldopen" id="foldopen00098" data-start="{" data-end="}">
+<div class="line"><a id="l00098" name="l00098"></a><span class="lineno"><a class="line" href="interfaz_8cpp.html#ac926d558d6a16ab59f02bf64aa260d11">   98</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="interfaz_8cpp.html#ac926d558d6a16ab59f02bf64aa260d11">mostrarConfort</a>(<span class="keywordtype">float</span> pmv, <span class="keyword">const</span> <span class="keywordtype">char</span> *luz) {</div>
+<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span>  <span class="keywordtype">char</span> sP[6];</div>
+<div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span>  dtostrf(pmv, 4, 1, sP);</div>
+<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span>  <span class="comment">// dtostrf no pone el &quot;+&quot; en positivos; lo agregamos para que se lea &quot;PMV+0.3&quot;.</span></div>
+<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span>  <span class="keywordtype">char</span> buf[<a class="code hl_define" href="config_8h.html#a2b30f23734b969d70a1a592bf6b66aab">LCD_COLUMNAS</a> + 1];</div>
+<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span>  snprintf(buf, <span class="keyword">sizeof</span>(buf), <span class="stringliteral">&quot;PMV%s%s Luz %s&quot;</span>, (pmv &gt;= 0 ? <span class="stringliteral">&quot;+&quot;</span> : <span class="stringliteral">&quot;&quot;</span>), sP + (sP[0] == <span class="charliteral">&#39; &#39;</span> ? 1 : 0), luz);</div>
+<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span>  <a class="code hl_function" href="interfaz_8cpp.html#a003047dc100562400c825cebe7e97a29">escribirLinea</a>(1, buf);</div>
+<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span>}</div>
+</div>
+<div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span> </div>
+<div class="foldopen" id="foldopen00107" data-start="{" data-end="}">
+<div class="line"><a id="l00107" name="l00107"></a><span class="lineno"><a class="line" href="interfaz_8cpp.html#a992195e3c23fb4ae0d8d6edfb65f8fa8">  107</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="interfaz_8cpp.html#a992195e3c23fb4ae0d8d6edfb65f8fa8">limpiarPantalla</a>() {</div>
+<div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span>  <a class="code hl_function" href="interfaz_8cpp.html#a2f4c52623cf5735b11bfbeab00fc3338">lcd</a>.clear();</div>
+<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span>  <span class="keywordflow">for</span> (uint8_t f = 0; f &lt; <a class="code hl_define" href="config_8h.html#a9ee221db30c3d57cbc3a946c35507b8f">LCD_FILAS</a>; f++) {</div>
+<div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span>    <a class="code hl_variable" href="interfaz_8cpp.html#a04d9b6d845ae699fa8d7356fcd7380b2">ultimaLinea</a>[f][0] = <span class="charliteral">&#39;\0&#39;</span>;  <span class="comment">// Olvidar el contenido, para que la próxima escritura sí se haga</span></div>
+<div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span>  }</div>
+<div class="line"><a id="l00112" name="l00112"></a><span class="lineno">  112</span>}</div>
+</div>
+<div class="line"><a id="l00113" name="l00113"></a><span class="lineno">  113</span> </div>
+<div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span><span class="comment">// ======================= LED RGB =======================</span></div>
+<div class="line"><a id="l00115" name="l00115"></a><span class="lineno">  115</span> </div>
+<div class="foldopen" id="foldopen00116" data-start="{" data-end="}">
+<div class="line"><a id="l00116" name="l00116"></a><span class="lineno"><a class="line" href="interfaz_8cpp.html#acbd5c09fd21afde64cee97c233befd86">  116</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="interfaz_8cpp.html#acbd5c09fd21afde64cee97c233befd86">ledRGB</a>(<span class="keywordtype">byte</span> r, <span class="keywordtype">byte</span> g, <span class="keywordtype">byte</span> b) {</div>
+<div class="line"><a id="l00117" name="l00117"></a><span class="lineno">  117</span>  analogWrite(<a class="code hl_define" href="config_8h.html#a525b92c4e8270a8bb32473c8828efd4b">PIN_LED_R</a>, r);</div>
+<div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span>  analogWrite(<a class="code hl_define" href="config_8h.html#ae3b8d6412a037a8602ae91319cb98424">PIN_LED_G</a>, g);</div>
+<div class="line"><a id="l00119" name="l00119"></a><span class="lineno">  119</span>  analogWrite(<a class="code hl_define" href="config_8h.html#a8b5601f5c41efdc4d1dbb26dc8e2f223">PIN_LED_B</a>, b);  <span class="comment">// Pin 48 sin PWM: 0 apaga, &gt;=128 enciende</span></div>
+<div class="line"><a id="l00120" name="l00120"></a><span class="lineno">  120</span>}</div>
+</div>
+<div class="line"><a id="l00121" name="l00121"></a><span class="lineno">  121</span> </div>
+<div class="foldopen" id="foldopen00122" data-start="{" data-end="}">
+<div class="line"><a id="l00122" name="l00122"></a><span class="lineno"><a class="line" href="interfaz_8cpp.html#a622770b4d5f939fba12a84fbdb41d6a5">  122</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="interfaz_8cpp.html#a622770b4d5f939fba12a84fbdb41d6a5">ledApagar</a>() {</div>
+<div class="line"><a id="l00123" name="l00123"></a><span class="lineno">  123</span>  <a class="code hl_function" href="interfaz_8cpp.html#acbd5c09fd21afde64cee97c233befd86">ledRGB</a>(0, 0, 0);</div>
+<div class="line"><a id="l00124" name="l00124"></a><span class="lineno">  124</span>  <a class="code hl_variable" href="interfaz_8cpp.html#a94193dadc07a914fb89714a82bd9146b">rojoEncendido</a> = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00125" name="l00125"></a><span class="lineno">  125</span>}</div>
+</div>
+<div class="line"><a id="l00126" name="l00126"></a><span class="lineno">  126</span> </div>
+<div class="foldopen" id="foldopen00127" data-start="{" data-end="}">
+<div class="line"><a id="l00127" name="l00127"></a><span class="lineno"><a class="line" href="interfaz_8cpp.html#ae7dfd356832af884254ad3bb4ae3f42c">  127</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="interfaz_8cpp.html#ae7dfd356832af884254ad3bb4ae3f42c">parpadeoRojo</a>() {</div>
+<div class="line"><a id="l00128" name="l00128"></a><span class="lineno">  128</span>  <a class="code hl_variable" href="interfaz_8cpp.html#a94193dadc07a914fb89714a82bd9146b">rojoEncendido</a> = !<a class="code hl_variable" href="interfaz_8cpp.html#a94193dadc07a914fb89714a82bd9146b">rojoEncendido</a>;</div>
+<div class="line"><a id="l00129" name="l00129"></a><span class="lineno">  129</span>  <a class="code hl_function" href="interfaz_8cpp.html#acbd5c09fd21afde64cee97c233befd86">ledRGB</a>(<a class="code hl_variable" href="interfaz_8cpp.html#a94193dadc07a914fb89714a82bd9146b">rojoEncendido</a> ? 255 : 0, 0, 0);</div>
+<div class="line"><a id="l00130" name="l00130"></a><span class="lineno">  130</span>}</div>
+</div>
+<div class="line"><a id="l00131" name="l00131"></a><span class="lineno">  131</span> </div>
+<div class="line"><a id="l00132" name="l00132"></a><span class="lineno">  132</span><span class="comment">// ======================= Buzzer =======================</span></div>
+<div class="line"><a id="l00133" name="l00133"></a><span class="lineno">  133</span><span class="comment">// tone(pin, frecuencia, duración) NO bloquea: el buzzer suena mientras</span></div>
+<div class="line"><a id="l00134" name="l00134"></a><span class="lineno">  134</span><span class="comment">// el programa sigue corriendo, y se apaga solo al acabar la duración.</span></div>
+<div class="line"><a id="l00135" name="l00135"></a><span class="lineno">  135</span> </div>
+<div class="foldopen" id="foldopen00136" data-start="{" data-end="}">
+<div class="line"><a id="l00136" name="l00136"></a><span class="lineno"><a class="line" href="interfaz_8cpp.html#abb646f51fe3752d7f187edc1064cadfb">  136</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="interfaz_8cpp.html#abb646f51fe3752d7f187edc1064cadfb">tonoOK</a>() {</div>
+<div class="line"><a id="l00137" name="l00137"></a><span class="lineno">  137</span>  tone(<a class="code hl_define" href="config_8h.html#a192ea8eaba652d29bfc08675edebb6a2">PIN_BUZZER</a>, 1500, 200);</div>
+<div class="line"><a id="l00138" name="l00138"></a><span class="lineno">  138</span>}</div>
+</div>
+<div class="line"><a id="l00139" name="l00139"></a><span class="lineno">  139</span> </div>
+<div class="foldopen" id="foldopen00140" data-start="{" data-end="}">
+<div class="line"><a id="l00140" name="l00140"></a><span class="lineno"><a class="line" href="interfaz_8cpp.html#a4a9482b1d9e0855b5a607e80277208e1">  140</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="interfaz_8cpp.html#a4a9482b1d9e0855b5a607e80277208e1">tonoError</a>() {</div>
+<div class="line"><a id="l00141" name="l00141"></a><span class="lineno">  141</span>  tone(<a class="code hl_define" href="config_8h.html#a192ea8eaba652d29bfc08675edebb6a2">PIN_BUZZER</a>, 300, 400);</div>
+<div class="line"><a id="l00142" name="l00142"></a><span class="lineno">  142</span>}</div>
+</div>
+<div class="line"><a id="l00143" name="l00143"></a><span class="lineno">  143</span> </div>
+<div class="foldopen" id="foldopen00144" data-start="{" data-end="}">
+<div class="line"><a id="l00144" name="l00144"></a><span class="lineno"><a class="line" href="interfaz_8cpp.html#a74affe678bb23124cc895c6487061b5c">  144</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="interfaz_8cpp.html#a74affe678bb23124cc895c6487061b5c">clicTecla</a>() {</div>
+<div class="line"><a id="l00145" name="l00145"></a><span class="lineno">  145</span>  tone(<a class="code hl_define" href="config_8h.html#a192ea8eaba652d29bfc08675edebb6a2">PIN_BUZZER</a>, 2000, 20);</div>
+<div class="line"><a id="l00146" name="l00146"></a><span class="lineno">  146</span>}</div>
+</div>
+<div class="line"><a id="l00147" name="l00147"></a><span class="lineno">  147</span> </div>
+<div class="foldopen" id="foldopen00148" data-start="{" data-end="}">
+<div class="line"><a id="l00148" name="l00148"></a><span class="lineno"><a class="line" href="interfaz_8cpp.html#a5893ece4f102d04a75948a3414a5ffd2">  148</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="interfaz_8cpp.html#a5893ece4f102d04a75948a3414a5ffd2">sirena</a>() {</div>
+<div class="line"><a id="l00149" name="l00149"></a><span class="lineno">  149</span>  <a class="code hl_variable" href="interfaz_8cpp.html#a7dee847a34a30e49562c30972817da51">tonoAlto</a> = !<a class="code hl_variable" href="interfaz_8cpp.html#a7dee847a34a30e49562c30972817da51">tonoAlto</a>;</div>
+<div class="line"><a id="l00150" name="l00150"></a><span class="lineno">  150</span>  tone(<a class="code hl_define" href="config_8h.html#a192ea8eaba652d29bfc08675edebb6a2">PIN_BUZZER</a>, <a class="code hl_variable" href="interfaz_8cpp.html#a7dee847a34a30e49562c30972817da51">tonoAlto</a> ? 1300 : 800);  <span class="comment">// Sin duración: suena hasta el próximo cambio</span></div>
+<div class="line"><a id="l00151" name="l00151"></a><span class="lineno">  151</span>}</div>
+</div>
+<div class="line"><a id="l00152" name="l00152"></a><span class="lineno">  152</span> </div>
+<div class="foldopen" id="foldopen00153" data-start="{" data-end="}">
+<div class="line"><a id="l00153" name="l00153"></a><span class="lineno"><a class="line" href="interfaz_8cpp.html#a720b09ac448473d591dc369314af4ca1">  153</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="interfaz_8cpp.html#a720b09ac448473d591dc369314af4ca1">pitido</a>() {</div>
+<div class="line"><a id="l00154" name="l00154"></a><span class="lineno">  154</span>  tone(<a class="code hl_define" href="config_8h.html#a192ea8eaba652d29bfc08675edebb6a2">PIN_BUZZER</a>, 1000, 100);</div>
+<div class="line"><a id="l00155" name="l00155"></a><span class="lineno">  155</span>}</div>
+</div>
+<div class="line"><a id="l00156" name="l00156"></a><span class="lineno">  156</span> </div>
+<div class="foldopen" id="foldopen00157" data-start="{" data-end="}">
+<div class="line"><a id="l00157" name="l00157"></a><span class="lineno"><a class="line" href="interfaz_8cpp.html#affdaff0019dd7fc9b315039690226e10">  157</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="interfaz_8cpp.html#affdaff0019dd7fc9b315039690226e10">buzzerApagar</a>() {</div>
+<div class="line"><a id="l00158" name="l00158"></a><span class="lineno">  158</span>  noTone(<a class="code hl_define" href="config_8h.html#a192ea8eaba652d29bfc08675edebb6a2">PIN_BUZZER</a>);</div>
+<div class="line"><a id="l00159" name="l00159"></a><span class="lineno">  159</span>  <a class="code hl_variable" href="interfaz_8cpp.html#a7dee847a34a30e49562c30972817da51">tonoAlto</a> = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00160" name="l00160"></a><span class="lineno">  160</span>}</div>
+</div>
+<div class="ttc" id="aconfig_8h_html"><div class="ttname"><a href="config_8h.html">config.h</a></div><div class="ttdoc">Pines, tiempos y límites del sistema, reunidos en un solo lugar.</div></div>
+<div class="ttc" id="aconfig_8h_html_a192ea8eaba652d29bfc08675edebb6a2"><div class="ttname"><a href="config_8h.html#a192ea8eaba652d29bfc08675edebb6a2">PIN_BUZZER</a></div><div class="ttdeci">#define PIN_BUZZER</div><div class="ttdoc">Buzzer.</div><div class="ttdef"><b>Definición</b> <a href="config_8h_source.html#l00037">config.h:37</a></div></div>
+<div class="ttc" id="aconfig_8h_html_a2b30f23734b969d70a1a592bf6b66aab"><div class="ttname"><a href="config_8h.html#a2b30f23734b969d70a1a592bf6b66aab">LCD_COLUMNAS</a></div><div class="ttdeci">#define LCD_COLUMNAS</div><div class="ttdoc">Caracteres por línea.</div><div class="ttdef"><b>Definición</b> <a href="config_8h_source.html#l00024">config.h:24</a></div></div>
+<div class="ttc" id="aconfig_8h_html_a525b92c4e8270a8bb32473c8828efd4b"><div class="ttname"><a href="config_8h.html#a525b92c4e8270a8bb32473c8828efd4b">PIN_LED_R</a></div><div class="ttdeci">#define PIN_LED_R</div><div class="ttdoc">LED RGB rojo (PWM).</div><div class="ttdef"><b>Definición</b> <a href="config_8h_source.html#l00034">config.h:34</a></div></div>
+<div class="ttc" id="aconfig_8h_html_a8b5601f5c41efdc4d1dbb26dc8e2f223"><div class="ttname"><a href="config_8h.html#a8b5601f5c41efdc4d1dbb26dc8e2f223">PIN_LED_B</a></div><div class="ttdeci">#define PIN_LED_B</div><div class="ttdoc">LED RGB azul (sin PWM: solo encendido o apagado).</div><div class="ttdef"><b>Definición</b> <a href="config_8h_source.html#l00036">config.h:36</a></div></div>
+<div class="ttc" id="aconfig_8h_html_a9da84286e82a2eb43e422ff32209429f"><div class="ttname"><a href="config_8h.html#a9da84286e82a2eb43e422ff32209429f">LCD_DIR</a></div><div class="ttdeci">#define LCD_DIR</div><div class="ttdoc">Dirección I2C del módulo (obtenida con el escáner I2C).</div><div class="ttdef"><b>Definición</b> <a href="config_8h_source.html#l00023">config.h:23</a></div></div>
+<div class="ttc" id="aconfig_8h_html_a9ee221db30c3d57cbc3a946c35507b8f"><div class="ttname"><a href="config_8h.html#a9ee221db30c3d57cbc3a946c35507b8f">LCD_FILAS</a></div><div class="ttdeci">#define LCD_FILAS</div><div class="ttdoc">Número de líneas.</div><div class="ttdef"><b>Definición</b> <a href="config_8h_source.html#l00025">config.h:25</a></div></div>
+<div class="ttc" id="aconfig_8h_html_ae3b8d6412a037a8602ae91319cb98424"><div class="ttname"><a href="config_8h.html#ae3b8d6412a037a8602ae91319cb98424">PIN_LED_G</a></div><div class="ttdeci">#define PIN_LED_G</div><div class="ttdoc">LED RGB verde (PWM).</div><div class="ttdef"><b>Definición</b> <a href="config_8h_source.html#l00035">config.h:35</a></div></div>
+<div class="ttc" id="ainterfaz_8cpp_html_a003047dc100562400c825cebe7e97a29"><div class="ttname"><a href="interfaz_8cpp.html#a003047dc100562400c825cebe7e97a29">escribirLinea</a></div><div class="ttdeci">static void escribirLinea(uint8_t fila, const char *texto)</div><div class="ttdef"><b>Definición</b> <a href="#l00025">interfaz.cpp:25</a></div></div>
+<div class="ttc" id="ainterfaz_8cpp_html_a04d9b6d845ae699fa8d7356fcd7380b2"><div class="ttname"><a href="interfaz_8cpp.html#a04d9b6d845ae699fa8d7356fcd7380b2">ultimaLinea</a></div><div class="ttdeci">static char ultimaLinea[LCD_FILAS][LCD_COLUMNAS+1]</div><div class="ttdef"><b>Definición</b> <a href="#l00015">interfaz.cpp:15</a></div></div>
+<div class="ttc" id="ainterfaz_8cpp_html_a1d8c7c48256550abf2413b2bc8e5d85e"><div class="ttname"><a href="interfaz_8cpp.html#a1d8c7c48256550abf2413b2bc8e5d85e">mostrarAmbiente</a></div><div class="ttdeci">void mostrarAmbiente(const char *cod, float t, float hr)</div><div class="ttdoc">Escribe la línea 1 con el estado y el ambiente: &quot;IDLE 24.6C 58%&quot;.</div><div class="ttdef"><b>Definición</b> <a href="#l00068">interfaz.cpp:68</a></div></div>
+<div class="ttc" id="ainterfaz_8cpp_html_a2f313e4996a9b335e41504a84a353917"><div class="ttname"><a href="interfaz_8cpp.html#a2f313e4996a9b335e41504a84a353917">mostrarMensaje</a></div><div class="ttdeci">void mostrarMensaje(const char *msg)</div><div class="ttdoc">Escribe un mensaje en la línea 2.</div><div class="ttdef"><b>Definición</b> <a href="#l00077">interfaz.cpp:77</a></div></div>
+<div class="ttc" id="ainterfaz_8cpp_html_a2f4c52623cf5735b11bfbeab00fc3338"><div class="ttname"><a href="interfaz_8cpp.html#a2f4c52623cf5735b11bfbeab00fc3338">lcd</a></div><div class="ttdeci">static LiquidCrystal_I2C lcd(LCD_DIR, LCD_COLUMNAS, LCD_FILAS)</div></div>
+<div class="ttc" id="ainterfaz_8cpp_html_a4a9482b1d9e0855b5a607e80277208e1"><div class="ttname"><a href="interfaz_8cpp.html#a4a9482b1d9e0855b5a607e80277208e1">tonoError</a></div><div class="ttdeci">void tonoError()</div><div class="ttdoc">Tono grave de error.</div><div class="ttdef"><b>Definición</b> <a href="#l00140">interfaz.cpp:140</a></div></div>
+<div class="ttc" id="ainterfaz_8cpp_html_a4c6d6a2ab5593014ac0d688cc0afd76e"><div class="ttname"><a href="interfaz_8cpp.html#a4c6d6a2ab5593014ac0d688cc0afd76e">iniciarInterfaz</a></div><div class="ttdeci">void iniciarInterfaz()</div><div class="ttdoc">Prepara la LCD, los pines del LED RGB y el buzzer.</div><div class="ttdef"><b>Definición</b> <a href="#l00046">interfaz.cpp:46</a></div></div>
+<div class="ttc" id="ainterfaz_8cpp_html_a5893ece4f102d04a75948a3414a5ffd2"><div class="ttname"><a href="interfaz_8cpp.html#a5893ece4f102d04a75948a3414a5ffd2">sirena</a></div><div class="ttdeci">void sirena()</div><div class="ttdoc">Avanza un paso de la sirena de dos tonos.</div><div class="ttdef"><b>Definición</b> <a href="#l00148">interfaz.cpp:148</a></div></div>
+<div class="ttc" id="ainterfaz_8cpp_html_a5f4c97f01ff483fbe844546c31af008a"><div class="ttname"><a href="interfaz_8cpp.html#a5f4c97f01ff483fbe844546c31af008a">mostrarEstado</a></div><div class="ttdeci">void mostrarEstado(const char *cod, const char *detalle)</div><div class="ttdoc">Escribe la línea 1: código de estado y un dato corto.</div><div class="ttdef"><b>Definición</b> <a href="#l00062">interfaz.cpp:62</a></div></div>
+<div class="ttc" id="ainterfaz_8cpp_html_a622770b4d5f939fba12a84fbdb41d6a5"><div class="ttname"><a href="interfaz_8cpp.html#a622770b4d5f939fba12a84fbdb41d6a5">ledApagar</a></div><div class="ttdeci">void ledApagar()</div><div class="ttdoc">Apaga el LED RGB.</div><div class="ttdef"><b>Definición</b> <a href="#l00122">interfaz.cpp:122</a></div></div>
+<div class="ttc" id="ainterfaz_8cpp_html_a6cf5aadeb7ea269d839e9c84294e005a"><div class="ttname"><a href="interfaz_8cpp.html#a6cf5aadeb7ea269d839e9c84294e005a">mostrarClave</a></div><div class="ttdeci">void mostrarClave(const char *prefijo, uint8_t n)</div><div class="ttdoc">Muestra la clave tapada con asteriscos: &quot;Clave: ****&quot;.</div><div class="ttdef"><b>Definición</b> <a href="#l00087">interfaz.cpp:87</a></div></div>
+<div class="ttc" id="ainterfaz_8cpp_html_a6e040333da5aa44b8c1110f965b8e7c1"><div class="ttname"><a href="interfaz_8cpp.html#a6e040333da5aa44b8c1110f965b8e7c1">mostrarCuenta</a></div><div class="ttdeci">void mostrarCuenta(const char *msg, uint8_t seg)</div><div class="ttdoc">Escribe en la línea 2 un mensaje con cuenta regresiva: &quot;Espere 30s&quot;.</div><div class="ttdef"><b>Definición</b> <a href="#l00081">interfaz.cpp:81</a></div></div>
+<div class="ttc" id="ainterfaz_8cpp_html_a720b09ac448473d591dc369314af4ca1"><div class="ttname"><a href="interfaz_8cpp.html#a720b09ac448473d591dc369314af4ca1">pitido</a></div><div class="ttdeci">void pitido()</div><div class="ttdoc">Pitido corto; llamado periódicamente da el pitido intermitente de BLOQUEADO.</div><div class="ttdef"><b>Definición</b> <a href="#l00153">interfaz.cpp:153</a></div></div>
+<div class="ttc" id="ainterfaz_8cpp_html_a74affe678bb23124cc895c6487061b5c"><div class="ttname"><a href="interfaz_8cpp.html#a74affe678bb23124cc895c6487061b5c">clicTecla</a></div><div class="ttdeci">void clicTecla()</div><div class="ttdoc">Clic corto al presionar una tecla.</div><div class="ttdef"><b>Definición</b> <a href="#l00144">interfaz.cpp:144</a></div></div>
+<div class="ttc" id="ainterfaz_8cpp_html_a7dee847a34a30e49562c30972817da51"><div class="ttname"><a href="interfaz_8cpp.html#a7dee847a34a30e49562c30972817da51">tonoAlto</a></div><div class="ttdeci">static bool tonoAlto</div><div class="ttdef"><b>Definición</b> <a href="#l00019">interfaz.cpp:19</a></div></div>
+<div class="ttc" id="ainterfaz_8cpp_html_a94193dadc07a914fb89714a82bd9146b"><div class="ttname"><a href="interfaz_8cpp.html#a94193dadc07a914fb89714a82bd9146b">rojoEncendido</a></div><div class="ttdeci">static bool rojoEncendido</div><div class="ttdef"><b>Definición</b> <a href="#l00018">interfaz.cpp:18</a></div></div>
+<div class="ttc" id="ainterfaz_8cpp_html_a992195e3c23fb4ae0d8d6edfb65f8fa8"><div class="ttname"><a href="interfaz_8cpp.html#a992195e3c23fb4ae0d8d6edfb65f8fa8">limpiarPantalla</a></div><div class="ttdeci">void limpiarPantalla()</div><div class="ttdoc">Borra la pantalla.</div><div class="ttdef"><b>Definición</b> <a href="#l00107">interfaz.cpp:107</a></div></div>
+<div class="ttc" id="ainterfaz_8cpp_html_abb646f51fe3752d7f187edc1064cadfb"><div class="ttname"><a href="interfaz_8cpp.html#abb646f51fe3752d7f187edc1064cadfb">tonoOK</a></div><div class="ttdeci">void tonoOK()</div><div class="ttdoc">Tono agudo de confirmación (acceso concedido).</div><div class="ttdef"><b>Definición</b> <a href="#l00136">interfaz.cpp:136</a></div></div>
+<div class="ttc" id="ainterfaz_8cpp_html_ac926d558d6a16ab59f02bf64aa260d11"><div class="ttname"><a href="interfaz_8cpp.html#ac926d558d6a16ab59f02bf64aa260d11">mostrarConfort</a></div><div class="ttdeci">void mostrarConfort(float pmv, const char *luz)</div><div class="ttdoc">Escribe en la línea 2 el PMV y el nivel de luz: &quot;PMV+0.3 Luz OK&quot;.</div><div class="ttdef"><b>Definición</b> <a href="#l00098">interfaz.cpp:98</a></div></div>
+<div class="ttc" id="ainterfaz_8cpp_html_acbd5c09fd21afde64cee97c233befd86"><div class="ttname"><a href="interfaz_8cpp.html#acbd5c09fd21afde64cee97c233befd86">ledRGB</a></div><div class="ttdeci">void ledRGB(byte r, byte g, byte b)</div><div class="ttdoc">Pone un color en el LED RGB.</div><div class="ttdef"><b>Definición</b> <a href="#l00116">interfaz.cpp:116</a></div></div>
+<div class="ttc" id="ainterfaz_8cpp_html_ae7dfd356832af884254ad3bb4ae3f42c"><div class="ttname"><a href="interfaz_8cpp.html#ae7dfd356832af884254ad3bb4ae3f42c">parpadeoRojo</a></div><div class="ttdeci">void parpadeoRojo()</div><div class="ttdoc">Alterna el LED rojo entre encendido y apagado.</div><div class="ttdef"><b>Definición</b> <a href="#l00127">interfaz.cpp:127</a></div></div>
+<div class="ttc" id="ainterfaz_8cpp_html_affdaff0019dd7fc9b315039690226e10"><div class="ttname"><a href="interfaz_8cpp.html#affdaff0019dd7fc9b315039690226e10">buzzerApagar</a></div><div class="ttdeci">void buzzerApagar()</div><div class="ttdoc">Silencia el buzzer.</div><div class="ttdef"><b>Definición</b> <a href="#l00157">interfaz.cpp:157</a></div></div>
+<div class="ttc" id="ainterfaz_8h_html"><div class="ttname"><a href="interfaz_8h.html">interfaz.h</a></div><div class="ttdoc">Interfaz con el usuario: pantalla LCD I2C, LED RGB y buzzer.</div></div>
+</div><!-- fragment --></div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="interfaz_8cpp.html">interfaz.cpp</a></li>
+    <li class="footer">Generado por <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

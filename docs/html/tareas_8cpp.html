@@ -1,0 +1,1627 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Sistema de Confort Térmico con Control de Acceso: Referencia del archivo tareas.cpp</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Sistema de Confort Térmico con Control de Acceso
+   </div>
+   <div id="projectbrief">Arduino Mega 2560 - Arquitectura Computacional, Universidad del Cauca</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generado por Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Buscar" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('tareas_8cpp.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Cargando...</div>
+<div class="SRStatus" id="Searching">Buscando...</div>
+<div class="SRStatus" id="NoMatches">Nada coincide</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">Referencia del archivo tareas.cpp</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Implementación de las tareas y temporizadores con AsyncTaskLib.  
+<a href="#details">Más...</a></p>
+<div class="textblock"><code>#include &quot;<a class="el" href="tareas_8h_source.html">tareas.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="config_8h_source.html">config.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="sensores_8h_source.html">sensores.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="confort_8h_source.html">confort.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="interfaz_8h_source.html">interfaz.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="perfiles_8h_source.html">perfiles.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="fsm_8h_source.html">fsm.h</a>&quot;</code><br />
+<code>#include &lt;AsyncTaskLib.h&gt;</code><br />
+</div>
+<p><a href="tareas_8cpp_source.html">Ir al código fuente de este archivo.</a></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
+Funciones</h2></td></tr>
+<tr class="memitem:ada5fd8772ae30455820239e3a46ab513" id="r_ada5fd8772ae30455820239e3a46ab513"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ada5fd8772ae30455820239e3a46ab513">iniciarTemporizador</a> (<a class="el" href="tareas_8h.html#a11c00fb3464ad7097cf3ec796a9cf6fa">Temporizador</a> t)</td></tr>
+<tr class="memdesc:ada5fd8772ae30455820239e3a46ab513"><td class="mdescLeft">&#160;</td><td class="mdescRight">Arranca (o reinicia) un temporizador.  <br /></td></tr>
+<tr class="memitem:ab7a3d2f1b25f5733d4043d0f434ec933" id="r_ab7a3d2f1b25f5733d4043d0f434ec933"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ab7a3d2f1b25f5733d4043d0f434ec933">detenerTemporizador</a> (<a class="el" href="tareas_8h.html#a11c00fb3464ad7097cf3ec796a9cf6fa">Temporizador</a> t)</td></tr>
+<tr class="memdesc:ab7a3d2f1b25f5733d4043d0f434ec933"><td class="mdescLeft">&#160;</td><td class="mdescRight">Detiene un temporizador sin marcarlo como vencido.  <br /></td></tr>
+<tr class="memitem:a56b61186cf604f1615854fc549a766dd" id="r_a56b61186cf604f1615854fc549a766dd"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a56b61186cf604f1615854fc549a766dd">temporizadorVencido</a> (<a class="el" href="tareas_8h.html#a11c00fb3464ad7097cf3ec796a9cf6fa">Temporizador</a> t)</td></tr>
+<tr class="memdesc:a56b61186cf604f1615854fc549a766dd"><td class="mdescLeft">&#160;</td><td class="mdescRight">true si el temporizador terminó su tiempo.  <br /></td></tr>
+<tr class="memitem:a869583a3ac75aa48ad31b9eeb2174716" id="r_a869583a3ac75aa48ad31b9eeb2174716"><td class="memItemLeft">uint8_t&#160;</td><td class="memItemRight"><a class="el" href="#a869583a3ac75aa48ad31b9eeb2174716">segundosRestantes</a> (<a class="el" href="tareas_8h.html#a11c00fb3464ad7097cf3ec796a9cf6fa">Temporizador</a> t)</td></tr>
+<tr class="memdesc:a869583a3ac75aa48ad31b9eeb2174716"><td class="mdescLeft">&#160;</td><td class="mdescRight">Segundos que le faltan al temporizador (redondeado hacia arriba).  <br /></td></tr>
+<tr class="memitem:adc68275cf7b85629923633bb8f2b1ba1" id="r_adc68275cf7b85629923633bb8f2b1ba1"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#adc68275cf7b85629923633bb8f2b1ba1">tareaMic</a> ()</td></tr>
+<tr class="memdesc:adc68275cf7b85629923633bb8f2b1ba1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Escucha el micrófono; en INICIO revisa si hubo un golpe.  <br /></td></tr>
+<tr class="memitem:aed25a0c7268d67d8ce76cda4dca30273" id="r_aed25a0c7268d67d8ce76cda4dca30273"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#aed25a0c7268d67d8ce76cda4dca30273">tareaHall</a> ()</td></tr>
+<tr class="memdesc:aed25a0c7268d67d8ce76cda4dca30273"><td class="mdescLeft">&#160;</td><td class="mdescRight">Revisa si la puerta está abierta o cerrada.  <br /></td></tr>
+<tr class="memitem:a22f652ab61b72911b73638affd6e3f6d" id="r_a22f652ab61b72911b73638affd6e3f6d"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#a22f652ab61b72911b73638affd6e3f6d">tareaRFID</a> ()</td></tr>
+<tr class="memdesc:a22f652ab61b72911b73638affd6e3f6d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Busca tarjetas (solo activa en INICIO).  <br /></td></tr>
+<tr class="memitem:a44e8881222dc52941713e30fa58b996d" id="r_a44e8881222dc52941713e30fa58b996d"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#a44e8881222dc52941713e30fa58b996d">tareaBlink</a> ()</td></tr>
+<tr class="memdesc:a44e8881222dc52941713e30fa58b996d"><td class="mdescLeft">&#160;</td><td class="mdescRight">LED rojo intermitente y sirena en ALARMA; pitido intermitente en BLOQUEADO.  <br /></td></tr>
+<tr class="memitem:afec0506e352bbda908738cf3387f15c3" id="r_afec0506e352bbda908738cf3387f15c3"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#afec0506e352bbda908738cf3387f15c3">tareaLuz</a> ()</td></tr>
+<tr class="memdesc:afec0506e352bbda908738cf3387f15c3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Lee la luz.  <br /></td></tr>
+<tr class="memitem:af6bd20d2b1631fb3396b1458a675bbe7" id="r_af6bd20d2b1631fb3396b1458a675bbe7"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#af6bd20d2b1631fb3396b1458a675bbe7">tareaLCD</a> ()</td></tr>
+<tr class="memdesc:af6bd20d2b1631fb3396b1458a675bbe7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Refresca la pantalla según el estado actual.  <br /></td></tr>
+<tr class="memitem:aa9414842f316ce8f9822fe660cf2f3e8" id="r_aa9414842f316ce8f9822fe660cf2f3e8"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#aa9414842f316ce8f9822fe660cf2f3e8">tareaDHT</a> ()</td></tr>
+<tr class="memdesc:aa9414842f316ce8f9822fe660cf2f3e8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Lee temperatura y humedad.  <br /></td></tr>
+<tr class="memitem:a66a842b8c420742d5f6825247e75f8b0" id="r_a66a842b8c420742d5f6825247e75f8b0"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#a66a842b8c420742d5f6825247e75f8b0">tareaConfort</a> ()</td></tr>
+<tr class="memdesc:a66a842b8c420742d5f6825247e75f8b0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Calcula el PMV, ajusta el ventilador y revisa las alertas A6 y A7.  <br /></td></tr>
+<tr class="memitem:a3d52be6cfa7e5e4c59ac0e89477087fb" id="r_a3d52be6cfa7e5e4c59ac0e89477087fb"><td class="memItemLeft">static AsyncTask&#160;</td><td class="memItemRight"><a class="el" href="#a3d52be6cfa7e5e4c59ac0e89477087fb">taskMic</a> (<a class="el" href="config_8h.html#a7e706e2f2ce41f29ca310dcade29e038">P_MIC</a>, true, <a class="el" href="#adc68275cf7b85629923633bb8f2b1ba1">tareaMic</a>)</td></tr>
+<tr class="memitem:a113eb8a6accd6180c41621f6627db1bc" id="r_a113eb8a6accd6180c41621f6627db1bc"><td class="memItemLeft">static AsyncTask&#160;</td><td class="memItemRight"><a class="el" href="#a113eb8a6accd6180c41621f6627db1bc">taskHall</a> (<a class="el" href="config_8h.html#a33749ba40bd4f45d755098eeb27ca215">P_HALL</a>, true, <a class="el" href="#aed25a0c7268d67d8ce76cda4dca30273">tareaHall</a>)</td></tr>
+<tr class="memitem:aa271445ced1736e0d6f24298ae38acc3" id="r_aa271445ced1736e0d6f24298ae38acc3"><td class="memItemLeft">static AsyncTask&#160;</td><td class="memItemRight"><a class="el" href="#aa271445ced1736e0d6f24298ae38acc3">taskRFID</a> (<a class="el" href="config_8h.html#a1e31927549d816fbf2d6e10554a80758">P_RFID</a>, true, <a class="el" href="#a22f652ab61b72911b73638affd6e3f6d">tareaRFID</a>)</td></tr>
+<tr class="memitem:a1f116f7e50718dffccca60a7c693a9b0" id="r_a1f116f7e50718dffccca60a7c693a9b0"><td class="memItemLeft">static AsyncTask&#160;</td><td class="memItemRight"><a class="el" href="#a1f116f7e50718dffccca60a7c693a9b0">taskBlink</a> (<a class="el" href="config_8h.html#a392d11511993698cdbe38cff74599cde">P_BLINK</a>, true, <a class="el" href="#a44e8881222dc52941713e30fa58b996d">tareaBlink</a>)</td></tr>
+<tr class="memitem:a4c98dbb88f3dfec919bdf9539197ad25" id="r_a4c98dbb88f3dfec919bdf9539197ad25"><td class="memItemLeft">static AsyncTask&#160;</td><td class="memItemRight"><a class="el" href="#a4c98dbb88f3dfec919bdf9539197ad25">taskLuz</a> (<a class="el" href="config_8h.html#a0bd336fdb77bd4bc83b67293243d1652">P_LUZ</a>, true, <a class="el" href="#afec0506e352bbda908738cf3387f15c3">tareaLuz</a>)</td></tr>
+<tr class="memitem:a652a332cd4266b5b7143b17dd1908422" id="r_a652a332cd4266b5b7143b17dd1908422"><td class="memItemLeft">static AsyncTask&#160;</td><td class="memItemRight"><a class="el" href="#a652a332cd4266b5b7143b17dd1908422">taskLCD</a> (<a class="el" href="config_8h.html#ab787cf638bf5d412129ab83386d41467">P_LCD</a>, true, <a class="el" href="#af6bd20d2b1631fb3396b1458a675bbe7">tareaLCD</a>)</td></tr>
+<tr class="memitem:a9825aab33715b5cf83d69c87f8d4a359" id="r_a9825aab33715b5cf83d69c87f8d4a359"><td class="memItemLeft">static AsyncTask&#160;</td><td class="memItemRight"><a class="el" href="#a9825aab33715b5cf83d69c87f8d4a359">taskDHT</a> (<a class="el" href="config_8h.html#a6308249dff0b7e82a265b0f516ff83fa">P_DHT</a>, true, <a class="el" href="#aa9414842f316ce8f9822fe660cf2f3e8">tareaDHT</a>)</td></tr>
+<tr class="memitem:a59098982899df0fa51ca5c4ef5379ac1" id="r_a59098982899df0fa51ca5c4ef5379ac1"><td class="memItemLeft">static AsyncTask&#160;</td><td class="memItemRight"><a class="el" href="#a59098982899df0fa51ca5c4ef5379ac1">taskConfort</a> (<a class="el" href="config_8h.html#a19fc24645b3f30a6b6c6b877a8db9b0e">P_CONFORT</a>, true, <a class="el" href="#a66a842b8c420742d5f6825247e75f8b0">tareaConfort</a>)</td></tr>
+<tr class="memitem:affb1eed578973ac38bcb679e46d37608" id="r_affb1eed578973ac38bcb679e46d37608"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#affb1eed578973ac38bcb679e46d37608">iniciarTareas</a> ()</td></tr>
+<tr class="memdesc:affb1eed578973ac38bcb679e46d37608"><td class="mdescLeft">&#160;</td><td class="mdescRight">Crea y arranca las tareas periódicas.  <br /></td></tr>
+<tr class="memitem:a15acc16fc8cdfac83fdf2f718c6b3c9a" id="r_a15acc16fc8cdfac83fdf2f718c6b3c9a"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a15acc16fc8cdfac83fdf2f718c6b3c9a">actualizarTareas</a> ()</td></tr>
+<tr class="memdesc:a15acc16fc8cdfac83fdf2f718c6b3c9a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Actualiza todas las tareas y temporizadores.  <br /></td></tr>
+<tr class="memitem:a5d00f526e8224615373e4174801012e4" id="r_a5d00f526e8224615373e4174801012e4"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a5d00f526e8224615373e4174801012e4">activarLecturaRFID</a> (bool activa)</td></tr>
+<tr class="memdesc:a5d00f526e8224615373e4174801012e4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Activa o desactiva la búsqueda de tarjetas (solo en INICIO).  <br /></td></tr>
+<tr class="memitem:abe4382140ae43a18aa8aeab7d85d4c90" id="r_abe4382140ae43a18aa8aeab7d85d4c90"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#abe4382140ae43a18aa8aeab7d85d4c90">activarDeteccionGolpe</a> (bool activa)</td></tr>
+<tr class="memdesc:abe4382140ae43a18aa8aeab7d85d4c90"><td class="mdescLeft">&#160;</td><td class="mdescRight">Activa o desactiva la detección de golpes (solo en INICIO).  <br /></td></tr>
+<tr class="memitem:ae8177aced527ab7f1c4ee52e3d94055a" id="r_ae8177aced527ab7f1c4ee52e3d94055a"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ae8177aced527ab7f1c4ee52e3d94055a">activarParpadeo</a> (<a class="el" href="tareas_8h.html#a7da74f7e0cec4ac5bd2468cacacce5bf">ModoParpadeo</a> modo)</td></tr>
+<tr class="memdesc:ae8177aced527ab7f1c4ee52e3d94055a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cambia el modo de la tarea de parpadeo.  <br /></td></tr>
+<tr class="memitem:a2f77bf0ae74833650a9983d617534739" id="r_a2f77bf0ae74833650a9983d617534739"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a2f77bf0ae74833650a9983d617534739">tomarTarjeta</a> (byte uid[4])</td></tr>
+<tr class="memdesc:a2f77bf0ae74833650a9983d617534739"><td class="mdescLeft">&#160;</td><td class="mdescRight">Entrega la tarjeta leída, si la hay, y borra el evento.  <br /></td></tr>
+<tr class="memitem:ad50b3bdaa4b88ec5abd766b29b126c72" id="r_ad50b3bdaa4b88ec5abd766b29b126c72"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#ad50b3bdaa4b88ec5abd766b29b126c72">tomarGolpe</a> ()</td></tr>
+<tr class="memdesc:ad50b3bdaa4b88ec5abd766b29b126c72"><td class="mdescLeft">&#160;</td><td class="mdescRight">true si hubo un golpe; borra el evento.  <br /></td></tr>
+<tr class="memitem:ac7d581e67befd12fb43d56f75d31886f" id="r_ac7d581e67befd12fb43d56f75d31886f"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ac7d581e67befd12fb43d56f75d31886f">fijarPerfilConfort</a> (float met, float clo)</td></tr>
+<tr class="memdesc:ac7d581e67befd12fb43d56f75d31886f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Fija el perfil de confort de la última persona que entró.  <br /></td></tr>
+<tr class="memitem:a01a5d7c4ac7e8ee45962c77d96599f88" id="r_a01a5d7c4ac7e8ee45962c77d96599f88"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a01a5d7c4ac7e8ee45962c77d96599f88">sumarIngreso</a> ()</td></tr>
+<tr class="memdesc:a01a5d7c4ac7e8ee45962c77d96599f88"><td class="mdescLeft">&#160;</td><td class="mdescRight">Suma un ingreso autorizado al contador del día.  <br /></td></tr>
+<tr class="memitem:adf448dc1bae2eaa5e04071f133edc1c5" id="r_adf448dc1bae2eaa5e04071f133edc1c5"><td class="memItemLeft">uint8_t&#160;</td><td class="memItemRight"><a class="el" href="#adf448dc1bae2eaa5e04071f133edc1c5">ingresosHoy</a> ()</td></tr>
+<tr class="memdesc:adf448dc1bae2eaa5e04071f133edc1c5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Ingresos autorizados en el día.  <br /></td></tr>
+<tr class="memitem:acfc3dcb8da0f0a15646d97fdbf0fc520" id="r_acfc3dcb8da0f0a15646d97fdbf0fc520"><td class="memItemLeft">float&#160;</td><td class="memItemRight"><a class="el" href="#acfc3dcb8da0f0a15646d97fdbf0fc520">pmvActual</a> ()</td></tr>
+<tr class="memdesc:acfc3dcb8da0f0a15646d97fdbf0fc520"><td class="mdescLeft">&#160;</td><td class="mdescRight">Último PMV calculado (NAN si aún no hay datos).  <br /></td></tr>
+<tr class="memitem:add01be2d9841c331b921fc0f1bcca9c6" id="r_add01be2d9841c331b921fc0f1bcca9c6"><td class="memItemLeft">float&#160;</td><td class="memItemRight"><a class="el" href="#add01be2d9841c331b921fc0f1bcca9c6">ppdActual</a> ()</td></tr>
+<tr class="memdesc:add01be2d9841c331b921fc0f1bcca9c6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Último PPD calculado (%).  <br /></td></tr>
+<tr class="memitem:a04065836357933eea17c8c3e4e078f17" id="r_a04065836357933eea17c8c3e4e078f17"><td class="memItemLeft">const char *&#160;</td><td class="memItemRight"><a class="el" href="#a04065836357933eea17c8c3e4e078f17">alertaAmbiente</a> ()</td></tr>
+<tr class="memdesc:a04065836357933eea17c8c3e4e078f17"><td class="mdescLeft">&#160;</td><td class="mdescRight">Texto de la alerta de ambiente activa ("CALOR!", "FRIO!", "ERR DHT") o nullptr.  <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
+Variables</h2></td></tr>
+<tr class="memitem:a631593205a9636d19c5130f8c73f8ac0" id="r_a631593205a9636d19c5130f8c73f8ac0"><td class="memItemLeft">static bool&#160;</td><td class="memItemRight"><a class="el" href="#a631593205a9636d19c5130f8c73f8ac0">vencido</a> [<a class="el" href="tareas_8h.html#a11c00fb3464ad7097cf3ec796a9cf6faa5d9d90312721616a6a0a1bb16fd755d4">NUM_TMR</a>]</td></tr>
+<tr class="memitem:aa73825b96a8f30cce622dc30b4cf5302" id="r_aa73825b96a8f30cce622dc30b4cf5302"><td class="memItemLeft">static bool&#160;</td><td class="memItemRight"><a class="el" href="#aa73825b96a8f30cce622dc30b4cf5302">activo</a> [<a class="el" href="tareas_8h.html#a11c00fb3464ad7097cf3ec796a9cf6faa5d9d90312721616a6a0a1bb16fd755d4">NUM_TMR</a>]</td></tr>
+<tr class="memitem:a13007b2b08e2c30cd1780f1eef360df3" id="r_a13007b2b08e2c30cd1780f1eef360df3"><td class="memItemLeft">static unsigned long&#160;</td><td class="memItemRight"><a class="el" href="#a13007b2b08e2c30cd1780f1eef360df3">inicioTmr</a> [<a class="el" href="tareas_8h.html#a11c00fb3464ad7097cf3ec796a9cf6faa5d9d90312721616a6a0a1bb16fd755d4">NUM_TMR</a>]</td></tr>
+<tr class="memitem:a9ea3a1fda95e77452ee09ae5c7cf277d" id="r_a9ea3a1fda95e77452ee09ae5c7cf277d"><td class="memItemLeft">static const unsigned long&#160;</td><td class="memItemRight"><a class="el" href="#a9ea3a1fda95e77452ee09ae5c7cf277d">DURACION</a> [<a class="el" href="tareas_8h.html#a11c00fb3464ad7097cf3ec796a9cf6faa5d9d90312721616a6a0a1bb16fd755d4">NUM_TMR</a>]</td></tr>
+<tr class="memitem:a1b057494d1baa19fdadbe33edc58dc58" id="r_a1b057494d1baa19fdadbe33edc58dc58"><td class="memItemLeft">static AsyncTask&#160;</td><td class="memItemRight"><a class="el" href="#a1b057494d1baa19fdadbe33edc58dc58">temporizadores</a> [<a class="el" href="tareas_8h.html#a11c00fb3464ad7097cf3ec796a9cf6faa5d9d90312721616a6a0a1bb16fd755d4">NUM_TMR</a>]</td></tr>
+<tr class="memitem:a78cee8c53855848ddda158eef041ce01" id="r_a78cee8c53855848ddda158eef041ce01"><td class="memItemLeft">static bool&#160;</td><td class="memItemRight"><a class="el" href="#a78cee8c53855848ddda158eef041ce01">rfidActiva</a> = false</td></tr>
+<tr class="memitem:ab77d0551b47ce5f4cba2b51ff967b9d3" id="r_ab77d0551b47ce5f4cba2b51ff967b9d3"><td class="memItemLeft">static bool&#160;</td><td class="memItemRight"><a class="el" href="#ab77d0551b47ce5f4cba2b51ff967b9d3">golpeActivo</a> = false</td></tr>
+<tr class="memitem:a7ddd13583286170cf171c8c446f1f7c7" id="r_a7ddd13583286170cf171c8c446f1f7c7"><td class="memItemLeft">static <a class="el" href="tareas_8h.html#a7da74f7e0cec4ac5bd2468cacacce5bf">ModoParpadeo</a>&#160;</td><td class="memItemRight"><a class="el" href="#a7ddd13583286170cf171c8c446f1f7c7">modoParpadeo</a> = <a class="el" href="tareas_8h.html#a7da74f7e0cec4ac5bd2468cacacce5bfafc263c2ba85f644d6082035e0cca8857">PARPADEO_NADA</a></td></tr>
+<tr class="memitem:ac75815b1e901da9c0293499fc54a7ff4" id="r_ac75815b1e901da9c0293499fc54a7ff4"><td class="memItemLeft">static bool&#160;</td><td class="memItemRight"><a class="el" href="#ac75815b1e901da9c0293499fc54a7ff4">hayTarjeta</a> = false</td></tr>
+<tr class="memitem:a8f6455d66772cc1c3cc8f06ad98859c4" id="r_a8f6455d66772cc1c3cc8f06ad98859c4"><td class="memItemLeft">static byte&#160;</td><td class="memItemRight"><a class="el" href="#a8f6455d66772cc1c3cc8f06ad98859c4">uidLeido</a> [4]</td></tr>
+<tr class="memitem:a0f17eabc089eb1c5784050a1bcc2c8d2" id="r_a0f17eabc089eb1c5784050a1bcc2c8d2"><td class="memItemLeft">static bool&#160;</td><td class="memItemRight"><a class="el" href="#a0f17eabc089eb1c5784050a1bcc2c8d2">hayGolpe</a> = false</td></tr>
+<tr class="memitem:a14c4675dfc732fe86b0739e0ef72ed2e" id="r_a14c4675dfc732fe86b0739e0ef72ed2e"><td class="memItemLeft">static float&#160;</td><td class="memItemRight"><a class="el" href="#a14c4675dfc732fe86b0739e0ef72ed2e">metActual</a> = <a class="el" href="config_8h.html#a86d405869cee545b381c322f9e0ff0bd">MET_DEFECTO</a></td></tr>
+<tr class="memitem:a4e84cb54faac465f9ff87e7d7c3f5e85" id="r_a4e84cb54faac465f9ff87e7d7c3f5e85"><td class="memItemLeft">static float&#160;</td><td class="memItemRight"><a class="el" href="#a4e84cb54faac465f9ff87e7d7c3f5e85">cloActual</a> = <a class="el" href="config_8h.html#a17c113c9e1ee349aad5fa285a71728d1">CLO_DEFECTO</a></td></tr>
+<tr class="memitem:aff381a7259773b6beefe13660426e997" id="r_aff381a7259773b6beefe13660426e997"><td class="memItemLeft">static float&#160;</td><td class="memItemRight"><a class="el" href="#aff381a7259773b6beefe13660426e997">pmv</a> = NAN</td></tr>
+<tr class="memitem:a505aaf50ab7a7d2ad269cb22c6735a80" id="r_a505aaf50ab7a7d2ad269cb22c6735a80"><td class="memItemLeft">static float&#160;</td><td class="memItemRight"><a class="el" href="#a505aaf50ab7a7d2ad269cb22c6735a80">ppd</a> = NAN</td></tr>
+<tr class="memitem:a1d3f826d6571843a8a678ca42876b0ac" id="r_a1d3f826d6571843a8a678ca42876b0ac"><td class="memItemLeft">static uint8_t&#160;</td><td class="memItemRight"><a class="el" href="#a1d3f826d6571843a8a678ca42876b0ac">ingresos</a> = 0</td></tr>
+<tr class="memitem:a6fc6fece4bc27a60c1681638bfe45ec0" id="r_a6fc6fece4bc27a60c1681638bfe45ec0"><td class="memItemLeft">static uint16_t&#160;</td><td class="memItemRight"><a class="el" href="#a6fc6fece4bc27a60c1681638bfe45ec0">diaIngresos</a> = 0</td></tr>
+<tr class="memitem:a96fba805d1e1c44d506dd9ff87d6de7e" id="r_a96fba805d1e1c44d506dd9ff87d6de7e"><td class="memItemLeft">static const char *&#160;</td><td class="memItemRight"><a class="el" href="#a96fba805d1e1c44d506dd9ff87d6de7e">alerta</a> = nullptr</td></tr>
+<tr class="memitem:a756076bbd39de313c6f6bd145a37a9d5" id="r_a756076bbd39de313c6f6bd145a37a9d5"><td class="memItemLeft">static unsigned long&#160;</td><td class="memItemRight"><a class="el" href="#a756076bbd39de313c6f6bd145a37a9d5">fueraDeRangoDesde</a> = 0</td></tr>
+<tr class="memitem:a2bbf29a1bcc785172fd540f0fe5ff47d" id="r_a2bbf29a1bcc785172fd540f0fe5ff47d"><td class="memItemLeft">static unsigned long&#160;</td><td class="memItemRight"><a class="el" href="#a2bbf29a1bcc785172fd540f0fe5ff47d">ultimoPitidoAlerta</a> = 0</td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Descripción detallada</h2>
+<div class="textblock"><p>Implementación de las tareas y temporizadores con AsyncTaskLib. </p>
+<p>Nota sobre AsyncTaskLib: el constructor AsyncTask(ms, autoReset) ignora el parámetro autoReset, y IsExpired() no se reinicia al volver a arrancar. Por eso siempre se usa el constructor de 3 parámetros, cada temporizador marca su propia bandera "vencido" en su función de fin, y solo se usan Start(), Stop() y Update(), que existen en todas las versiones de la librería. </p>
+
+<p class="definition">Definición en el archivo <a class="el" href="tareas_8cpp_source.html">tareas.cpp</a>.</p>
+</div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Documentación de funciones</h2>
+<a id="abe4382140ae43a18aa8aeab7d85d4c90" name="abe4382140ae43a18aa8aeab7d85d4c90"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abe4382140ae43a18aa8aeab7d85d4c90">&#9670;&#160;</a></span>activarDeteccionGolpe()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void activarDeteccionGolpe </td>
+          <td>(</td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>activa</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Activa o desactiva la detección de golpes (solo en INICIO). </p>
+
+<p class="definition">Definición en la línea <a class="el" href="tareas_8cpp_source.html#l00230">230</a> del archivo <a class="el" href="tareas_8cpp_source.html">tareas.cpp</a>.</p>
+
+</div>
+</div>
+<a id="a5d00f526e8224615373e4174801012e4" name="a5d00f526e8224615373e4174801012e4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5d00f526e8224615373e4174801012e4">&#9670;&#160;</a></span>activarLecturaRFID()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void activarLecturaRFID </td>
+          <td>(</td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>activa</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Activa o desactiva la búsqueda de tarjetas (solo en INICIO). </p>
+
+<p class="definition">Definición en la línea <a class="el" href="tareas_8cpp_source.html#l00225">225</a> del archivo <a class="el" href="tareas_8cpp_source.html">tareas.cpp</a>.</p>
+
+</div>
+</div>
+<a id="ae8177aced527ab7f1c4ee52e3d94055a" name="ae8177aced527ab7f1c4ee52e3d94055a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae8177aced527ab7f1c4ee52e3d94055a">&#9670;&#160;</a></span>activarParpadeo()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void activarParpadeo </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="tareas_8h.html#a7da74f7e0cec4ac5bd2468cacacce5bf">ModoParpadeo</a></td>          <td class="paramname"><span class="paramname"><em>modo</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Cambia el modo de la tarea de parpadeo. </p>
+
+<p class="definition">Definición en la línea <a class="el" href="tareas_8cpp_source.html#l00235">235</a> del archivo <a class="el" href="tareas_8cpp_source.html">tareas.cpp</a>.</p>
+
+</div>
+</div>
+<a id="a15acc16fc8cdfac83fdf2f718c6b3c9a" name="a15acc16fc8cdfac83fdf2f718c6b3c9a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a15acc16fc8cdfac83fdf2f718c6b3c9a">&#9670;&#160;</a></span>actualizarTareas()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void actualizarTareas </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Actualiza todas las tareas y temporizadores. </p>
+<p>Se llama en cada vuelta de <a class="el" href="main_8ino.html#afe461d27b9c48d5921c00d521181f12f" title="Ciclo principal: teclado, tareas y máquina de estados.">loop()</a>. </p>
+
+<p class="definition">Definición en la línea <a class="el" href="tareas_8cpp_source.html#l00208">208</a> del archivo <a class="el" href="tareas_8cpp_source.html">tareas.cpp</a>.</p>
+
+</div>
+</div>
+<a id="a04065836357933eea17c8c3e4e078f17" name="a04065836357933eea17c8c3e4e078f17"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a04065836357933eea17c8c3e4e078f17">&#9670;&#160;</a></span>alertaAmbiente()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const char * alertaAmbiente </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Texto de la alerta de ambiente activa ("CALOR!", "FRIO!", "ERR DHT") o nullptr. </p>
+
+<p class="definition">Definición en la línea <a class="el" href="tareas_8cpp_source.html#l00266">266</a> del archivo <a class="el" href="tareas_8cpp_source.html">tareas.cpp</a>.</p>
+
+</div>
+</div>
+<a id="ab7a3d2f1b25f5733d4043d0f434ec933" name="ab7a3d2f1b25f5733d4043d0f434ec933"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab7a3d2f1b25f5733d4043d0f434ec933">&#9670;&#160;</a></span>detenerTemporizador()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void detenerTemporizador </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="tareas_8h.html#a11c00fb3464ad7097cf3ec796a9cf6fa">Temporizador</a></td>          <td class="paramname"><span class="paramname"><em>t</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Detiene un temporizador sin marcarlo como vencido. </p>
+
+<p class="definition">Definición en la línea <a class="el" href="tareas_8cpp_source.html#l00046">46</a> del archivo <a class="el" href="tareas_8cpp_source.html">tareas.cpp</a>.</p>
+
+</div>
+</div>
+<a id="ac7d581e67befd12fb43d56f75d31886f" name="ac7d581e67befd12fb43d56f75d31886f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac7d581e67befd12fb43d56f75d31886f">&#9670;&#160;</a></span>fijarPerfilConfort()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void fijarPerfilConfort </td>
+          <td>(</td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>met</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>clo</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Fija el perfil de confort de la última persona que entró. </p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">met</td><td>Actividad metabólica. </td></tr>
+    <tr><td class="paramname">clo</td><td>Aislamiento de la ropa. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definición en la línea <a class="el" href="tareas_8cpp_source.html#l00254">254</a> del archivo <a class="el" href="tareas_8cpp_source.html">tareas.cpp</a>.</p>
+
+</div>
+</div>
+<a id="adf448dc1bae2eaa5e04071f133edc1c5" name="adf448dc1bae2eaa5e04071f133edc1c5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adf448dc1bae2eaa5e04071f133edc1c5">&#9670;&#160;</a></span>ingresosHoy()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint8_t ingresosHoy </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Ingresos autorizados en el día. </p>
+
+<p class="definition">Definición en la línea <a class="el" href="tareas_8cpp_source.html#l00263">263</a> del archivo <a class="el" href="tareas_8cpp_source.html">tareas.cpp</a>.</p>
+
+</div>
+</div>
+<a id="affb1eed578973ac38bcb679e46d37608" name="affb1eed578973ac38bcb679e46d37608"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#affb1eed578973ac38bcb679e46d37608">&#9670;&#160;</a></span>iniciarTareas()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void iniciarTareas </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Crea y arranca las tareas periódicas. </p>
+<p>Se llama desde <a class="el" href="main_8ino.html#a4fc01d736fe50cf5b977f755b675f11d" title="Inicializa los módulos del sistema.">setup()</a>. </p>
+
+<p class="definition">Definición en la línea <a class="el" href="tareas_8cpp_source.html#l00196">196</a> del archivo <a class="el" href="tareas_8cpp_source.html">tareas.cpp</a>.</p>
+
+</div>
+</div>
+<a id="ada5fd8772ae30455820239e3a46ab513" name="ada5fd8772ae30455820239e3a46ab513"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ada5fd8772ae30455820239e3a46ab513">&#9670;&#160;</a></span>iniciarTemporizador()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void iniciarTemporizador </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="tareas_8h.html#a11c00fb3464ad7097cf3ec796a9cf6fa">Temporizador</a></td>          <td class="paramname"><span class="paramname"><em>t</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Arranca (o reinicia) un temporizador. </p>
+
+<p class="definition">Definición en la línea <a class="el" href="tareas_8cpp_source.html#l00039">39</a> del archivo <a class="el" href="tareas_8cpp_source.html">tareas.cpp</a>.</p>
+
+</div>
+</div>
+<a id="acfc3dcb8da0f0a15646d97fdbf0fc520" name="acfc3dcb8da0f0a15646d97fdbf0fc520"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acfc3dcb8da0f0a15646d97fdbf0fc520">&#9670;&#160;</a></span>pmvActual()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float pmvActual </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Último PMV calculado (NAN si aún no hay datos). </p>
+
+<p class="definition">Definición en la línea <a class="el" href="tareas_8cpp_source.html#l00264">264</a> del archivo <a class="el" href="tareas_8cpp_source.html">tareas.cpp</a>.</p>
+
+</div>
+</div>
+<a id="add01be2d9841c331b921fc0f1bcca9c6" name="add01be2d9841c331b921fc0f1bcca9c6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#add01be2d9841c331b921fc0f1bcca9c6">&#9670;&#160;</a></span>ppdActual()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float ppdActual </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Último PPD calculado (%). </p>
+
+<p class="definition">Definición en la línea <a class="el" href="tareas_8cpp_source.html#l00265">265</a> del archivo <a class="el" href="tareas_8cpp_source.html">tareas.cpp</a>.</p>
+
+</div>
+</div>
+<a id="a869583a3ac75aa48ad31b9eeb2174716" name="a869583a3ac75aa48ad31b9eeb2174716"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a869583a3ac75aa48ad31b9eeb2174716">&#9670;&#160;</a></span>segundosRestantes()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint8_t segundosRestantes </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="tareas_8h.html#a11c00fb3464ad7097cf3ec796a9cf6fa">Temporizador</a></td>          <td class="paramname"><span class="paramname"><em>t</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Segundos que le faltan al temporizador (redondeado hacia arriba). </p>
+
+<p class="definition">Definición en la línea <a class="el" href="tareas_8cpp_source.html#l00056">56</a> del archivo <a class="el" href="tareas_8cpp_source.html">tareas.cpp</a>.</p>
+
+</div>
+</div>
+<a id="a01a5d7c4ac7e8ee45962c77d96599f88" name="a01a5d7c4ac7e8ee45962c77d96599f88"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a01a5d7c4ac7e8ee45962c77d96599f88">&#9670;&#160;</a></span>sumarIngreso()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void sumarIngreso </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Suma un ingreso autorizado al contador del día. </p>
+
+<p class="definition">Definición en la línea <a class="el" href="tareas_8cpp_source.html#l00259">259</a> del archivo <a class="el" href="tareas_8cpp_source.html">tareas.cpp</a>.</p>
+
+</div>
+</div>
+<a id="a44e8881222dc52941713e30fa58b996d" name="a44e8881222dc52941713e30fa58b996d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a44e8881222dc52941713e30fa58b996d">&#9670;&#160;</a></span>tareaBlink()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void tareaBlink </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>LED rojo intermitente y sirena en ALARMA; pitido intermitente en BLOQUEADO. </p>
+
+<p class="definition">Definición en la línea <a class="el" href="tareas_8cpp_source.html#l00109">109</a> del archivo <a class="el" href="tareas_8cpp_source.html">tareas.cpp</a>.</p>
+
+</div>
+</div>
+<a id="a66a842b8c420742d5f6825247e75f8b0" name="a66a842b8c420742d5f6825247e75f8b0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a66a842b8c420742d5f6825247e75f8b0">&#9670;&#160;</a></span>tareaConfort()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void tareaConfort </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Calcula el PMV, ajusta el ventilador y revisa las alertas A6 y A7. </p>
+
+<p class="definition">Definición en la línea <a class="el" href="tareas_8cpp_source.html#l00136">136</a> del archivo <a class="el" href="tareas_8cpp_source.html">tareas.cpp</a>.</p>
+
+</div>
+</div>
+<a id="aa9414842f316ce8f9822fe660cf2f3e8" name="aa9414842f316ce8f9822fe660cf2f3e8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa9414842f316ce8f9822fe660cf2f3e8">&#9670;&#160;</a></span>tareaDHT()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void tareaDHT </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Lee temperatura y humedad. </p>
+
+<p class="definition">Definición en la línea <a class="el" href="tareas_8cpp_source.html#l00131">131</a> del archivo <a class="el" href="tareas_8cpp_source.html">tareas.cpp</a>.</p>
+
+</div>
+</div>
+<a id="aed25a0c7268d67d8ce76cda4dca30273" name="aed25a0c7268d67d8ce76cda4dca30273"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aed25a0c7268d67d8ce76cda4dca30273">&#9670;&#160;</a></span>tareaHall()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void tareaHall </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Revisa si la puerta está abierta o cerrada. </p>
+
+<p class="definition">Definición en la línea <a class="el" href="tareas_8cpp_source.html#l00098">98</a> del archivo <a class="el" href="tareas_8cpp_source.html">tareas.cpp</a>.</p>
+
+</div>
+</div>
+<a id="af6bd20d2b1631fb3396b1458a675bbe7" name="af6bd20d2b1631fb3396b1458a675bbe7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af6bd20d2b1631fb3396b1458a675bbe7">&#9670;&#160;</a></span>tareaLCD()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void tareaLCD </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Refresca la pantalla según el estado actual. </p>
+
+<p class="definition">Definición en la línea <a class="el" href="tareas_8cpp_source.html#l00126">126</a> del archivo <a class="el" href="tareas_8cpp_source.html">tareas.cpp</a>.</p>
+
+</div>
+</div>
+<a id="afec0506e352bbda908738cf3387f15c3" name="afec0506e352bbda908738cf3387f15c3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afec0506e352bbda908738cf3387f15c3">&#9670;&#160;</a></span>tareaLuz()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void tareaLuz </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Lee la luz. </p>
+
+<p class="definition">Definición en la línea <a class="el" href="tareas_8cpp_source.html#l00121">121</a> del archivo <a class="el" href="tareas_8cpp_source.html">tareas.cpp</a>.</p>
+
+</div>
+</div>
+<a id="adc68275cf7b85629923633bb8f2b1ba1" name="adc68275cf7b85629923633bb8f2b1ba1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adc68275cf7b85629923633bb8f2b1ba1">&#9670;&#160;</a></span>tareaMic()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void tareaMic </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Escucha el micrófono; en INICIO revisa si hubo un golpe. </p>
+
+<p class="definition">Definición en la línea <a class="el" href="tareas_8cpp_source.html#l00087">87</a> del archivo <a class="el" href="tareas_8cpp_source.html">tareas.cpp</a>.</p>
+
+</div>
+</div>
+<a id="a22f652ab61b72911b73638affd6e3f6d" name="a22f652ab61b72911b73638affd6e3f6d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a22f652ab61b72911b73638affd6e3f6d">&#9670;&#160;</a></span>tareaRFID()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void tareaRFID </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Busca tarjetas (solo activa en INICIO). </p>
+
+<p class="definition">Definición en la línea <a class="el" href="tareas_8cpp_source.html#l00103">103</a> del archivo <a class="el" href="tareas_8cpp_source.html">tareas.cpp</a>.</p>
+
+</div>
+</div>
+<a id="a1f116f7e50718dffccca60a7c693a9b0" name="a1f116f7e50718dffccca60a7c693a9b0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1f116f7e50718dffccca60a7c693a9b0">&#9670;&#160;</a></span>taskBlink()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">AsyncTask taskBlink </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="config_8h.html#a392d11511993698cdbe38cff74599cde">P_BLINK</a></td>          <td class="paramname"><span class="paramname"><em></em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">true</td>          <td class="paramname"><span class="paramname"><em></em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="#a44e8881222dc52941713e30fa58b996d">tareaBlink</a></td>          <td class="paramname"><span class="paramname"><em></em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a59098982899df0fa51ca5c4ef5379ac1" name="a59098982899df0fa51ca5c4ef5379ac1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a59098982899df0fa51ca5c4ef5379ac1">&#9670;&#160;</a></span>taskConfort()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">AsyncTask taskConfort </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="config_8h.html#a19fc24645b3f30a6b6c6b877a8db9b0e">P_CONFORT</a></td>          <td class="paramname"><span class="paramname"><em></em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">true</td>          <td class="paramname"><span class="paramname"><em></em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="#a66a842b8c420742d5f6825247e75f8b0">tareaConfort</a></td>          <td class="paramname"><span class="paramname"><em></em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a9825aab33715b5cf83d69c87f8d4a359" name="a9825aab33715b5cf83d69c87f8d4a359"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9825aab33715b5cf83d69c87f8d4a359">&#9670;&#160;</a></span>taskDHT()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">AsyncTask taskDHT </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="config_8h.html#a6308249dff0b7e82a265b0f516ff83fa">P_DHT</a></td>          <td class="paramname"><span class="paramname"><em></em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">true</td>          <td class="paramname"><span class="paramname"><em></em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="#aa9414842f316ce8f9822fe660cf2f3e8">tareaDHT</a></td>          <td class="paramname"><span class="paramname"><em></em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a113eb8a6accd6180c41621f6627db1bc" name="a113eb8a6accd6180c41621f6627db1bc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a113eb8a6accd6180c41621f6627db1bc">&#9670;&#160;</a></span>taskHall()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">AsyncTask taskHall </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="config_8h.html#a33749ba40bd4f45d755098eeb27ca215">P_HALL</a></td>          <td class="paramname"><span class="paramname"><em></em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">true</td>          <td class="paramname"><span class="paramname"><em></em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="#aed25a0c7268d67d8ce76cda4dca30273">tareaHall</a></td>          <td class="paramname"><span class="paramname"><em></em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a652a332cd4266b5b7143b17dd1908422" name="a652a332cd4266b5b7143b17dd1908422"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a652a332cd4266b5b7143b17dd1908422">&#9670;&#160;</a></span>taskLCD()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">AsyncTask taskLCD </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="config_8h.html#ab787cf638bf5d412129ab83386d41467">P_LCD</a></td>          <td class="paramname"><span class="paramname"><em></em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">true</td>          <td class="paramname"><span class="paramname"><em></em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="#af6bd20d2b1631fb3396b1458a675bbe7">tareaLCD</a></td>          <td class="paramname"><span class="paramname"><em></em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a4c98dbb88f3dfec919bdf9539197ad25" name="a4c98dbb88f3dfec919bdf9539197ad25"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4c98dbb88f3dfec919bdf9539197ad25">&#9670;&#160;</a></span>taskLuz()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">AsyncTask taskLuz </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="config_8h.html#a0bd336fdb77bd4bc83b67293243d1652">P_LUZ</a></td>          <td class="paramname"><span class="paramname"><em></em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">true</td>          <td class="paramname"><span class="paramname"><em></em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="#afec0506e352bbda908738cf3387f15c3">tareaLuz</a></td>          <td class="paramname"><span class="paramname"><em></em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a3d52be6cfa7e5e4c59ac0e89477087fb" name="a3d52be6cfa7e5e4c59ac0e89477087fb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3d52be6cfa7e5e4c59ac0e89477087fb">&#9670;&#160;</a></span>taskMic()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">AsyncTask taskMic </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="config_8h.html#a7e706e2f2ce41f29ca310dcade29e038">P_MIC</a></td>          <td class="paramname"><span class="paramname"><em></em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">true</td>          <td class="paramname"><span class="paramname"><em></em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="#adc68275cf7b85629923633bb8f2b1ba1">tareaMic</a></td>          <td class="paramname"><span class="paramname"><em></em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="aa271445ced1736e0d6f24298ae38acc3" name="aa271445ced1736e0d6f24298ae38acc3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa271445ced1736e0d6f24298ae38acc3">&#9670;&#160;</a></span>taskRFID()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">AsyncTask taskRFID </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="config_8h.html#a1e31927549d816fbf2d6e10554a80758">P_RFID</a></td>          <td class="paramname"><span class="paramname"><em></em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">true</td>          <td class="paramname"><span class="paramname"><em></em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="#a22f652ab61b72911b73638affd6e3f6d">tareaRFID</a></td>          <td class="paramname"><span class="paramname"><em></em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a56b61186cf604f1615854fc549a766dd" name="a56b61186cf604f1615854fc549a766dd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a56b61186cf604f1615854fc549a766dd">&#9670;&#160;</a></span>temporizadorVencido()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool temporizadorVencido </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="tareas_8h.html#a11c00fb3464ad7097cf3ec796a9cf6fa">Temporizador</a></td>          <td class="paramname"><span class="paramname"><em>t</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>true si el temporizador terminó su tiempo. </p>
+
+<p class="definition">Definición en la línea <a class="el" href="tareas_8cpp_source.html#l00052">52</a> del archivo <a class="el" href="tareas_8cpp_source.html">tareas.cpp</a>.</p>
+
+</div>
+</div>
+<a id="ad50b3bdaa4b88ec5abd766b29b126c72" name="ad50b3bdaa4b88ec5abd766b29b126c72"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad50b3bdaa4b88ec5abd766b29b126c72">&#9670;&#160;</a></span>tomarGolpe()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool tomarGolpe </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>true si hubo un golpe; borra el evento. </p>
+
+<p class="definition">Definición en la línea <a class="el" href="tareas_8cpp_source.html#l00246">246</a> del archivo <a class="el" href="tareas_8cpp_source.html">tareas.cpp</a>.</p>
+
+</div>
+</div>
+<a id="a2f77bf0ae74833650a9983d617534739" name="a2f77bf0ae74833650a9983d617534739"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2f77bf0ae74833650a9983d617534739">&#9670;&#160;</a></span>tomarTarjeta()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool tomarTarjeta </td>
+          <td>(</td>
+          <td class="paramtype">byte</td>          <td class="paramname"><span class="paramname"><em>uid</em></span>[4]</td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Entrega la tarjeta leída, si la hay, y borra el evento. </p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">uid</td><td>Arreglo de 4 bytes donde se copia el UID. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definición en la línea <a class="el" href="tareas_8cpp_source.html#l00239">239</a> del archivo <a class="el" href="tareas_8cpp_source.html">tareas.cpp</a>.</p>
+
+</div>
+</div>
+<a name="doc-var-members" id="doc-var-members"></a><h2 id="header-doc-var-members" class="groupheader">Documentación de variables</h2>
+<a id="aa73825b96a8f30cce622dc30b4cf5302" name="aa73825b96a8f30cce622dc30b4cf5302"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa73825b96a8f30cce622dc30b4cf5302">&#9670;&#160;</a></span>activo</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool activo[<a class="el" href="tareas_8h.html#a11c00fb3464ad7097cf3ec796a9cf6faa5d9d90312721616a6a0a1bb16fd755d4">NUM_TMR</a>]</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="tareas_8cpp_source.html#l00023">23</a> del archivo <a class="el" href="tareas_8cpp_source.html">tareas.cpp</a>.</p>
+
+</div>
+</div>
+<a id="a96fba805d1e1c44d506dd9ff87d6de7e" name="a96fba805d1e1c44d506dd9ff87d6de7e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a96fba805d1e1c44d506dd9ff87d6de7e">&#9670;&#160;</a></span>alerta</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const char* alerta = nullptr</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="tareas_8cpp_source.html#l00080">80</a> del archivo <a class="el" href="tareas_8cpp_source.html">tareas.cpp</a>.</p>
+
+</div>
+</div>
+<a id="a4e84cb54faac465f9ff87e7d7c3f5e85" name="a4e84cb54faac465f9ff87e7d7c3f5e85"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4e84cb54faac465f9ff87e7d7c3f5e85">&#9670;&#160;</a></span>cloActual</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">float cloActual = <a class="el" href="config_8h.html#a17c113c9e1ee349aad5fa285a71728d1">CLO_DEFECTO</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="tareas_8cpp_source.html#l00074">74</a> del archivo <a class="el" href="tareas_8cpp_source.html">tareas.cpp</a>.</p>
+
+</div>
+</div>
+<a id="a6fc6fece4bc27a60c1681638bfe45ec0" name="a6fc6fece4bc27a60c1681638bfe45ec0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6fc6fece4bc27a60c1681638bfe45ec0">&#9670;&#160;</a></span>diaIngresos</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint16_t diaIngresos = 0</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="tareas_8cpp_source.html#l00078">78</a> del archivo <a class="el" href="tareas_8cpp_source.html">tareas.cpp</a>.</p>
+
+</div>
+</div>
+<a id="a9ea3a1fda95e77452ee09ae5c7cf277d" name="a9ea3a1fda95e77452ee09ae5c7cf277d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9ea3a1fda95e77452ee09ae5c7cf277d">&#9670;&#160;</a></span>DURACION</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const unsigned long DURACION[<a class="el" href="tareas_8h.html#a11c00fb3464ad7097cf3ec796a9cf6faa5d9d90312721616a6a0a1bb16fd755d4">NUM_TMR</a>]</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<b>Valor inicial:</b><div class="fragment"><div class="line">                                    = {</div>
+<div class="line">  <a class="code hl_define" href="config_8h.html#a1551f5612117ba2d6bd7df68afd0c420">T_ABIERTO</a>, <a class="code hl_define" href="config_8h.html#ae5c7a7bd1eb3923c71e2325ac0dfd647">T_ALARMA</a>, <a class="code hl_define" href="config_8h.html#adc5b2506c1d53fca9c548a23adaf2812">T_ERROR</a>, <a class="code hl_define" href="config_8h.html#af2172a68630424b188477b7f9d7dad40">T_CLAVE</a>, <a class="code hl_define" href="config_8h.html#a7a553ff6d2ab9eee4eb60e0b68ad8fa0">T_PUERTA</a>, <a class="code hl_define" href="config_8h.html#a0de6e261ccbd0cfd06e5282714104804">T_CAMBIO</a>, <a class="code hl_define" href="config_8h.html#af83a77a8049f64f35c35304563508ed6">T_BLOQUEO</a></div>
+<div class="line">}</div>
+<div class="ttc" id="aconfig_8h_html_a0de6e261ccbd0cfd06e5282714104804"><div class="ttname"><a href="config_8h.html#a0de6e261ccbd0cfd06e5282714104804">T_CAMBIO</a></div><div class="ttdeci">#define T_CAMBIO</div><div class="ttdoc">Inactividad en CAMBIO_CLAVE.</div><div class="ttdef"><b>Definición</b> <a href="config_8h_source.html#l00052">config.h:52</a></div></div>
+<div class="ttc" id="aconfig_8h_html_a1551f5612117ba2d6bd7df68afd0c420"><div class="ttname"><a href="config_8h.html#a1551f5612117ba2d6bd7df68afd0c420">T_ABIERTO</a></div><div class="ttdeci">#define T_ABIERTO</div><div class="ttdoc">Tiempo para abrir la puerta (AUTORIZADO).</div><div class="ttdef"><b>Definición</b> <a href="config_8h_source.html#l00047">config.h:47</a></div></div>
+<div class="ttc" id="aconfig_8h_html_a7a553ff6d2ab9eee4eb60e0b68ad8fa0"><div class="ttname"><a href="config_8h.html#a7a553ff6d2ab9eee4eb60e0b68ad8fa0">T_PUERTA</a></div><div class="ttdeci">#define T_PUERTA</div><div class="ttdoc">Tiempo máximo con la puerta abierta.</div><div class="ttdef"><b>Definición</b> <a href="config_8h_source.html#l00051">config.h:51</a></div></div>
+<div class="ttc" id="aconfig_8h_html_adc5b2506c1d53fca9c548a23adaf2812"><div class="ttname"><a href="config_8h.html#adc5b2506c1d53fca9c548a23adaf2812">T_ERROR</a></div><div class="ttdeci">#define T_ERROR</div><div class="ttdoc">Duración del estado INCORRECTO.</div><div class="ttdef"><b>Definición</b> <a href="config_8h_source.html#l00049">config.h:49</a></div></div>
+<div class="ttc" id="aconfig_8h_html_ae5c7a7bd1eb3923c71e2325ac0dfd647"><div class="ttname"><a href="config_8h.html#ae5c7a7bd1eb3923c71e2325ac0dfd647">T_ALARMA</a></div><div class="ttdeci">#define T_ALARMA</div><div class="ttdoc">Duración mínima de la alarma.</div><div class="ttdef"><b>Definición</b> <a href="config_8h_source.html#l00048">config.h:48</a></div></div>
+<div class="ttc" id="aconfig_8h_html_af2172a68630424b188477b7f9d7dad40"><div class="ttname"><a href="config_8h.html#af2172a68630424b188477b7f9d7dad40">T_CLAVE</a></div><div class="ttdeci">#define T_CLAVE</div><div class="ttdoc">Inactividad en VALIDAR_CLAVE.</div><div class="ttdef"><b>Definición</b> <a href="config_8h_source.html#l00050">config.h:50</a></div></div>
+<div class="ttc" id="aconfig_8h_html_af83a77a8049f64f35c35304563508ed6"><div class="ttname"><a href="config_8h.html#af83a77a8049f64f35c35304563508ed6">T_BLOQUEO</a></div><div class="ttdeci">#define T_BLOQUEO</div><div class="ttdoc">Duración del bloqueo.</div><div class="ttdef"><b>Definición</b> <a href="config_8h_source.html#l00053">config.h:53</a></div></div>
+</div><!-- fragment -->
+<p class="definition">Definición en la línea <a class="el" href="tareas_8cpp_source.html#l00025">25</a> del archivo <a class="el" href="tareas_8cpp_source.html">tareas.cpp</a>.</p>
+
+</div>
+</div>
+<a id="a756076bbd39de313c6f6bd145a37a9d5" name="a756076bbd39de313c6f6bd145a37a9d5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a756076bbd39de313c6f6bd145a37a9d5">&#9670;&#160;</a></span>fueraDeRangoDesde</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">unsigned long fueraDeRangoDesde = 0</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="tareas_8cpp_source.html#l00081">81</a> del archivo <a class="el" href="tareas_8cpp_source.html">tareas.cpp</a>.</p>
+
+</div>
+</div>
+<a id="ab77d0551b47ce5f4cba2b51ff967b9d3" name="ab77d0551b47ce5f4cba2b51ff967b9d3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab77d0551b47ce5f4cba2b51ff967b9d3">&#9670;&#160;</a></span>golpeActivo</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool golpeActivo = false</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="tareas_8cpp_source.html#l00066">66</a> del archivo <a class="el" href="tareas_8cpp_source.html">tareas.cpp</a>.</p>
+
+</div>
+</div>
+<a id="a0f17eabc089eb1c5784050a1bcc2c8d2" name="a0f17eabc089eb1c5784050a1bcc2c8d2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0f17eabc089eb1c5784050a1bcc2c8d2">&#9670;&#160;</a></span>hayGolpe</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool hayGolpe = false</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="tareas_8cpp_source.html#l00071">71</a> del archivo <a class="el" href="tareas_8cpp_source.html">tareas.cpp</a>.</p>
+
+</div>
+</div>
+<a id="ac75815b1e901da9c0293499fc54a7ff4" name="ac75815b1e901da9c0293499fc54a7ff4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac75815b1e901da9c0293499fc54a7ff4">&#9670;&#160;</a></span>hayTarjeta</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool hayTarjeta = false</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="tareas_8cpp_source.html#l00069">69</a> del archivo <a class="el" href="tareas_8cpp_source.html">tareas.cpp</a>.</p>
+
+</div>
+</div>
+<a id="a1d3f826d6571843a8a678ca42876b0ac" name="a1d3f826d6571843a8a678ca42876b0ac"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1d3f826d6571843a8a678ca42876b0ac">&#9670;&#160;</a></span>ingresos</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint8_t ingresos = 0</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="tareas_8cpp_source.html#l00077">77</a> del archivo <a class="el" href="tareas_8cpp_source.html">tareas.cpp</a>.</p>
+
+</div>
+</div>
+<a id="a13007b2b08e2c30cd1780f1eef360df3" name="a13007b2b08e2c30cd1780f1eef360df3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a13007b2b08e2c30cd1780f1eef360df3">&#9670;&#160;</a></span>inicioTmr</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">unsigned long inicioTmr[<a class="el" href="tareas_8h.html#a11c00fb3464ad7097cf3ec796a9cf6faa5d9d90312721616a6a0a1bb16fd755d4">NUM_TMR</a>]</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="tareas_8cpp_source.html#l00024">24</a> del archivo <a class="el" href="tareas_8cpp_source.html">tareas.cpp</a>.</p>
+
+</div>
+</div>
+<a id="a14c4675dfc732fe86b0739e0ef72ed2e" name="a14c4675dfc732fe86b0739e0ef72ed2e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a14c4675dfc732fe86b0739e0ef72ed2e">&#9670;&#160;</a></span>metActual</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">float metActual = <a class="el" href="config_8h.html#a86d405869cee545b381c322f9e0ff0bd">MET_DEFECTO</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="tareas_8cpp_source.html#l00073">73</a> del archivo <a class="el" href="tareas_8cpp_source.html">tareas.cpp</a>.</p>
+
+</div>
+</div>
+<a id="a7ddd13583286170cf171c8c446f1f7c7" name="a7ddd13583286170cf171c8c446f1f7c7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7ddd13583286170cf171c8c446f1f7c7">&#9670;&#160;</a></span>modoParpadeo</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="tareas_8h.html#a7da74f7e0cec4ac5bd2468cacacce5bf">ModoParpadeo</a> modoParpadeo = <a class="el" href="tareas_8h.html#a7da74f7e0cec4ac5bd2468cacacce5bfafc263c2ba85f644d6082035e0cca8857">PARPADEO_NADA</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="tareas_8cpp_source.html#l00067">67</a> del archivo <a class="el" href="tareas_8cpp_source.html">tareas.cpp</a>.</p>
+
+</div>
+</div>
+<a id="aff381a7259773b6beefe13660426e997" name="aff381a7259773b6beefe13660426e997"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aff381a7259773b6beefe13660426e997">&#9670;&#160;</a></span>pmv</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">float pmv = NAN</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="tareas_8cpp_source.html#l00075">75</a> del archivo <a class="el" href="tareas_8cpp_source.html">tareas.cpp</a>.</p>
+
+</div>
+</div>
+<a id="a505aaf50ab7a7d2ad269cb22c6735a80" name="a505aaf50ab7a7d2ad269cb22c6735a80"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a505aaf50ab7a7d2ad269cb22c6735a80">&#9670;&#160;</a></span>ppd</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">float ppd = NAN</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="tareas_8cpp_source.html#l00076">76</a> del archivo <a class="el" href="tareas_8cpp_source.html">tareas.cpp</a>.</p>
+
+</div>
+</div>
+<a id="a78cee8c53855848ddda158eef041ce01" name="a78cee8c53855848ddda158eef041ce01"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a78cee8c53855848ddda158eef041ce01">&#9670;&#160;</a></span>rfidActiva</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool rfidActiva = false</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="tareas_8cpp_source.html#l00065">65</a> del archivo <a class="el" href="tareas_8cpp_source.html">tareas.cpp</a>.</p>
+
+</div>
+</div>
+<a id="a1b057494d1baa19fdadbe33edc58dc58" name="a1b057494d1baa19fdadbe33edc58dc58"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1b057494d1baa19fdadbe33edc58dc58">&#9670;&#160;</a></span>temporizadores</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">AsyncTask temporizadores[<a class="el" href="tareas_8h.html#a11c00fb3464ad7097cf3ec796a9cf6faa5d9d90312721616a6a0a1bb16fd755d4">NUM_TMR</a>]</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<b>Valor inicial:</b><div class="fragment"><div class="line">                                = {</div>
+<div class="line">  AsyncTask(<a class="code hl_define" href="config_8h.html#a1551f5612117ba2d6bd7df68afd0c420">T_ABIERTO</a>, <span class="keyword">false</span>, []() { <a class="code hl_variable" href="#a631593205a9636d19c5130f8c73f8ac0">vencido</a>[<a class="code hl_enumvalue" href="tareas_8h.html#a11c00fb3464ad7097cf3ec796a9cf6faa893049040f90d99b5ba259fba2315362">TMR_ABIERTO</a>] = <span class="keyword">true</span>; <a class="code hl_variable" href="#aa73825b96a8f30cce622dc30b4cf5302">activo</a>[<a class="code hl_enumvalue" href="tareas_8h.html#a11c00fb3464ad7097cf3ec796a9cf6faa893049040f90d99b5ba259fba2315362">TMR_ABIERTO</a>] = <span class="keyword">false</span>; }),</div>
+<div class="line">  AsyncTask(<a class="code hl_define" href="config_8h.html#ae5c7a7bd1eb3923c71e2325ac0dfd647">T_ALARMA</a>,  <span class="keyword">false</span>, []() { <a class="code hl_variable" href="#a631593205a9636d19c5130f8c73f8ac0">vencido</a>[<a class="code hl_enumvalue" href="tareas_8h.html#a11c00fb3464ad7097cf3ec796a9cf6faab593750ea8fb8f8959c6192531ed677c">TMR_ALARMA</a>] = <span class="keyword">true</span>; <a class="code hl_variable" href="#aa73825b96a8f30cce622dc30b4cf5302">activo</a>[<a class="code hl_enumvalue" href="tareas_8h.html#a11c00fb3464ad7097cf3ec796a9cf6faab593750ea8fb8f8959c6192531ed677c">TMR_ALARMA</a>] = <span class="keyword">false</span>; }),</div>
+<div class="line">  AsyncTask(<a class="code hl_define" href="config_8h.html#adc5b2506c1d53fca9c548a23adaf2812">T_ERROR</a>,   <span class="keyword">false</span>, []() { <a class="code hl_variable" href="#a631593205a9636d19c5130f8c73f8ac0">vencido</a>[<a class="code hl_enumvalue" href="tareas_8h.html#a11c00fb3464ad7097cf3ec796a9cf6faaefa3b5de5747d6ce7a88fa3470dd23c3">TMR_ERROR</a>] = <span class="keyword">true</span>; <a class="code hl_variable" href="#aa73825b96a8f30cce622dc30b4cf5302">activo</a>[<a class="code hl_enumvalue" href="tareas_8h.html#a11c00fb3464ad7097cf3ec796a9cf6faaefa3b5de5747d6ce7a88fa3470dd23c3">TMR_ERROR</a>] = <span class="keyword">false</span>; }),</div>
+<div class="line">  AsyncTask(<a class="code hl_define" href="config_8h.html#af2172a68630424b188477b7f9d7dad40">T_CLAVE</a>,   <span class="keyword">false</span>, []() { <a class="code hl_variable" href="#a631593205a9636d19c5130f8c73f8ac0">vencido</a>[<a class="code hl_enumvalue" href="tareas_8h.html#a11c00fb3464ad7097cf3ec796a9cf6faa6b5931f81aa4baf021de700c3ad73c15">TMR_CLAVE</a>] = <span class="keyword">true</span>; <a class="code hl_variable" href="#aa73825b96a8f30cce622dc30b4cf5302">activo</a>[<a class="code hl_enumvalue" href="tareas_8h.html#a11c00fb3464ad7097cf3ec796a9cf6faa6b5931f81aa4baf021de700c3ad73c15">TMR_CLAVE</a>] = <span class="keyword">false</span>; }),</div>
+<div class="line">  AsyncTask(<a class="code hl_define" href="config_8h.html#a7a553ff6d2ab9eee4eb60e0b68ad8fa0">T_PUERTA</a>,  <span class="keyword">false</span>, []() { <a class="code hl_variable" href="#a631593205a9636d19c5130f8c73f8ac0">vencido</a>[<a class="code hl_enumvalue" href="tareas_8h.html#a11c00fb3464ad7097cf3ec796a9cf6faa37f28394ea37cad7544b53122ae93607">TMR_PUERTA</a>] = <span class="keyword">true</span>; <a class="code hl_variable" href="#aa73825b96a8f30cce622dc30b4cf5302">activo</a>[<a class="code hl_enumvalue" href="tareas_8h.html#a11c00fb3464ad7097cf3ec796a9cf6faa37f28394ea37cad7544b53122ae93607">TMR_PUERTA</a>] = <span class="keyword">false</span>; }),</div>
+<div class="line">  AsyncTask(<a class="code hl_define" href="config_8h.html#a0de6e261ccbd0cfd06e5282714104804">T_CAMBIO</a>,  <span class="keyword">false</span>, []() { <a class="code hl_variable" href="#a631593205a9636d19c5130f8c73f8ac0">vencido</a>[<a class="code hl_enumvalue" href="tareas_8h.html#a11c00fb3464ad7097cf3ec796a9cf6faa21b36b273ec12997b1f69e369532fd93">TMR_CAMBIO</a>] = <span class="keyword">true</span>; <a class="code hl_variable" href="#aa73825b96a8f30cce622dc30b4cf5302">activo</a>[<a class="code hl_enumvalue" href="tareas_8h.html#a11c00fb3464ad7097cf3ec796a9cf6faa21b36b273ec12997b1f69e369532fd93">TMR_CAMBIO</a>] = <span class="keyword">false</span>; }),</div>
+<div class="line">  AsyncTask(<a class="code hl_define" href="config_8h.html#af83a77a8049f64f35c35304563508ed6">T_BLOQUEO</a>, <span class="keyword">false</span>, []() { <a class="code hl_variable" href="#a631593205a9636d19c5130f8c73f8ac0">vencido</a>[<a class="code hl_enumvalue" href="tareas_8h.html#a11c00fb3464ad7097cf3ec796a9cf6faa4b06d21f2e47862fdc68f25286d99805">TMR_BLOQUEO</a>] = <span class="keyword">true</span>; <a class="code hl_variable" href="#aa73825b96a8f30cce622dc30b4cf5302">activo</a>[<a class="code hl_enumvalue" href="tareas_8h.html#a11c00fb3464ad7097cf3ec796a9cf6faa4b06d21f2e47862fdc68f25286d99805">TMR_BLOQUEO</a>] = <span class="keyword">false</span>; }),</div>
+<div class="line">}</div>
+<div class="ttc" id="atareas_8cpp_html_a631593205a9636d19c5130f8c73f8ac0"><div class="ttname"><a href="#a631593205a9636d19c5130f8c73f8ac0">vencido</a></div><div class="ttdeci">static bool vencido[NUM_TMR]</div><div class="ttdef"><b>Definición</b> <a href="tareas_8cpp_source.html#l00022">tareas.cpp:22</a></div></div>
+<div class="ttc" id="atareas_8cpp_html_aa73825b96a8f30cce622dc30b4cf5302"><div class="ttname"><a href="#aa73825b96a8f30cce622dc30b4cf5302">activo</a></div><div class="ttdeci">static bool activo[NUM_TMR]</div><div class="ttdef"><b>Definición</b> <a href="tareas_8cpp_source.html#l00023">tareas.cpp:23</a></div></div>
+<div class="ttc" id="atareas_8h_html_a11c00fb3464ad7097cf3ec796a9cf6faa21b36b273ec12997b1f69e369532fd93"><div class="ttname"><a href="tareas_8h.html#a11c00fb3464ad7097cf3ec796a9cf6faa21b36b273ec12997b1f69e369532fd93">TMR_CAMBIO</a></div><div class="ttdeci">@ TMR_CAMBIO</div><div class="ttdoc">15 s de inactividad en CAMBIO_CLAVE</div><div class="ttdef"><b>Definición</b> <a href="tareas_8h_source.html#l00021">tareas.h:21</a></div></div>
+<div class="ttc" id="atareas_8h_html_a11c00fb3464ad7097cf3ec796a9cf6faa37f28394ea37cad7544b53122ae93607"><div class="ttname"><a href="tareas_8h.html#a11c00fb3464ad7097cf3ec796a9cf6faa37f28394ea37cad7544b53122ae93607">TMR_PUERTA</a></div><div class="ttdeci">@ TMR_PUERTA</div><div class="ttdoc">10 s máximos con la puerta abierta</div><div class="ttdef"><b>Definición</b> <a href="tareas_8h_source.html#l00020">tareas.h:20</a></div></div>
+<div class="ttc" id="atareas_8h_html_a11c00fb3464ad7097cf3ec796a9cf6faa4b06d21f2e47862fdc68f25286d99805"><div class="ttname"><a href="tareas_8h.html#a11c00fb3464ad7097cf3ec796a9cf6faa4b06d21f2e47862fdc68f25286d99805">TMR_BLOQUEO</a></div><div class="ttdeci">@ TMR_BLOQUEO</div><div class="ttdoc">30 s de bloqueo</div><div class="ttdef"><b>Definición</b> <a href="tareas_8h_source.html#l00022">tareas.h:22</a></div></div>
+<div class="ttc" id="atareas_8h_html_a11c00fb3464ad7097cf3ec796a9cf6faa6b5931f81aa4baf021de700c3ad73c15"><div class="ttname"><a href="tareas_8h.html#a11c00fb3464ad7097cf3ec796a9cf6faa6b5931f81aa4baf021de700c3ad73c15">TMR_CLAVE</a></div><div class="ttdeci">@ TMR_CLAVE</div><div class="ttdoc">10 s de inactividad en VALIDAR_CLAVE</div><div class="ttdef"><b>Definición</b> <a href="tareas_8h_source.html#l00019">tareas.h:19</a></div></div>
+<div class="ttc" id="atareas_8h_html_a11c00fb3464ad7097cf3ec796a9cf6faa893049040f90d99b5ba259fba2315362"><div class="ttname"><a href="tareas_8h.html#a11c00fb3464ad7097cf3ec796a9cf6faa893049040f90d99b5ba259fba2315362">TMR_ABIERTO</a></div><div class="ttdeci">@ TMR_ABIERTO</div><div class="ttdoc">5 s para abrir la puerta (AUTORIZADO)</div><div class="ttdef"><b>Definición</b> <a href="tareas_8h_source.html#l00016">tareas.h:16</a></div></div>
+<div class="ttc" id="atareas_8h_html_a11c00fb3464ad7097cf3ec796a9cf6faab593750ea8fb8f8959c6192531ed677c"><div class="ttname"><a href="tareas_8h.html#a11c00fb3464ad7097cf3ec796a9cf6faab593750ea8fb8f8959c6192531ed677c">TMR_ALARMA</a></div><div class="ttdeci">@ TMR_ALARMA</div><div class="ttdoc">5 s mínimos de alarma</div><div class="ttdef"><b>Definición</b> <a href="tareas_8h_source.html#l00017">tareas.h:17</a></div></div>
+<div class="ttc" id="atareas_8h_html_a11c00fb3464ad7097cf3ec796a9cf6faaefa3b5de5747d6ce7a88fa3470dd23c3"><div class="ttname"><a href="tareas_8h.html#a11c00fb3464ad7097cf3ec796a9cf6faaefa3b5de5747d6ce7a88fa3470dd23c3">TMR_ERROR</a></div><div class="ttdeci">@ TMR_ERROR</div><div class="ttdoc">3 s mostrando el error (INCORRECTO)</div><div class="ttdef"><b>Definición</b> <a href="tareas_8h_source.html#l00018">tareas.h:18</a></div></div>
+</div><!-- fragment -->
+<p class="definition">Definición en la línea <a class="el" href="tareas_8cpp_source.html#l00029">29</a> del archivo <a class="el" href="tareas_8cpp_source.html">tareas.cpp</a>.</p>
+
+</div>
+</div>
+<a id="a8f6455d66772cc1c3cc8f06ad98859c4" name="a8f6455d66772cc1c3cc8f06ad98859c4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8f6455d66772cc1c3cc8f06ad98859c4">&#9670;&#160;</a></span>uidLeido</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">byte uidLeido[4]</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="tareas_8cpp_source.html#l00070">70</a> del archivo <a class="el" href="tareas_8cpp_source.html">tareas.cpp</a>.</p>
+
+</div>
+</div>
+<a id="a2bbf29a1bcc785172fd540f0fe5ff47d" name="a2bbf29a1bcc785172fd540f0fe5ff47d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2bbf29a1bcc785172fd540f0fe5ff47d">&#9670;&#160;</a></span>ultimoPitidoAlerta</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">unsigned long ultimoPitidoAlerta = 0</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="tareas_8cpp_source.html#l00082">82</a> del archivo <a class="el" href="tareas_8cpp_source.html">tareas.cpp</a>.</p>
+
+</div>
+</div>
+<a id="a631593205a9636d19c5130f8c73f8ac0" name="a631593205a9636d19c5130f8c73f8ac0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a631593205a9636d19c5130f8c73f8ac0">&#9670;&#160;</a></span>vencido</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool vencido[<a class="el" href="tareas_8h.html#a11c00fb3464ad7097cf3ec796a9cf6faa5d9d90312721616a6a0a1bb16fd755d4">NUM_TMR</a>]</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="tareas_8cpp_source.html#l00022">22</a> del archivo <a class="el" href="tareas_8cpp_source.html">tareas.cpp</a>.</p>
+
+</div>
+</div>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="tareas_8cpp.html">tareas.cpp</a></li>
+    <li class="footer">Generado por <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>
