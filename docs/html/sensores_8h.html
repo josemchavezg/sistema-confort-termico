@@ -1,0 +1,513 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Sistema de Confort Térmico con Control de Acceso: Referencia del archivo sensores.h</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Sistema de Confort Térmico con Control de Acceso
+   </div>
+   <div id="projectbrief">Arduino Mega 2560 - Arquitectura Computacional, Universidad del Cauca</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generado por Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Buscar" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('sensores_8h.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Cargando...</div>
+<div class="SRStatus" id="Searching">Buscando...</div>
+<div class="SRStatus" id="NoMatches">Nada coincide</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">Referencia del archivo sensores.h</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Lectura de DHT11, luz, micrófono, sensor Hall y lector RFID.  
+<a href="#details">Más...</a></p>
+<div class="textblock"><code>#include &lt;Arduino.h&gt;</code><br />
+</div>
+<p><a href="sensores_8h_source.html">Ir al código fuente de este archivo.</a></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
+Funciones</h2></td></tr>
+<tr class="memitem:a97d7b63434444c128288c3c5ddbbe067" id="r_a97d7b63434444c128288c3c5ddbbe067"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a97d7b63434444c128288c3c5ddbbe067">iniciarSensores</a> ()</td></tr>
+<tr class="memdesc:a97d7b63434444c128288c3c5ddbbe067"><td class="mdescLeft">&#160;</td><td class="mdescRight">Inicializa el DHT11, el lector RFID y los pines analógicos.  <br /></td></tr>
+<tr class="memitem:a4ad5c05447ae52e6aa276a917e13cd7d" id="r_a4ad5c05447ae52e6aa276a917e13cd7d"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a4ad5c05447ae52e6aa276a917e13cd7d">leerDHT</a> ()</td></tr>
+<tr class="memdesc:a4ad5c05447ae52e6aa276a917e13cd7d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Lee el DHT11 y guarda temperatura y humedad en sus promedios.  <br /></td></tr>
+<tr class="memitem:adacce988c059968b6ae7f21372fbc4b1" id="r_adacce988c059968b6ae7f21372fbc4b1"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#adacce988c059968b6ae7f21372fbc4b1">hayDatosDHT</a> ()</td></tr>
+<tr class="memdesc:adacce988c059968b6ae7f21372fbc4b1"><td class="mdescLeft">&#160;</td><td class="mdescRight">true si hay al menos una lectura válida del DHT11.  <br /></td></tr>
+<tr class="memitem:ab74d540fa94857bc404983e32c772359" id="r_ab74d540fa94857bc404983e32c772359"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#ab74d540fa94857bc404983e32c772359">fallaDHT</a> ()</td></tr>
+<tr class="memdesc:ab74d540fa94857bc404983e32c772359"><td class="mdescLeft">&#160;</td><td class="mdescRight">true si el DHT11 lleva FALLAS_DHT lecturas fallidas seguidas (alarma A7).  <br /></td></tr>
+<tr class="memitem:a57fb13bf99c2e31bec3d121af4e871e4" id="r_a57fb13bf99c2e31bec3d121af4e871e4"><td class="memItemLeft">float&#160;</td><td class="memItemRight"><a class="el" href="#a57fb13bf99c2e31bec3d121af4e871e4">temperaturaMedia</a> ()</td></tr>
+<tr class="memdesc:a57fb13bf99c2e31bec3d121af4e871e4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Promedio de las últimas 10 temperaturas (°C).  <br /></td></tr>
+<tr class="memitem:a0a933f6b24e82b10785bc1e77b3f0036" id="r_a0a933f6b24e82b10785bc1e77b3f0036"><td class="memItemLeft">float&#160;</td><td class="memItemRight"><a class="el" href="#a0a933f6b24e82b10785bc1e77b3f0036">humedadMedia</a> ()</td></tr>
+<tr class="memdesc:a0a933f6b24e82b10785bc1e77b3f0036"><td class="mdescLeft">&#160;</td><td class="mdescRight">Promedio de las últimas 10 humedades (%).  <br /></td></tr>
+<tr class="memitem:a6d28d5b7e28850d29ef1f2745fd6d610" id="r_a6d28d5b7e28850d29ef1f2745fd6d610"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a6d28d5b7e28850d29ef1f2745fd6d610">leerLuz</a> ()</td></tr>
+<tr class="memdesc:a6d28d5b7e28850d29ef1f2745fd6d610"><td class="mdescLeft">&#160;</td><td class="mdescRight">Lee el sensor de luz y lo agrega a su promedio.  <br /></td></tr>
+<tr class="memitem:a773bf8adf710f43e3c7bbe35d58fe15e" id="r_a773bf8adf710f43e3c7bbe35d58fe15e"><td class="memItemLeft">const char *&#160;</td><td class="memItemRight"><a class="el" href="#a773bf8adf710f43e3c7bbe35d58fe15e">nivelLuz</a> ()</td></tr>
+<tr class="memdesc:a773bf8adf710f43e3c7bbe35d58fe15e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Nivel de luz según el promedio: "Baja", "OK" o "Alta".  <br /></td></tr>
+<tr class="memitem:abf4988621185351de70cd1bf21ba0cb4" id="r_abf4988621185351de70cd1bf21ba0cb4"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#abf4988621185351de70cd1bf21ba0cb4">muestrearMicrofono</a> ()</td></tr>
+<tr class="memdesc:abf4988621185351de70cd1bf21ba0cb4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Toma una lectura del micrófono y actualiza el mínimo y el máximo del periodo.  <br /></td></tr>
+<tr class="memitem:af29e7a3b6cde1ed9b03ac0d9a98bf6c1" id="r_af29e7a3b6cde1ed9b03ac0d9a98bf6c1"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#af29e7a3b6cde1ed9b03ac0d9a98bf6c1">leerMicrofono</a> ()</td></tr>
+<tr class="memdesc:af29e7a3b6cde1ed9b03ac0d9a98bf6c1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Entrega la amplitud del sonido desde la última llamada y reinicia la medición.  <br /></td></tr>
+<tr class="memitem:a26f7d85ea0c90ac9b7982bc4e06705b6" id="r_a26f7d85ea0c90ac9b7982bc4e06705b6"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a26f7d85ea0c90ac9b7982bc4e06705b6">esGolpe</a> (int amplitud)</td></tr>
+<tr class="memdesc:a26f7d85ea0c90ac9b7982bc4e06705b6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Decide si una amplitud es un golpe.  <br /></td></tr>
+<tr class="memitem:ac1a8e39098c32e953fe49fd79a5b6509" id="r_ac1a8e39098c32e953fe49fd79a5b6509"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ac1a8e39098c32e953fe49fd79a5b6509">leerPuerta</a> ()</td></tr>
+<tr class="memdesc:ac1a8e39098c32e953fe49fd79a5b6509"><td class="mdescLeft">&#160;</td><td class="mdescRight">Lee el sensor Hall y actualiza el estado de la puerta.  <br /></td></tr>
+<tr class="memitem:aa261b89c5e980d244318df85ecb75625" id="r_aa261b89c5e980d244318df85ecb75625"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#aa261b89c5e980d244318df85ecb75625">puertaAbierta</a> ()</td></tr>
+<tr class="memdesc:aa261b89c5e980d244318df85ecb75625"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="fsm_8h.html#a9d4630b1e0c310d9b8c562abd8114c49" title="Estados del control de acceso.">Estado</a> de la puerta según la última lectura.  <br /></td></tr>
+<tr class="memitem:a333f690ad67dd67e35b1317d2d697502" id="r_a333f690ad67dd67e35b1317d2d697502"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a333f690ad67dd67e35b1317d2d697502">leerTarjeta</a> (byte uid[4])</td></tr>
+<tr class="memdesc:a333f690ad67dd67e35b1317d2d697502"><td class="mdescLeft">&#160;</td><td class="mdescRight">Revisa si hay una tarjeta nueva y lee su UID.  <br /></td></tr>
+<tr class="memitem:a86761ed160846b9686ddce42a25927af" id="r_a86761ed160846b9686ddce42a25927af"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a86761ed160846b9686ddce42a25927af">imprimirEstadisticas</a> ()</td></tr>
+<tr class="memdesc:a86761ed160846b9686ddce42a25927af"><td class="mdescLeft">&#160;</td><td class="mdescRight">Imprime por Serial las estadísticas de Average y el histograma de temperatura.  <br /></td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Descripción detallada</h2>
+<div class="textblock"><p>Lectura de DHT11, luz, micrófono, sensor Hall y lector RFID. </p>
+<p>Las lecturas de temperatura, humedad, luz y ruido se guardan con la librería Average para trabajar con promedios y no con lecturas sueltas. </p>
+
+<p class="definition">Definición en el archivo <a class="el" href="sensores_8h_source.html">sensores.h</a>.</p>
+</div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Documentación de funciones</h2>
+<a id="a26f7d85ea0c90ac9b7982bc4e06705b6" name="a26f7d85ea0c90ac9b7982bc4e06705b6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a26f7d85ea0c90ac9b7982bc4e06705b6">&#9670;&#160;</a></span>esGolpe()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool esGolpe </td>
+          <td>(</td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>amplitud</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Decide si una amplitud es un golpe. </p>
+<p>Debe superar el umbral fijo UMBRAL_GOLPE y además ser mucho mayor que el ruido normal del lugar (media + K_GOLPE * desviación de las últimas lecturas). </p><dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">amplitud</td><td>Amplitud devuelta por <a class="el" href="#af29e7a3b6cde1ed9b03ac0d9a98bf6c1" title="Entrega la amplitud del sonido desde la última llamada y reinicia la medición.">leerMicrofono()</a>. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definición en la línea <a class="el" href="sensores_8cpp_source.html#l00092">92</a> del archivo <a class="el" href="sensores_8cpp_source.html">sensores.cpp</a>.</p>
+
+</div>
+</div>
+<a id="ab74d540fa94857bc404983e32c772359" name="ab74d540fa94857bc404983e32c772359"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab74d540fa94857bc404983e32c772359">&#9670;&#160;</a></span>fallaDHT()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool fallaDHT </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>true si el DHT11 lleva FALLAS_DHT lecturas fallidas seguidas (alarma A7). </p>
+
+<p class="definition">Definición en la línea <a class="el" href="sensores_8cpp_source.html#l00050">50</a> del archivo <a class="el" href="sensores_8cpp_source.html">sensores.cpp</a>.</p>
+
+</div>
+</div>
+<a id="adacce988c059968b6ae7f21372fbc4b1" name="adacce988c059968b6ae7f21372fbc4b1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adacce988c059968b6ae7f21372fbc4b1">&#9670;&#160;</a></span>hayDatosDHT()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool hayDatosDHT </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>true si hay al menos una lectura válida del DHT11. </p>
+
+<p class="definition">Definición en la línea <a class="el" href="sensores_8cpp_source.html#l00049">49</a> del archivo <a class="el" href="sensores_8cpp_source.html">sensores.cpp</a>.</p>
+
+</div>
+</div>
+<a id="a0a933f6b24e82b10785bc1e77b3f0036" name="a0a933f6b24e82b10785bc1e77b3f0036"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0a933f6b24e82b10785bc1e77b3f0036">&#9670;&#160;</a></span>humedadMedia()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float humedadMedia </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Promedio de las últimas 10 humedades (%). </p>
+
+<p class="definition">Definición en la línea <a class="el" href="sensores_8cpp_source.html#l00052">52</a> del archivo <a class="el" href="sensores_8cpp_source.html">sensores.cpp</a>.</p>
+
+</div>
+</div>
+<a id="a86761ed160846b9686ddce42a25927af" name="a86761ed160846b9686ddce42a25927af"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a86761ed160846b9686ddce42a25927af">&#9670;&#160;</a></span>imprimirEstadisticas()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void imprimirEstadisticas </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Imprime por Serial las estadísticas de Average y el histograma de temperatura. </p>
+<p>Muestra promedio, moda, mínimo, máximo y desviación, y cuántas lecturas caen en cada grado. Sirve para las pruebas 12 y 13 y para calibrar umbrales. </p>
+
+<p class="definition">Definición en la línea <a class="el" href="sensores_8cpp_source.html#l00142">142</a> del archivo <a class="el" href="sensores_8cpp_source.html">sensores.cpp</a>.</p>
+
+</div>
+</div>
+<a id="a97d7b63434444c128288c3c5ddbbe067" name="a97d7b63434444c128288c3c5ddbbe067"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a97d7b63434444c128288c3c5ddbbe067">&#9670;&#160;</a></span>iniciarSensores()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void iniciarSensores </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Inicializa el DHT11, el lector RFID y los pines analógicos. </p>
+
+<p class="definition">Definición en la línea <a class="el" href="sensores_8cpp_source.html#l00024">24</a> del archivo <a class="el" href="sensores_8cpp_source.html">sensores.cpp</a>.</p>
+
+</div>
+</div>
+<a id="a4ad5c05447ae52e6aa276a917e13cd7d" name="a4ad5c05447ae52e6aa276a917e13cd7d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4ad5c05447ae52e6aa276a917e13cd7d">&#9670;&#160;</a></span>leerDHT()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool leerDHT </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Lee el DHT11 y guarda temperatura y humedad en sus promedios. </p>
+<dl class="section return"><dt>Devuelve</dt><dd>true si la lectura fue válida. </dd></dl>
+
+<p class="definition">Definición en la línea <a class="el" href="sensores_8cpp_source.html#l00036">36</a> del archivo <a class="el" href="sensores_8cpp_source.html">sensores.cpp</a>.</p>
+
+</div>
+</div>
+<a id="a6d28d5b7e28850d29ef1f2745fd6d610" name="a6d28d5b7e28850d29ef1f2745fd6d610"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6d28d5b7e28850d29ef1f2745fd6d610">&#9670;&#160;</a></span>leerLuz()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void leerLuz </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Lee el sensor de luz y lo agrega a su promedio. </p>
+
+<p class="definition">Definición en la línea <a class="el" href="sensores_8cpp_source.html#l00056">56</a> del archivo <a class="el" href="sensores_8cpp_source.html">sensores.cpp</a>.</p>
+
+</div>
+</div>
+<a id="af29e7a3b6cde1ed9b03ac0d9a98bf6c1" name="af29e7a3b6cde1ed9b03ac0d9a98bf6c1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af29e7a3b6cde1ed9b03ac0d9a98bf6c1">&#9670;&#160;</a></span>leerMicrofono()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int leerMicrofono </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Entrega la amplitud del sonido desde la última llamada y reinicia la medición. </p>
+<p>La amplitud es la diferencia entre el máximo y el mínimo leídos en el periodo. La llama taskMic cada P_MIC ms. </p><dl class="section return"><dt>Devuelve</dt><dd>Amplitud medida (0 a 1023). </dd></dl>
+
+<p class="definition">Definición en la línea <a class="el" href="sensores_8cpp_source.html#l00080">80</a> del archivo <a class="el" href="sensores_8cpp_source.html">sensores.cpp</a>.</p>
+
+</div>
+</div>
+<a id="ac1a8e39098c32e953fe49fd79a5b6509" name="ac1a8e39098c32e953fe49fd79a5b6509"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac1a8e39098c32e953fe49fd79a5b6509">&#9670;&#160;</a></span>leerPuerta()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void leerPuerta </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Lee el sensor Hall y actualiza el estado de la puerta. </p>
+
+<p class="definition">Definición en la línea <a class="el" href="sensores_8cpp_source.html#l00110">110</a> del archivo <a class="el" href="sensores_8cpp_source.html">sensores.cpp</a>.</p>
+
+</div>
+</div>
+<a id="a333f690ad67dd67e35b1317d2d697502" name="a333f690ad67dd67e35b1317d2d697502"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a333f690ad67dd67e35b1317d2d697502">&#9670;&#160;</a></span>leerTarjeta()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool leerTarjeta </td>
+          <td>(</td>
+          <td class="paramtype">byte</td>          <td class="paramname"><span class="paramname"><em>uid</em></span>[4]</td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Revisa si hay una tarjeta nueva y lee su UID. </p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">uid</td><td>Arreglo de 4 bytes donde se copia el UID. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Devuelve</dt><dd>true si se leyó una tarjeta. </dd></dl>
+
+<p class="definition">Definición en la línea <a class="el" href="sensores_8cpp_source.html#l00129">129</a> del archivo <a class="el" href="sensores_8cpp_source.html">sensores.cpp</a>.</p>
+
+</div>
+</div>
+<a id="abf4988621185351de70cd1bf21ba0cb4" name="abf4988621185351de70cd1bf21ba0cb4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abf4988621185351de70cd1bf21ba0cb4">&#9670;&#160;</a></span>muestrearMicrofono()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void muestrearMicrofono </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Toma una lectura del micrófono y actualiza el mínimo y el máximo del periodo. </p>
+<p>Se llama en cada vuelta de <a class="el" href="main_8ino.html#afe461d27b9c48d5921c00d521181f12f" title="Ciclo principal: teclado, tareas y máquina de estados.">loop()</a> (tarda unos 0,1 ms). Así el micrófono se escucha de forma continua y un golpe corto no cae "en un hueco" entre lecturas. </p>
+
+<p class="definition">Definición en la línea <a class="el" href="sensores_8cpp_source.html#l00074">74</a> del archivo <a class="el" href="sensores_8cpp_source.html">sensores.cpp</a>.</p>
+
+</div>
+</div>
+<a id="a773bf8adf710f43e3c7bbe35d58fe15e" name="a773bf8adf710f43e3c7bbe35d58fe15e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a773bf8adf710f43e3c7bbe35d58fe15e">&#9670;&#160;</a></span>nivelLuz()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const char * nivelLuz </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Nivel de luz según el promedio: "Baja", "OK" o "Alta". </p>
+
+<p class="definition">Definición en la línea <a class="el" href="sensores_8cpp_source.html#l00060">60</a> del archivo <a class="el" href="sensores_8cpp_source.html">sensores.cpp</a>.</p>
+
+</div>
+</div>
+<a id="aa261b89c5e980d244318df85ecb75625" name="aa261b89c5e980d244318df85ecb75625"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa261b89c5e980d244318df85ecb75625">&#9670;&#160;</a></span>puertaAbierta()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool puertaAbierta </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p><a class="el" href="fsm_8h.html#a9d4630b1e0c310d9b8c562abd8114c49" title="Estados del control de acceso.">Estado</a> de la puerta según la última lectura. </p>
+<p>Con la puerta cerrada el imán queda cerca y la lectura se aleja de HALL_REPOSO (hacia arriba o hacia abajo, según el polo). Si no se aleja, la puerta está abierta. </p>
+
+<p class="definition">Definición en la línea <a class="el" href="sensores_8cpp_source.html#l00119">119</a> del archivo <a class="el" href="sensores_8cpp_source.html">sensores.cpp</a>.</p>
+
+</div>
+</div>
+<a id="a57fb13bf99c2e31bec3d121af4e871e4" name="a57fb13bf99c2e31bec3d121af4e871e4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a57fb13bf99c2e31bec3d121af4e871e4">&#9670;&#160;</a></span>temperaturaMedia()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float temperaturaMedia </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Promedio de las últimas 10 temperaturas (°C). </p>
+
+<p class="definition">Definición en la línea <a class="el" href="sensores_8cpp_source.html#l00051">51</a> del archivo <a class="el" href="sensores_8cpp_source.html">sensores.cpp</a>.</p>
+
+</div>
+</div>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="sensores_8h.html">sensores.h</a></li>
+    <li class="footer">Generado por <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

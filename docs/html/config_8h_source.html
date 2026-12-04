@@ -1,0 +1,219 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Sistema de Confort Térmico con Control de Acceso: Archivo de código fuente config.h</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Sistema de Confort Térmico con Control de Acceso
+   </div>
+   <div id="projectbrief">Arduino Mega 2560 - Arquitectura Computacional, Universidad del Cauca</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generado por Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Buscar" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('config_8h_source.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Cargando...</div>
+<div class="SRStatus" id="Searching">Buscando...</div>
+<div class="SRStatus" id="NoMatches">Nada coincide</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">config.h</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="config_8h.html">Ir a la documentación de este archivo.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span></div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span><span class="preprocessor">#ifndef CONFIG_H</span></div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="preprocessor">#define CONFIG_H</span></div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span> </div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span><span class="preprocessor">#include &lt;Arduino.h&gt;</span></div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span> </div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="comment">// ---------------- RFID MFRC522 (SPI: MISO 50, MOSI 51, SCK 52) ----------------</span></div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno"><a class="line" href="config_8h.html#a94f682f71b4a56080ed71d61ff11566b">   13</a></span><span class="preprocessor">#define PIN_RFID_SS   53   </span></div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno"><a class="line" href="config_8h.html#ab4be5758bd0984dd6d300315e574d47f">   14</a></span><span class="preprocessor">#define PIN_RFID_RST  9    </span></div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span> </div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span><span class="comment">// ---------------- Teclado 4x4 ----------------</span></div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno"><a class="line" href="config_8h.html#a95543175f06a656d469694e2c346cef5">   17</a></span><span class="preprocessor">#define KEYPAD_FILAS     4</span></div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno"><a class="line" href="config_8h.html#a0b395b6631681c13ed295e3c7ebad84e">   18</a></span><span class="preprocessor">#define KEYPAD_COLUMNAS  4</span></div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno"><a class="line" href="config_8h.html#afb2c90339375243282e4f293de7be83f">   19</a></span><span class="keyword">const</span> <span class="keywordtype">byte</span> <a class="code hl_variable" href="config_8h.html#afb2c90339375243282e4f293de7be83f">PINES_FILAS</a>[<a class="code hl_define" href="config_8h.html#a95543175f06a656d469694e2c346cef5">KEYPAD_FILAS</a>]       = {22, 24, 26, 28}; </div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno"><a class="line" href="config_8h.html#ab170d81c38737ceb52332d2d336ac8fc">   20</a></span><span class="keyword">const</span> <span class="keywordtype">byte</span> <a class="code hl_variable" href="config_8h.html#ab170d81c38737ceb52332d2d336ac8fc">PINES_COLUMNAS</a>[<a class="code hl_define" href="config_8h.html#a0b395b6631681c13ed295e3c7ebad84e">KEYPAD_COLUMNAS</a>] = {30, 32, 34, 36}; </div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span> </div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span><span class="comment">// ---------------- LCD 16x2 con módulo I2C (SDA 20, SCL 21) ----------------</span></div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno"><a class="line" href="config_8h.html#a9da84286e82a2eb43e422ff32209429f">   23</a></span><span class="preprocessor">#define LCD_DIR       0x27  </span></div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno"><a class="line" href="config_8h.html#a2b30f23734b969d70a1a592bf6b66aab">   24</a></span><span class="preprocessor">#define LCD_COLUMNAS  16    </span></div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno"><a class="line" href="config_8h.html#a9ee221db30c3d57cbc3a946c35507b8f">   25</a></span><span class="preprocessor">#define LCD_FILAS     2     </span></div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span> </div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span><span class="comment">// ---------------- Sensores ----------------</span></div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno"><a class="line" href="config_8h.html#ae31e73ed29a89d681154d60c736d8892">   28</a></span><span class="preprocessor">#define PIN_DHT    7    </span></div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno"><a class="line" href="config_8h.html#a456010749e02571badfd3c3741165fd8">   29</a></span><span class="preprocessor">#define PIN_LUZ    A0   </span></div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno"><a class="line" href="config_8h.html#a355ecb7b234a50fc7a4d31ba26c4184b">   30</a></span><span class="preprocessor">#define PIN_MIC    A1   </span></div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno"><a class="line" href="config_8h.html#a9c80d45f4c5f9729887dcd301a26a342">   31</a></span><span class="preprocessor">#define PIN_HALL   A2   </span></div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span> </div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span><span class="comment">// ---------------- Actuadores ----------------</span></div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno"><a class="line" href="config_8h.html#a525b92c4e8270a8bb32473c8828efd4b">   34</a></span><span class="preprocessor">#define PIN_LED_R   44  </span></div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno"><a class="line" href="config_8h.html#ae3b8d6412a037a8602ae91319cb98424">   35</a></span><span class="preprocessor">#define PIN_LED_G   46  </span></div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno"><a class="line" href="config_8h.html#a8b5601f5c41efdc4d1dbb26dc8e2f223">   36</a></span><span class="preprocessor">#define PIN_LED_B   48  </span></div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno"><a class="line" href="config_8h.html#a192ea8eaba652d29bfc08675edebb6a2">   37</a></span><span class="preprocessor">#define PIN_BUZZER  8   </span></div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno"><a class="line" href="config_8h.html#a4f91ce5895190ce91dd6c8a25a603fcb">   38</a></span><span class="preprocessor">#define PIN_FAN     6   </span></div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span> </div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span><span class="comment">// ---------------- Control de acceso ----------------</span></div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno"><a class="line" href="config_8h.html#ad9f54f6a5174ce092f851bf17d00278d">   41</a></span><span class="preprocessor">#define MAX_INTENTOS       3     </span></div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno"><a class="line" href="config_8h.html#aa423b45404455af7c38dcc26b51d4d19">   42</a></span><span class="preprocessor">#define MAX_USOS_CLAVE     4     </span></div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno"><a class="line" href="config_8h.html#ab11501e61381e82b6d8c497b80e40f8c">   43</a></span><span class="preprocessor">#define NUM_USUARIOS       3     </span></div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno"><a class="line" href="config_8h.html#aa8ec7428cefe838c5f4d9832a8933c99">   44</a></span><span class="preprocessor">#define HORA_INICIAL       7     </span></div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span> </div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span><span class="comment">// ---------------- Tiempos (ms) ----------------</span></div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno"><a class="line" href="config_8h.html#a1551f5612117ba2d6bd7df68afd0c420">   47</a></span><span class="preprocessor">#define T_ABIERTO     5000UL   </span></div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno"><a class="line" href="config_8h.html#ae5c7a7bd1eb3923c71e2325ac0dfd647">   48</a></span><span class="preprocessor">#define T_ALARMA      5000UL   </span></div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno"><a class="line" href="config_8h.html#adc5b2506c1d53fca9c548a23adaf2812">   49</a></span><span class="preprocessor">#define T_ERROR       3000UL   </span></div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno"><a class="line" href="config_8h.html#af2172a68630424b188477b7f9d7dad40">   50</a></span><span class="preprocessor">#define T_CLAVE      10000UL   </span></div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno"><a class="line" href="config_8h.html#a7a553ff6d2ab9eee4eb60e0b68ad8fa0">   51</a></span><span class="preprocessor">#define T_PUERTA     10000UL   </span></div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno"><a class="line" href="config_8h.html#a0de6e261ccbd0cfd06e5282714104804">   52</a></span><span class="preprocessor">#define T_CAMBIO     15000UL   </span></div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno"><a class="line" href="config_8h.html#af83a77a8049f64f35c35304563508ed6">   53</a></span><span class="preprocessor">#define T_BLOQUEO    30000UL   </span></div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span> </div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span><span class="comment">// ---------------- Periodos de las tareas (ms) ----------------</span></div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno"><a class="line" href="config_8h.html#a7e706e2f2ce41f29ca310dcade29e038">   56</a></span><span class="preprocessor">#define P_MIC        50UL</span></div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno"><a class="line" href="config_8h.html#a33749ba40bd4f45d755098eeb27ca215">   57</a></span><span class="preprocessor">#define P_HALL      100UL</span></div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno"><a class="line" href="config_8h.html#a1e31927549d816fbf2d6e10554a80758">   58</a></span><span class="preprocessor">#define P_RFID      200UL</span></div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno"><a class="line" href="config_8h.html#a392d11511993698cdbe38cff74599cde">   59</a></span><span class="preprocessor">#define P_BLINK     250UL</span></div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno"><a class="line" href="config_8h.html#a0bd336fdb77bd4bc83b67293243d1652">   60</a></span><span class="preprocessor">#define P_LUZ       500UL</span></div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno"><a class="line" href="config_8h.html#ab787cf638bf5d412129ab83386d41467">   61</a></span><span class="preprocessor">#define P_LCD       500UL</span></div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno"><a class="line" href="config_8h.html#a6308249dff0b7e82a265b0f516ff83fa">   62</a></span><span class="preprocessor">#define P_DHT      2000UL</span></div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno"><a class="line" href="config_8h.html#a19fc24645b3f30a6b6c6b877a8db9b0e">   63</a></span><span class="preprocessor">#define P_CONFORT  5000UL</span></div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span> </div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span><span class="comment">// ---------------- Calibración de sensores ----------------</span></div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno"><a class="line" href="config_8h.html#a4ebe864ee4082b1419c7c84f342e1b8f">   66</a></span><span class="preprocessor">#define USAR_HALL       0     </span></div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno"><a class="line" href="config_8h.html#a50e08cfe2fa436c80e0a9f4f9dba3169">   67</a></span><span class="preprocessor">#define HALL_REPOSO     512   </span></div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno"><a class="line" href="config_8h.html#a4d570f8c01436f140ed43e910174e4d3">   68</a></span><span class="preprocessor">#define HALL_MARGEN     100   </span></div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno"><a class="line" href="config_8h.html#afaaf16a1d40dcb77ad86404317e0dd9e">   69</a></span><span class="preprocessor">#define UMBRAL_GOLPE    300   </span></div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno"><a class="line" href="config_8h.html#a6b481aec1fc75962c643385ba62418cd">   70</a></span><span class="preprocessor">#define K_GOLPE         4.0f  </span></div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno"><a class="line" href="config_8h.html#afbe3cdd79976a5ba83674d3619771741">   71</a></span><span class="preprocessor">#define LUZ_BAJA        300   </span></div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno"><a class="line" href="config_8h.html#a0ef9a27a38a7854c4d20432f8043b342">   72</a></span><span class="preprocessor">#define LUZ_ALTA        800   </span></div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span> </div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span><span class="comment">// ---------------- Claves ----------------</span></div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno"><a class="line" href="config_8h.html#a31b15d5197349ed9b2eab181eea84aec">   75</a></span><span class="preprocessor">#define CLAVE_MIN       4     </span></div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno"><a class="line" href="config_8h.html#a1d758b733862eb7be18ec13c00972f82">   76</a></span><span class="preprocessor">#define CLAVE_MAX       6     </span></div>
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span> </div>
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span><span class="comment">// ---------------- Confort ----------------</span></div>
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno"><a class="line" href="config_8h.html#aad4411f692f3f89426a66149aa5f71c4">   79</a></span><span class="preprocessor">#define PMV_CALOR        0.5f   </span></div>
+<div class="line"><a id="l00080" name="l00080"></a><span class="lineno"><a class="line" href="config_8h.html#aa3d2f4a1cd23f3863e11ca0fcae11fe9">   80</a></span><span class="preprocessor">#define PMV_APAGAR       0.4f   </span></div>
+<div class="line"><a id="l00081" name="l00081"></a><span class="lineno"><a class="line" href="config_8h.html#a6d6c757356756927c08a0efeae8eb0f2">   81</a></span><span class="preprocessor">#define PMV_FRIO        -0.5f   </span></div>
+<div class="line"><a id="l00082" name="l00082"></a><span class="lineno"><a class="line" href="config_8h.html#a684c63259029520148b62a08befb8590">   82</a></span><span class="preprocessor">#define VEL_AIRE         0.1f   </span></div>
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno"><a class="line" href="config_8h.html#aa6722c9389c6145f17f0296188d753cd">   83</a></span><span class="preprocessor">#define INGRESOS_VENTILAR  3    </span></div>
+<div class="line"><a id="l00084" name="l00084"></a><span class="lineno"><a class="line" href="config_8h.html#abf3a0cd2f4591e11e0cc06aacee6eae6">   84</a></span><span class="preprocessor">#define RELE_ACTIVO_BAJO 1      </span></div>
+<div class="line"><a id="l00085" name="l00085"></a><span class="lineno"><a class="line" href="config_8h.html#a4d4acbd18971624fb1e4638784f0b5d1">   85</a></span><span class="preprocessor">#define T_MIN_RELE   30000UL    </span></div>
+<div class="line"><a id="l00086" name="l00086"></a><span class="lineno"><a class="line" href="config_8h.html#a2e3c3ea29d182d553db0a129719f6cd0">   86</a></span><span class="preprocessor">#define PMV_ALERTA       1.5f   </span></div>
+<div class="line"><a id="l00087" name="l00087"></a><span class="lineno"><a class="line" href="config_8h.html#abe544f5e0a9587bb6f563623446c14bc">   87</a></span><span class="preprocessor">#define T_ALERTA     60000UL    </span></div>
+<div class="line"><a id="l00088" name="l00088"></a><span class="lineno"><a class="line" href="config_8h.html#a7629659f3686be46cac276f9f16a35ba">   88</a></span><span class="preprocessor">#define P_PITIDO_ALERTA 30000UL </span></div>
+<div class="line"><a id="l00089" name="l00089"></a><span class="lineno"><a class="line" href="config_8h.html#a86d405869cee545b381c322f9e0ff0bd">   89</a></span><span class="preprocessor">#define MET_DEFECTO      1.2f   </span></div>
+<div class="line"><a id="l00090" name="l00090"></a><span class="lineno"><a class="line" href="config_8h.html#a17c113c9e1ee349aad5fa285a71728d1">   90</a></span><span class="preprocessor">#define CLO_DEFECTO      0.7f   </span></div>
+<div class="line"><a id="l00091" name="l00091"></a><span class="lineno"><a class="line" href="config_8h.html#a10875724384d3a1955758a57b4d8b01e">   91</a></span><span class="preprocessor">#define FALLAS_DHT       3      </span></div>
+<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span> </div>
+<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span><span class="preprocessor">#endif</span></div>
+<div class="ttc" id="aconfig_8h_html_a0b395b6631681c13ed295e3c7ebad84e"><div class="ttname"><a href="config_8h.html#a0b395b6631681c13ed295e3c7ebad84e">KEYPAD_COLUMNAS</a></div><div class="ttdeci">#define KEYPAD_COLUMNAS</div><div class="ttdef"><b>Definición</b> <a href="#l00018">config.h:18</a></div></div>
+<div class="ttc" id="aconfig_8h_html_a95543175f06a656d469694e2c346cef5"><div class="ttname"><a href="config_8h.html#a95543175f06a656d469694e2c346cef5">KEYPAD_FILAS</a></div><div class="ttdeci">#define KEYPAD_FILAS</div><div class="ttdef"><b>Definición</b> <a href="#l00017">config.h:17</a></div></div>
+<div class="ttc" id="aconfig_8h_html_ab170d81c38737ceb52332d2d336ac8fc"><div class="ttname"><a href="config_8h.html#ab170d81c38737ceb52332d2d336ac8fc">PINES_COLUMNAS</a></div><div class="ttdeci">const byte PINES_COLUMNAS[KEYPAD_COLUMNAS]</div><div class="ttdoc">C1 a C4.</div><div class="ttdef"><b>Definición</b> <a href="#l00020">config.h:20</a></div></div>
+<div class="ttc" id="aconfig_8h_html_afb2c90339375243282e4f293de7be83f"><div class="ttname"><a href="config_8h.html#afb2c90339375243282e4f293de7be83f">PINES_FILAS</a></div><div class="ttdeci">const byte PINES_FILAS[KEYPAD_FILAS]</div><div class="ttdoc">R1 a R4.</div><div class="ttdef"><b>Definición</b> <a href="#l00019">config.h:19</a></div></div>
+</div><!-- fragment --></div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="config_8h.html">config.h</a></li>
+    <li class="footer">Generado por <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

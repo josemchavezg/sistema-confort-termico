@@ -1,0 +1,270 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Sistema de Confort Térmico con Control de Acceso: Archivo de código fuente confort.cpp</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Sistema de Confort Térmico con Control de Acceso
+   </div>
+   <div id="projectbrief">Arduino Mega 2560 - Arquitectura Computacional, Universidad del Cauca</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generado por Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Buscar" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('confort_8cpp_source.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Cargando...</div>
+<div class="SRStatus" id="Searching">Buscando...</div>
+<div class="SRStatus" id="NoMatches">Nada coincide</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">confort.cpp</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="confort_8cpp.html">Ir a la documentación de este archivo.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span></div>
+<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="preprocessor">#include &quot;<a class="code" href="confort_8h.html">confort.h</a>&quot;</span></div>
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="preprocessor">#include &quot;<a class="code" href="config_8h.html">config.h</a>&quot;</span></div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span><span class="preprocessor">#include &lt;math.h&gt;</span></div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span> </div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno"><a class="line" href="confort_8cpp.html#a5332d02d82dacdfb5c6dc01cb428b013">    9</a></span><span class="keyword">static</span> <span class="keywordtype">bool</span> <a class="code hl_variable" href="confort_8cpp.html#a5332d02d82dacdfb5c6dc01cb428b013">encendido</a> = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno"><a class="line" href="confort_8cpp.html#a3ab248fd7dcb978f47d09405acf555c6">   10</a></span><span class="keyword">static</span> <span class="keywordtype">bool</span> <a class="code hl_variable" href="confort_8cpp.html#a3ab248fd7dcb978f47d09405acf555c6">porCalor</a> = <span class="keyword">false</span>;             <span class="comment">// true si está encendido por calor (para la histéresis)</span></div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno"><a class="line" href="confort_8cpp.html#a701bb789f0a4d749c73361e5151581f1">   11</a></span><span class="keyword">static</span> <span class="keywordtype">unsigned</span> <span class="keywordtype">long</span> <a class="code hl_variable" href="confort_8cpp.html#a701bb789f0a4d749c73361e5151581f1">ultimoCambio</a> = 0;</div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno"><a class="line" href="confort_8cpp.html#a6a868ff9b8b426e69aa76c6972095d0b">   12</a></span><span class="keyword">static</span> <span class="keywordtype">bool</span> <a class="code hl_variable" href="confort_8cpp.html#a6a868ff9b8b426e69aa76c6972095d0b">primerCambio</a> = <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span> </div>
+<div class="foldopen" id="foldopen00014" data-start="{" data-end="}">
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno"><a class="line" href="confort_8cpp.html#ad0516db1c5b8003b8a80f6f475837f8c">   14</a></span><span class="keywordtype">float</span> <a class="code hl_function" href="confort_8cpp.html#ad0516db1c5b8003b8a80f6f475837f8c">calcularPMV</a>(<span class="keywordtype">float</span> ta, <span class="keywordtype">float</span> tr, <span class="keywordtype">float</span> vel, <span class="keywordtype">float</span> rh, <span class="keywordtype">float</span> met, <span class="keywordtype">float</span> clo) {</div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span>  <span class="comment">// Presión parcial del vapor de agua (Pa)</span></div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span>  <span class="keywordtype">float</span> pa = rh * 10.0f * expf(16.6536f - 4030.183f / (ta + 235.0f));</div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span> </div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span>  <span class="keywordtype">float</span> icl = 0.155f * clo;        <span class="comment">// Aislamiento de la ropa (m²K/W)</span></div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span>  <span class="keywordtype">float</span> m   = met * 58.15f;        <span class="comment">// Tasa metabólica (W/m²)</span></div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span>  <span class="keywordtype">float</span> mw  = m;                   <span class="comment">// Trabajo mecánico externo = 0</span></div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span> </div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span>  <span class="comment">// Factor de superficie de la ropa</span></div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span>  <span class="keywordtype">float</span> fcl = (icl &lt;= 0.078f) ? 1.0f + 1.29f * icl : 1.05f + 0.645f * icl;</div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span> </div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span>  <span class="keywordtype">float</span> hcf = 12.1f * sqrtf(vel);  <span class="comment">// Convección forzada</span></div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span>  <span class="keywordtype">float</span> taa = ta + 273.0f;</div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span>  <span class="keywordtype">float</span> tra = tr + 273.0f;</div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span> </div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span>  <span class="comment">// Cálculo iterativo de la temperatura superficial de la ropa</span></div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span>  <span class="keywordtype">float</span> tcla = taa + (35.5f - ta) / (3.5f * icl + 0.1f);</div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span>  <span class="keywordtype">float</span> p1 = icl * fcl;</div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span>  <span class="keywordtype">float</span> p2 = p1 * 3.96f;</div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span>  <span class="keywordtype">float</span> p3 = p1 * 100.0f;</div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span>  <span class="keywordtype">float</span> p4 = p1 * taa;</div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span>  <span class="keywordtype">float</span> p5 = 308.7f - 0.028f * mw + p2 * powf(tra / 100.0f, 4);</div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span>  <span class="keywordtype">float</span> xn = tcla / 100.0f;</div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span>  <span class="keywordtype">float</span> xf = tcla / 50.0f;</div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span>  <span class="keywordtype">float</span> hc = hcf;</div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>  uint8_t n = 0;</div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span> </div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>  <span class="keywordflow">while</span> (fabsf(xn - xf) &gt; 0.00015f) {</div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>    xf = (xf + xn) / 2.0f;</div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>    <span class="keywordtype">float</span> hcn = 2.38f * powf(fabsf(100.0f * xf - taa), 0.25f);</div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>    hc = (hcf &gt; hcn) ? hcf : hcn;</div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>    xn = (p5 + p4 * hc - p2 * powf(xf, 4)) / (100.0f + p3 * hc);</div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>    <span class="keywordflow">if</span> (++n &gt; 150) <span class="keywordflow">return</span> NAN;     <span class="comment">// No converge</span></div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>  }</div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>  <span class="keywordtype">float</span> tcl = 100.0f * xn - 273.0f;</div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span> </div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>  <span class="comment">// Pérdidas de calor</span></div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>  <span class="keywordtype">float</span> hl1 = 3.05e-3f * (5733.0f - 6.99f * mw - pa);           <span class="comment">// Difusión por la piel</span></div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>  <span class="keywordtype">float</span> hl2 = (mw &gt; 58.15f) ? 0.42f * (mw - 58.15f) : 0.0f;      <span class="comment">// Sudor</span></div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>  <span class="keywordtype">float</span> hl3 = 1.7e-5f * m * (5867.0f - pa);                      <span class="comment">// Respiración latente</span></div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>  <span class="keywordtype">float</span> hl4 = 0.0014f * m * (34.0f - ta);                        <span class="comment">// Respiración seca</span></div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>  <span class="keywordtype">float</span> hl5 = 3.96f * fcl * (powf(xn, 4) - powf(tra / 100.0f, 4)); <span class="comment">// Radiación</span></div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>  <span class="keywordtype">float</span> hl6 = fcl * hc * (tcl - ta);                             <span class="comment">// Convección</span></div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span> </div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>  <span class="keywordtype">float</span> ts = 0.303f * expf(-0.036f * m) + 0.028f;</div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>  <span class="keywordflow">return</span> ts * (mw - hl1 - hl2 - hl3 - hl4 - hl5 - hl6);</div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span>}</div>
+</div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span> </div>
+<div class="foldopen" id="foldopen00062" data-start="{" data-end="}">
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno"><a class="line" href="confort_8cpp.html#ae79f6cd3dc8b3ba19054c0990c247d23">   62</a></span><span class="keywordtype">float</span> <a class="code hl_function" href="confort_8cpp.html#ae79f6cd3dc8b3ba19054c0990c247d23">calcularPPD</a>(<span class="keywordtype">float</span> pmv) {</div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>  <span class="keywordflow">return</span> 100.0f - 95.0f * expf(-0.03353f * powf(pmv, 4) - 0.2179f * pmv * pmv);</div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>}</div>
+</div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span> </div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span><span class="comment">// Nivel del pin que activa o desactiva el relé</span></div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span><span class="preprocessor">#if RELE_ACTIVO_BAJO</span></div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno"><a class="line" href="confort_8cpp.html#a53aba0672d348422149c71ba051f36a5">   68</a></span><span class="preprocessor">  #define RELE_ON  LOW</span></div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno"><a class="line" href="confort_8cpp.html#aaa9994f80e6409feee2e99b1be0caa27">   69</a></span><span class="preprocessor">  #define RELE_OFF HIGH</span></div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span><span class="preprocessor">#else</span></div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span><span class="preprocessor">  #define RELE_ON  HIGH</span></div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span><span class="preprocessor">  #define RELE_OFF LOW</span></div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span><span class="preprocessor">#endif</span></div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span> </div>
+<div class="foldopen" id="foldopen00075" data-start="{" data-end="}">
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno"><a class="line" href="confort_8cpp.html#aad3cd7e01a40100163e1033302d8694e">   75</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="confort_8cpp.html#aad3cd7e01a40100163e1033302d8694e">iniciarVentilador</a>() {</div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span>  <span class="comment">// Primero el nivel de &quot;apagado&quot; y luego la salida: así el relé no da un chasquido al arrancar.</span></div>
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span>  digitalWrite(<a class="code hl_define" href="config_8h.html#a4f91ce5895190ce91dd6c8a25a603fcb">PIN_FAN</a>, <a class="code hl_define" href="confort_8cpp.html#aaa9994f80e6409feee2e99b1be0caa27">RELE_OFF</a>);</div>
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span>  pinMode(<a class="code hl_define" href="config_8h.html#a4f91ce5895190ce91dd6c8a25a603fcb">PIN_FAN</a>, OUTPUT);</div>
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span>  <a class="code hl_variable" href="confort_8cpp.html#a5332d02d82dacdfb5c6dc01cb428b013">encendido</a> = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span>}</div>
+</div>
+<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span> </div>
+<div class="foldopen" id="foldopen00082" data-start="{" data-end="}">
+<div class="line"><a id="l00082" name="l00082"></a><span class="lineno"><a class="line" href="confort_8cpp.html#aecd1b621d970d43ce4a9988c959c6c65">   82</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="confort_8cpp.html#aecd1b621d970d43ce4a9988c959c6c65">fijarVentilador</a>(<span class="keywordtype">bool</span> on) {</div>
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span>  <span class="keywordflow">if</span> (on != <a class="code hl_variable" href="confort_8cpp.html#a5332d02d82dacdfb5c6dc01cb428b013">encendido</a>) {</div>
+<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span>    <a class="code hl_variable" href="confort_8cpp.html#a701bb789f0a4d749c73361e5151581f1">ultimoCambio</a> = millis();</div>
+<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span>    <a class="code hl_variable" href="confort_8cpp.html#a6a868ff9b8b426e69aa76c6972095d0b">primerCambio</a> = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span>  }</div>
+<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span>  <a class="code hl_variable" href="confort_8cpp.html#a5332d02d82dacdfb5c6dc01cb428b013">encendido</a> = on;</div>
+<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span>  digitalWrite(<a class="code hl_define" href="config_8h.html#a4f91ce5895190ce91dd6c8a25a603fcb">PIN_FAN</a>, on ? <a class="code hl_define" href="confort_8cpp.html#a53aba0672d348422149c71ba051f36a5">RELE_ON</a> : <a class="code hl_define" href="confort_8cpp.html#aaa9994f80e6409feee2e99b1be0caa27">RELE_OFF</a>);</div>
+<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span>}</div>
+</div>
+<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span> </div>
+<div class="foldopen" id="foldopen00091" data-start="{" data-end="}">
+<div class="line"><a id="l00091" name="l00091"></a><span class="lineno"><a class="line" href="confort_8cpp.html#a33ee25aee383dfc6cd0d4dd7b282a631">   91</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="confort_8cpp.html#a33ee25aee383dfc6cd0d4dd7b282a631">controlarVentilador</a>(<span class="keywordtype">float</span> pmv, uint8_t ingresos) {</div>
+<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span>  <span class="keywordflow">if</span> (isnan(pmv)) <span class="keywordflow">return</span>;</div>
+<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span> </div>
+<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span>  <span class="keywordtype">bool</span> deseado;</div>
+<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span>  <span class="keywordflow">if</span> (pmv &gt; <a class="code hl_define" href="config_8h.html#aad4411f692f3f89426a66149aa5f71c4">PMV_CALOR</a> || (<a class="code hl_variable" href="confort_8cpp.html#a3ab248fd7dcb978f47d09405acf555c6">porCalor</a> &amp;&amp; pmv &gt;= <a class="code hl_define" href="config_8h.html#aa3d2f4a1cd23f3863e11ca0fcae11fe9">PMV_APAGAR</a>)) {</div>
+<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span>    deseado = <span class="keyword">true</span>;                                 <span class="comment">// Calor</span></div>
+<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span>    <a class="code hl_variable" href="confort_8cpp.html#a3ab248fd7dcb978f47d09405acf555c6">porCalor</a> = <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span>  } <span class="keywordflow">else</span> {</div>
+<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span>    <a class="code hl_variable" href="confort_8cpp.html#a3ab248fd7dcb978f47d09405acf555c6">porCalor</a> = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span>    <span class="keywordflow">if</span> (pmv &gt;= <a class="code hl_define" href="config_8h.html#a6d6c757356756927c08a0efeae8eb0f2">PMV_FRIO</a>) {</div>
+<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span>      deseado = (ingresos &gt;= <a class="code hl_define" href="config_8h.html#aa6722c9389c6145f17f0296188d753cd">INGRESOS_VENTILAR</a>);   <span class="comment">// Cómodo: circular aire si hubo muchos ingresos</span></div>
+<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span>    } <span class="keywordflow">else</span> {</div>
+<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span>      deseado = <span class="keyword">false</span>;                              <span class="comment">// Frío: no hay calefacción</span></div>
+<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span>    }</div>
+<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span>  }</div>
+<div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span> </div>
+<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span>  <span class="comment">// Un relé tiene vida limitada: no se cambia antes de T_MIN_RELE desde el último cambio.</span></div>
+<div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span>  <span class="keywordflow">if</span> (deseado != <a class="code hl_variable" href="confort_8cpp.html#a5332d02d82dacdfb5c6dc01cb428b013">encendido</a> &amp;&amp; !<a class="code hl_variable" href="confort_8cpp.html#a6a868ff9b8b426e69aa76c6972095d0b">primerCambio</a> &amp;&amp; millis() - <a class="code hl_variable" href="confort_8cpp.html#a701bb789f0a4d749c73361e5151581f1">ultimoCambio</a> &lt; <a class="code hl_define" href="config_8h.html#a4d4acbd18971624fb1e4638784f0b5d1">T_MIN_RELE</a>) <span class="keywordflow">return</span>;</div>
+<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span>  <a class="code hl_function" href="confort_8cpp.html#aecd1b621d970d43ce4a9988c959c6c65">fijarVentilador</a>(deseado);</div>
+<div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span>}</div>
+</div>
+<div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span> </div>
+<div class="foldopen" id="foldopen00112" data-start="{" data-end="}">
+<div class="line"><a id="l00112" name="l00112"></a><span class="lineno"><a class="line" href="confort_8cpp.html#a2e0fe75b593524542c9fa611b85d299b">  112</a></span><span class="keywordtype">bool</span> <a class="code hl_function" href="confort_8cpp.html#a2e0fe75b593524542c9fa611b85d299b">ventiladorEncendido</a>() {</div>
+<div class="line"><a id="l00113" name="l00113"></a><span class="lineno">  113</span>  <span class="keywordflow">return</span> <a class="code hl_variable" href="confort_8cpp.html#a5332d02d82dacdfb5c6dc01cb428b013">encendido</a>;</div>
+<div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span>}</div>
+</div>
+<div class="ttc" id="aconfig_8h_html"><div class="ttname"><a href="config_8h.html">config.h</a></div><div class="ttdoc">Pines, tiempos y límites del sistema, reunidos en un solo lugar.</div></div>
+<div class="ttc" id="aconfig_8h_html_a4d4acbd18971624fb1e4638784f0b5d1"><div class="ttname"><a href="config_8h.html#a4d4acbd18971624fb1e4638784f0b5d1">T_MIN_RELE</a></div><div class="ttdeci">#define T_MIN_RELE</div><div class="ttdoc">Tiempo mínimo entre cambios del relé (ms), para no desgastar los contactos.</div><div class="ttdef"><b>Definición</b> <a href="config_8h_source.html#l00085">config.h:85</a></div></div>
+<div class="ttc" id="aconfig_8h_html_a4f91ce5895190ce91dd6c8a25a603fcb"><div class="ttname"><a href="config_8h.html#a4f91ce5895190ce91dd6c8a25a603fcb">PIN_FAN</a></div><div class="ttdeci">#define PIN_FAN</div><div class="ttdoc">Entrada IN del módulo relé que enciende el ventilador de 12 V.</div><div class="ttdef"><b>Definición</b> <a href="config_8h_source.html#l00038">config.h:38</a></div></div>
+<div class="ttc" id="aconfig_8h_html_a6d6c757356756927c08a0efeae8eb0f2"><div class="ttname"><a href="config_8h.html#a6d6c757356756927c08a0efeae8eb0f2">PMV_FRIO</a></div><div class="ttdeci">#define PMV_FRIO</div><div class="ttdoc">Debajo de este valor se avisa frío.</div><div class="ttdef"><b>Definición</b> <a href="config_8h_source.html#l00081">config.h:81</a></div></div>
+<div class="ttc" id="aconfig_8h_html_aa3d2f4a1cd23f3863e11ca0fcae11fe9"><div class="ttname"><a href="config_8h.html#aa3d2f4a1cd23f3863e11ca0fcae11fe9">PMV_APAGAR</a></div><div class="ttdeci">#define PMV_APAGAR</div><div class="ttdoc">Debajo de este valor se apaga (margen).</div><div class="ttdef"><b>Definición</b> <a href="config_8h_source.html#l00080">config.h:80</a></div></div>
+<div class="ttc" id="aconfig_8h_html_aa6722c9389c6145f17f0296188d753cd"><div class="ttname"><a href="config_8h.html#aa6722c9389c6145f17f0296188d753cd">INGRESOS_VENTILAR</a></div><div class="ttdeci">#define INGRESOS_VENTILAR</div><div class="ttdoc">Ingresos del día a partir de los cuales se ventila aunque esté cómodo.</div><div class="ttdef"><b>Definición</b> <a href="config_8h_source.html#l00083">config.h:83</a></div></div>
+<div class="ttc" id="aconfig_8h_html_aad4411f692f3f89426a66149aa5f71c4"><div class="ttname"><a href="config_8h.html#aad4411f692f3f89426a66149aa5f71c4">PMV_CALOR</a></div><div class="ttdeci">#define PMV_CALOR</div><div class="ttdoc">Encima de este valor se prende el ventilador.</div><div class="ttdef"><b>Definición</b> <a href="config_8h_source.html#l00079">config.h:79</a></div></div>
+<div class="ttc" id="aconfort_8cpp_html_a2e0fe75b593524542c9fa611b85d299b"><div class="ttname"><a href="confort_8cpp.html#a2e0fe75b593524542c9fa611b85d299b">ventiladorEncendido</a></div><div class="ttdeci">bool ventiladorEncendido()</div><div class="ttdoc">true si el ventilador está encendido.</div><div class="ttdef"><b>Definición</b> <a href="#l00112">confort.cpp:112</a></div></div>
+<div class="ttc" id="aconfort_8cpp_html_a33ee25aee383dfc6cd0d4dd7b282a631"><div class="ttname"><a href="confort_8cpp.html#a33ee25aee383dfc6cd0d4dd7b282a631">controlarVentilador</a></div><div class="ttdeci">void controlarVentilador(float pmv, uint8_t ingresos)</div><div class="ttdoc">Decide si el ventilador debe estar encendido según el PMV.</div><div class="ttdef"><b>Definición</b> <a href="#l00091">confort.cpp:91</a></div></div>
+<div class="ttc" id="aconfort_8cpp_html_a3ab248fd7dcb978f47d09405acf555c6"><div class="ttname"><a href="confort_8cpp.html#a3ab248fd7dcb978f47d09405acf555c6">porCalor</a></div><div class="ttdeci">static bool porCalor</div><div class="ttdef"><b>Definición</b> <a href="#l00010">confort.cpp:10</a></div></div>
+<div class="ttc" id="aconfort_8cpp_html_a5332d02d82dacdfb5c6dc01cb428b013"><div class="ttname"><a href="confort_8cpp.html#a5332d02d82dacdfb5c6dc01cb428b013">encendido</a></div><div class="ttdeci">static bool encendido</div><div class="ttdef"><b>Definición</b> <a href="#l00009">confort.cpp:9</a></div></div>
+<div class="ttc" id="aconfort_8cpp_html_a53aba0672d348422149c71ba051f36a5"><div class="ttname"><a href="confort_8cpp.html#a53aba0672d348422149c71ba051f36a5">RELE_ON</a></div><div class="ttdeci">#define RELE_ON</div><div class="ttdef"><b>Definición</b> <a href="#l00068">confort.cpp:68</a></div></div>
+<div class="ttc" id="aconfort_8cpp_html_a6a868ff9b8b426e69aa76c6972095d0b"><div class="ttname"><a href="confort_8cpp.html#a6a868ff9b8b426e69aa76c6972095d0b">primerCambio</a></div><div class="ttdeci">static bool primerCambio</div><div class="ttdef"><b>Definición</b> <a href="#l00012">confort.cpp:12</a></div></div>
+<div class="ttc" id="aconfort_8cpp_html_a701bb789f0a4d749c73361e5151581f1"><div class="ttname"><a href="confort_8cpp.html#a701bb789f0a4d749c73361e5151581f1">ultimoCambio</a></div><div class="ttdeci">static unsigned long ultimoCambio</div><div class="ttdef"><b>Definición</b> <a href="#l00011">confort.cpp:11</a></div></div>
+<div class="ttc" id="aconfort_8cpp_html_aaa9994f80e6409feee2e99b1be0caa27"><div class="ttname"><a href="confort_8cpp.html#aaa9994f80e6409feee2e99b1be0caa27">RELE_OFF</a></div><div class="ttdeci">#define RELE_OFF</div><div class="ttdef"><b>Definición</b> <a href="#l00069">confort.cpp:69</a></div></div>
+<div class="ttc" id="aconfort_8cpp_html_aad3cd7e01a40100163e1033302d8694e"><div class="ttname"><a href="confort_8cpp.html#aad3cd7e01a40100163e1033302d8694e">iniciarVentilador</a></div><div class="ttdeci">void iniciarVentilador()</div><div class="ttdoc">Deja el pin del relé como salida, con el ventilador apagado.</div><div class="ttdef"><b>Definición</b> <a href="#l00075">confort.cpp:75</a></div></div>
+<div class="ttc" id="aconfort_8cpp_html_ad0516db1c5b8003b8a80f6f475837f8c"><div class="ttname"><a href="confort_8cpp.html#ad0516db1c5b8003b8a80f6f475837f8c">calcularPMV</a></div><div class="ttdeci">float calcularPMV(float ta, float tr, float vel, float rh, float met, float clo)</div><div class="ttdoc">Calcula el PMV según el modelo de Fanger (ISO 7730).</div><div class="ttdef"><b>Definición</b> <a href="#l00014">confort.cpp:14</a></div></div>
+<div class="ttc" id="aconfort_8cpp_html_ae79f6cd3dc8b3ba19054c0990c247d23"><div class="ttname"><a href="confort_8cpp.html#ae79f6cd3dc8b3ba19054c0990c247d23">calcularPPD</a></div><div class="ttdeci">float calcularPPD(float pmv)</div><div class="ttdoc">Porcentaje estimado de personas inconformes.</div><div class="ttdef"><b>Definición</b> <a href="#l00062">confort.cpp:62</a></div></div>
+<div class="ttc" id="aconfort_8cpp_html_aecd1b621d970d43ce4a9988c959c6c65"><div class="ttname"><a href="confort_8cpp.html#aecd1b621d970d43ce4a9988c959c6c65">fijarVentilador</a></div><div class="ttdeci">void fijarVentilador(bool on)</div><div class="ttdoc">Enciende o apaga el ventilador de inmediato (se usa si falla el DHT11).</div><div class="ttdef"><b>Definición</b> <a href="#l00082">confort.cpp:82</a></div></div>
+<div class="ttc" id="aconfort_8h_html"><div class="ttname"><a href="confort_8h.html">confort.h</a></div><div class="ttdoc">Cálculo del confort térmico (PMV y PPD, modelo de Fanger) y control del ventilador.</div></div>
+</div><!-- fragment --></div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="confort_8cpp.html">confort.cpp</a></li>
+    <li class="footer">Generado por <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

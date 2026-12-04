@@ -1,0 +1,27 @@
+var searchData=
+[
+  ['s0_5finicio_0',['S0_INICIO',['../fsm_8h.html#a9d4630b1e0c310d9b8c562abd8114c49a7cabab9471d14595e3aadfe75e8b57ab',1,'fsm.h']]],
+  ['s1_5flectura_5frfid_1',['S1_LECTURA_RFID',['../fsm_8h.html#a9d4630b1e0c310d9b8c562abd8114c49a77246faef65e317b42afb7e935611d56',1,'fsm.h']]],
+  ['s2_5fvalidar_5fclave_2',['S2_VALIDAR_CLAVE',['../fsm_8h.html#a9d4630b1e0c310d9b8c562abd8114c49aae9b5b0e3c06d6b82483bde469972429',1,'fsm.h']]],
+  ['s3_5fcargar_5fperfil_3',['S3_CARGAR_PERFIL',['../fsm_8h.html#a9d4630b1e0c310d9b8c562abd8114c49a95d89fb9212f74797d66ee265dd27271',1,'fsm.h']]],
+  ['s4_5fautorizado_4',['S4_AUTORIZADO',['../fsm_8h.html#a9d4630b1e0c310d9b8c562abd8114c49a03bbed176fb60ef17e76ca69f369aec3',1,'fsm.h']]],
+  ['s5_5fpuerta_5fabierta_5',['S5_PUERTA_ABIERTA',['../fsm_8h.html#a9d4630b1e0c310d9b8c562abd8114c49a77df5c8a290513ba85a7bf633c0ed407',1,'fsm.h']]],
+  ['s6_5falarma_6',['S6_ALARMA',['../fsm_8h.html#a9d4630b1e0c310d9b8c562abd8114c49a1c428fd3b1d40320655709f727ddb633',1,'fsm.h']]],
+  ['s7_5fincorrecto_7',['S7_INCORRECTO',['../fsm_8h.html#a9d4630b1e0c310d9b8c562abd8114c49a9c81a20111cd1ea7978a225d5422e341',1,'fsm.h']]],
+  ['s8_5fbloqueado_8',['S8_BLOQUEADO',['../fsm_8h.html#a9d4630b1e0c310d9b8c562abd8114c49a4cbf46cf748ed36a5b39cc00b0ae98f1',1,'fsm.h']]],
+  ['s9_5fcambio_5fclave_9',['S9_CAMBIO_CLAVE',['../fsm_8h.html#a9d4630b1e0c310d9b8c562abd8114c49a588c101dcbc6c2540d6380812aabcdd8',1,'fsm.h']]],
+  ['saliralarma_10',['salirAlarma',['../fsm_8cpp.html#a25265b48b37ca6272323b8d20b3df3b4',1,'fsm.cpp']]],
+  ['salirautorizado_11',['salirAutorizado',['../fsm_8cpp.html#af5f2283da833868a72ee63736b462b39',1,'fsm.cpp']]],
+  ['salirbloqueado_12',['salirBloqueado',['../fsm_8cpp.html#a8e8ec305ff5b8b975715a146ef9b589b',1,'fsm.cpp']]],
+  ['salircambioclave_13',['salirCambioClave',['../fsm_8cpp.html#a4b92a4927816cdf12b8e09edca905c89',1,'fsm.cpp']]],
+  ['salirincorrecto_14',['salirIncorrecto',['../fsm_8cpp.html#afa9838b6927210907db98edd830e9e27',1,'fsm.cpp']]],
+  ['salirinicio_15',['salirInicio',['../fsm_8cpp.html#a856709c67374a0765e1e3496a041980e',1,'fsm.cpp']]],
+  ['salirpuertaabierta_16',['salirPuertaAbierta',['../fsm_8cpp.html#a8ea74135a464cae5e2b44da0dba98617',1,'fsm.cpp']]],
+  ['salirvalidarclave_17',['salirValidarClave',['../fsm_8cpp.html#a0e608f4f2eedc018f5e97ef435b80b21',1,'fsm.cpp']]],
+  ['segundosrestantes_18',['segundosRestantes',['../tareas_8cpp.html#a869583a3ac75aa48ad31b9eeb2174716',1,'segundosRestantes(Temporizador t):&#160;tareas.cpp'],['../tareas_8h.html#a869583a3ac75aa48ad31b9eeb2174716',1,'segundosRestantes(Temporizador t):&#160;tareas.cpp']]],
+  ['sensores_2ecpp_19',['sensores.cpp',['../sensores_8cpp.html',1,'']]],
+  ['sensores_2eh_20',['sensores.h',['../sensores_8h.html',1,'']]],
+  ['setup_21',['setup',['../main_8ino.html#a4fc01d736fe50cf5b977f755b675f11d',1,'main.ino']]],
+  ['sirena_22',['sirena',['../interfaz_8cpp.html#a5893ece4f102d04a75948a3414a5ffd2',1,'sirena():&#160;interfaz.cpp'],['../interfaz_8h.html#a5893ece4f102d04a75948a3414a5ffd2',1,'sirena():&#160;interfaz.cpp']]],
+  ['sumaringreso_23',['sumarIngreso',['../tareas_8cpp.html#a01a5d7c4ac7e8ee45962c77d96599f88',1,'sumarIngreso():&#160;tareas.cpp'],['../tareas_8h.html#a01a5d7c4ac7e8ee45962c77d96599f88',1,'sumarIngreso():&#160;tareas.cpp']]]
+];

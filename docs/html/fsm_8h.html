@@ -1,0 +1,330 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Sistema de Confort Térmico con Control de Acceso: Referencia del archivo fsm.h</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Sistema de Confort Térmico con Control de Acceso
+   </div>
+   <div id="projectbrief">Arduino Mega 2560 - Arquitectura Computacional, Universidad del Cauca</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generado por Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Buscar" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('fsm_8h.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Cargando...</div>
+<div class="SRStatus" id="Searching">Buscando...</div>
+<div class="SRStatus" id="NoMatches">Nada coincide</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">Referencia del archivo fsm.h</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Máquina de estados del control de acceso (StateMachineLib) y manejo del teclado.  
+<a href="#details">Más...</a></p>
+<div class="textblock"><code>#include &lt;Arduino.h&gt;</code><br />
+</div>
+<p><a href="fsm_8h_source.html">Ir al código fuente de este archivo.</a></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-enum-members" class="groupheader"><a id="enum-members" name="enum-members"></a>
+Enumeraciones</h2></td></tr>
+<tr class="memitem:a9d4630b1e0c310d9b8c562abd8114c49" id="r_a9d4630b1e0c310d9b8c562abd8114c49"><td class="memItemLeft">enum &#160;</td><td class="memItemRight"><a class="el" href="#a9d4630b1e0c310d9b8c562abd8114c49">Estado</a> { <br />
+&#160;&#160;<a class="el" href="#a9d4630b1e0c310d9b8c562abd8114c49a7cabab9471d14595e3aadfe75e8b57ab">S0_INICIO</a>
+, <a class="el" href="#a9d4630b1e0c310d9b8c562abd8114c49a77246faef65e317b42afb7e935611d56">S1_LECTURA_RFID</a>
+, <a class="el" href="#a9d4630b1e0c310d9b8c562abd8114c49aae9b5b0e3c06d6b82483bde469972429">S2_VALIDAR_CLAVE</a>
+, <a class="el" href="#a9d4630b1e0c310d9b8c562abd8114c49a95d89fb9212f74797d66ee265dd27271">S3_CARGAR_PERFIL</a>
+, <br />
+&#160;&#160;<a class="el" href="#a9d4630b1e0c310d9b8c562abd8114c49a03bbed176fb60ef17e76ca69f369aec3">S4_AUTORIZADO</a>
+, <a class="el" href="#a9d4630b1e0c310d9b8c562abd8114c49a77df5c8a290513ba85a7bf633c0ed407">S5_PUERTA_ABIERTA</a>
+, <a class="el" href="#a9d4630b1e0c310d9b8c562abd8114c49a1c428fd3b1d40320655709f727ddb633">S6_ALARMA</a>
+, <a class="el" href="#a9d4630b1e0c310d9b8c562abd8114c49a9c81a20111cd1ea7978a225d5422e341">S7_INCORRECTO</a>
+, <br />
+&#160;&#160;<a class="el" href="#a9d4630b1e0c310d9b8c562abd8114c49a4cbf46cf748ed36a5b39cc00b0ae98f1">S8_BLOQUEADO</a>
+, <a class="el" href="#a9d4630b1e0c310d9b8c562abd8114c49a588c101dcbc6c2540d6380812aabcdd8">S9_CAMBIO_CLAVE</a>
+, <a class="el" href="#a9d4630b1e0c310d9b8c562abd8114c49ac29f43ff912d044fcae451aac2686636">NUM_ESTADOS</a>
+<br />
+ }</td></tr>
+<tr class="memdesc:a9d4630b1e0c310d9b8c562abd8114c49"><td class="mdescLeft">&#160;</td><td class="mdescRight">Estados del control de acceso.  <a href="#a9d4630b1e0c310d9b8c562abd8114c49">Más...</a><br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
+Funciones</h2></td></tr>
+<tr class="memitem:aaadbe497ea1b1dfb5be550de8f0b80ad" id="r_aaadbe497ea1b1dfb5be550de8f0b80ad"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#aaadbe497ea1b1dfb5be550de8f0b80ad">iniciarFSM</a> ()</td></tr>
+<tr class="memdesc:aaadbe497ea1b1dfb5be550de8f0b80ad"><td class="mdescLeft">&#160;</td><td class="mdescRight">Crea los estados y transiciones y arranca en INICIO.  <br /></td></tr>
+<tr class="memitem:a4aae8aa0f4b9a32516ea974de6576b7d" id="r_a4aae8aa0f4b9a32516ea974de6576b7d"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a4aae8aa0f4b9a32516ea974de6576b7d">actualizarFSM</a> ()</td></tr>
+<tr class="memdesc:a4aae8aa0f4b9a32516ea974de6576b7d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Revisa si toca cambiar de estado.  <br /></td></tr>
+<tr class="memitem:ae2566335c0e835b9dc7d9b4bc35e064c" id="r_ae2566335c0e835b9dc7d9b4bc35e064c"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ae2566335c0e835b9dc7d9b4bc35e064c">procesarTeclado</a> ()</td></tr>
+<tr class="memdesc:ae2566335c0e835b9dc7d9b4bc35e064c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Lee el teclado y procesa la tecla según el estado.  <br /></td></tr>
+<tr class="memitem:aa7ba322849ba015ad0e952d6b59bfb26" id="r_aa7ba322849ba015ad0e952d6b59bfb26"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#aa7ba322849ba015ad0e952d6b59bfb26">actualizarPantalla</a> ()</td></tr>
+<tr class="memdesc:aa7ba322849ba015ad0e952d6b59bfb26"><td class="mdescLeft">&#160;</td><td class="mdescRight">Escribe en la pantalla lo que corresponde al estado actual (lo llama taskLCD).  <br /></td></tr>
+<tr class="memitem:ac15b29af004138c2c963bf39f96da2eb" id="r_ac15b29af004138c2c963bf39f96da2eb"><td class="memItemLeft">const char *&#160;</td><td class="memItemRight"><a class="el" href="#ac15b29af004138c2c963bf39f96da2eb">nombreEstado</a> ()</td></tr>
+<tr class="memdesc:ac15b29af004138c2c963bf39f96da2eb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Nombre del estado actual, para el monitor serie.  <br /></td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Descripción detallada</h2>
+<div class="textblock"><p>Máquina de estados del control de acceso (StateMachineLib) y manejo del teclado. </p>
+<p>Diez estados (Tabla 8 del informe). El sistema siempre está en uno solo, y cambia cuando se cumple una condición concreta: una tarjeta, una clave, la puerta o un temporizador. </p>
+
+<p class="definition">Definición en el archivo <a class="el" href="fsm_8h_source.html">fsm.h</a>.</p>
+</div><a name="doc-enum-members" id="doc-enum-members"></a><h2 id="header-doc-enum-members" class="groupheader">Documentación de enumeraciones</h2>
+<a id="a9d4630b1e0c310d9b8c562abd8114c49" name="a9d4630b1e0c310d9b8c562abd8114c49"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9d4630b1e0c310d9b8c562abd8114c49">&#9670;&#160;</a></span>Estado</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="#a9d4630b1e0c310d9b8c562abd8114c49">Estado</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Estados del control de acceso. </p>
+<p>Entre corchetes, el código que muestra la pantalla. </p>
+<table class="fieldtable">
+<tr><th colspan="2">Valores de enumeraciones</th></tr><tr><td class="fieldname"><a id="a9d4630b1e0c310d9b8c562abd8114c49a7cabab9471d14595e3aadfe75e8b57ab" name="a9d4630b1e0c310d9b8c562abd8114c49a7cabab9471d14595e3aadfe75e8b57ab"></a>S0_INICIO&#160;</td><td class="fielddoc"><p>[IDLE] Espera una tarjeta </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a9d4630b1e0c310d9b8c562abd8114c49a77246faef65e317b42afb7e935611d56" name="a9d4630b1e0c310d9b8c562abd8114c49a77246faef65e317b42afb7e935611d56"></a>S1_LECTURA_RFID&#160;</td><td class="fielddoc"><p>[IDLE] Valida la tarjeta y el horario </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a9d4630b1e0c310d9b8c562abd8114c49aae9b5b0e3c06d6b82483bde469972429" name="a9d4630b1e0c310d9b8c562abd8114c49aae9b5b0e3c06d6b82483bde469972429"></a>S2_VALIDAR_CLAVE&#160;</td><td class="fielddoc"><p>[IDLE] Pide la clave </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a9d4630b1e0c310d9b8c562abd8114c49a95d89fb9212f74797d66ee265dd27271" name="a9d4630b1e0c310d9b8c562abd8114c49a95d89fb9212f74797d66ee265dd27271"></a>S3_CARGAR_PERFIL&#160;</td><td class="fielddoc"><p>[IDLE] Carga met/clo y revisa los usos de la clave </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a9d4630b1e0c310d9b8c562abd8114c49a03bbed176fb60ef17e76ca69f369aec3" name="a9d4630b1e0c310d9b8c562abd8114c49a03bbed176fb60ef17e76ca69f369aec3"></a>S4_AUTORIZADO&#160;</td><td class="fielddoc"><p>[OPEN] Puede abrir la puerta </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a9d4630b1e0c310d9b8c562abd8114c49a77df5c8a290513ba85a7bf633c0ed407" name="a9d4630b1e0c310d9b8c562abd8114c49a77df5c8a290513ba85a7bf633c0ed407"></a>S5_PUERTA_ABIERTA&#160;</td><td class="fielddoc"><p>[OPEN] Puerta abierta, cuenta para cerrar </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a9d4630b1e0c310d9b8c562abd8114c49a1c428fd3b1d40320655709f727ddb633" name="a9d4630b1e0c310d9b8c562abd8114c49a1c428fd3b1d40320655709f727ddb633"></a>S6_ALARMA&#160;</td><td class="fielddoc"><p>[ALR] Intrusión, ruido o puerta abierta mucho tiempo </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a9d4630b1e0c310d9b8c562abd8114c49a9c81a20111cd1ea7978a225d5422e341" name="a9d4630b1e0c310d9b8c562abd8114c49a9c81a20111cd1ea7978a225d5422e341"></a>S7_INCORRECTO&#160;</td><td class="fielddoc"><p>[ERR] Tarjeta, horario o clave inválidos </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a9d4630b1e0c310d9b8c562abd8114c49a4cbf46cf748ed36a5b39cc00b0ae98f1" name="a9d4630b1e0c310d9b8c562abd8114c49a4cbf46cf748ed36a5b39cc00b0ae98f1"></a>S8_BLOQUEADO&#160;</td><td class="fielddoc"><p>[ALR] Bloqueo por 3 intentos fallidos </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a9d4630b1e0c310d9b8c562abd8114c49a588c101dcbc6c2540d6380812aabcdd8" name="a9d4630b1e0c310d9b8c562abd8114c49a588c101dcbc6c2540d6380812aabcdd8"></a>S9_CAMBIO_CLAVE&#160;</td><td class="fielddoc"><p>[IDLE] Cambio obligatorio de clave </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a9d4630b1e0c310d9b8c562abd8114c49ac29f43ff912d044fcae451aac2686636" name="a9d4630b1e0c310d9b8c562abd8114c49ac29f43ff912d044fcae451aac2686636"></a>NUM_ESTADOS&#160;</td><td class="fielddoc"></td></tr>
+</table>
+
+<p class="definition">Definición en la línea <a class="el" href="fsm_8h_source.html#l00015">15</a> del archivo <a class="el" href="fsm_8h_source.html">fsm.h</a>.</p>
+
+</div>
+</div>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Documentación de funciones</h2>
+<a id="a4aae8aa0f4b9a32516ea974de6576b7d" name="a4aae8aa0f4b9a32516ea974de6576b7d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4aae8aa0f4b9a32516ea974de6576b7d">&#9670;&#160;</a></span>actualizarFSM()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void actualizarFSM </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Revisa si toca cambiar de estado. </p>
+<p>Se llama en cada vuelta de <a class="el" href="main_8ino.html#afe461d27b9c48d5921c00d521181f12f" title="Ciclo principal: teclado, tareas y máquina de estados.">loop()</a>. </p>
+
+<p class="definition">Definición en la línea <a class="el" href="fsm_8cpp_source.html#l00330">330</a> del archivo <a class="el" href="fsm_8cpp_source.html">fsm.cpp</a>.</p>
+
+</div>
+</div>
+<a id="aa7ba322849ba015ad0e952d6b59bfb26" name="aa7ba322849ba015ad0e952d6b59bfb26"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa7ba322849ba015ad0e952d6b59bfb26">&#9670;&#160;</a></span>actualizarPantalla()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void actualizarPantalla </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Escribe en la pantalla lo que corresponde al estado actual (lo llama taskLCD). </p>
+
+<p class="definition">Definición en la línea <a class="el" href="fsm_8cpp_source.html#l00438">438</a> del archivo <a class="el" href="fsm_8cpp_source.html">fsm.cpp</a>.</p>
+
+</div>
+</div>
+<a id="aaadbe497ea1b1dfb5be550de8f0b80ad" name="aaadbe497ea1b1dfb5be550de8f0b80ad"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aaadbe497ea1b1dfb5be550de8f0b80ad">&#9670;&#160;</a></span>iniciarFSM()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void iniciarFSM </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Crea los estados y transiciones y arranca en INICIO. </p>
+
+<p class="definition">Definición en la línea <a class="el" href="fsm_8cpp_source.html#l00260">260</a> del archivo <a class="el" href="fsm_8cpp_source.html">fsm.cpp</a>.</p>
+
+</div>
+</div>
+<a id="ac15b29af004138c2c963bf39f96da2eb" name="ac15b29af004138c2c963bf39f96da2eb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac15b29af004138c2c963bf39f96da2eb">&#9670;&#160;</a></span>nombreEstado()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const char * nombreEstado </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Nombre del estado actual, para el monitor serie. </p>
+
+<p class="definition">Definición en la línea <a class="el" href="fsm_8cpp_source.html#l00337">337</a> del archivo <a class="el" href="fsm_8cpp_source.html">fsm.cpp</a>.</p>
+
+</div>
+</div>
+<a id="ae2566335c0e835b9dc7d9b4bc35e064c" name="ae2566335c0e835b9dc7d9b4bc35e064c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae2566335c0e835b9dc7d9b4bc35e064c">&#9670;&#160;</a></span>procesarTeclado()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void procesarTeclado </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Lee el teclado y procesa la tecla según el estado. </p>
+<p>Se llama directamente en <a class="el" href="main_8ino.html#afe461d27b9c48d5921c00d521181f12f" title="Ciclo principal: teclado, tareas y máquina de estados.">loop()</a>: la librería Keypad no frena el programa y así no se pierde ninguna tecla. </p>
+
+<p class="definition">Definición en la línea <a class="el" href="fsm_8cpp_source.html#l00413">413</a> del archivo <a class="el" href="fsm_8cpp_source.html">fsm.cpp</a>.</p>
+
+</div>
+</div>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="fsm_8h.html">fsm.h</a></li>
+    <li class="footer">Generado por <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

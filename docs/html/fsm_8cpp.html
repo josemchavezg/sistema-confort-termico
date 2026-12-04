@@ -1,0 +1,2194 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Sistema de Confort Térmico con Control de Acceso: Referencia del archivo fsm.cpp</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Sistema de Confort Térmico con Control de Acceso
+   </div>
+   <div id="projectbrief">Arduino Mega 2560 - Arquitectura Computacional, Universidad del Cauca</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generado por Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Buscar" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('fsm_8cpp.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Cargando...</div>
+<div class="SRStatus" id="Searching">Buscando...</div>
+<div class="SRStatus" id="NoMatches">Nada coincide</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">Referencia del archivo fsm.cpp</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Implementación de la máquina de estados y del teclado.  
+<a href="#details">Más...</a></p>
+<div class="textblock"><code>#include &quot;<a class="el" href="fsm_8h_source.html">fsm.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="config_8h_source.html">config.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="tareas_8h_source.html">tareas.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="sensores_8h_source.html">sensores.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="perfiles_8h_source.html">perfiles.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="interfaz_8h_source.html">interfaz.h</a>&quot;</code><br />
+<code>#include &lt;StateMachineLib.h&gt;</code><br />
+<code>#include &lt;Keypad.h&gt;</code><br />
+</div>
+<p><a href="fsm_8cpp_source.html">Ir al código fuente de este archivo.</a></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-define-members" class="groupheader"><a id="define-members" name="define-members"></a>
+defines</h2></td></tr>
+<tr class="memitem:ad950862c4c16e9cfe1e69d586427a937" id="r_ad950862c4c16e9cfe1e69d586427a937"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#ad950862c4c16e9cfe1e69d586427a937">NUM_TRANSICIONES</a>&#160;&#160;&#160;23</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-enum-members" class="groupheader"><a id="enum-members" name="enum-members"></a>
+Enumeraciones</h2></td></tr>
+<tr class="memitem:a9112264cf2945573eb079b99e33c4ead" id="r_a9112264cf2945573eb079b99e33c4ead"><td class="memItemLeft">enum &#160;</td><td class="memItemRight"><a class="el" href="#a9112264cf2945573eb079b99e33c4ead">MotivoError</a> { <a class="el" href="#a9112264cf2945573eb079b99e33c4eadabc63c75d9511272154da0b77d7f1dc7b">ERR_TARJETA</a>
+, <a class="el" href="#a9112264cf2945573eb079b99e33c4eada6c5d360915b1ab603f87f43bf6c2f301">ERR_HORARIO</a>
+, <a class="el" href="#a9112264cf2945573eb079b99e33c4eada4641661ec79f9e62a54c1265a0e4ac12">ERR_CLAVE</a>
+ }</td></tr>
+<tr class="memitem:a9c6ad6598d18ce4c5c77e87397d893cb" id="r_a9c6ad6598d18ce4c5c77e87397d893cb"><td class="memItemLeft">enum &#160;</td><td class="memItemRight"><a class="el" href="#a9c6ad6598d18ce4c5c77e87397d893cb">MotivoAlarma</a> { <a class="el" href="#a9c6ad6598d18ce4c5c77e87397d893cba8ffa42ee7e4fd87e1a86d3b6c62416da">ALR_INTRUSION</a>
+, <a class="el" href="#a9c6ad6598d18ce4c5c77e87397d893cbaa7a149913673e80cc20ebb17e74f8cff">ALR_RUIDO</a>
+, <a class="el" href="#a9c6ad6598d18ce4c5c77e87397d893cbadd52116baa31a1ec96202c27a19c1690">ALR_PUERTA</a>
+ }</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
+Funciones</h2></td></tr>
+<tr class="memitem:a5e8c3adb73e5c51c621e45773efd54b6" id="r_a5e8c3adb73e5c51c621e45773efd54b6"><td class="memItemLeft">static Keypad&#160;</td><td class="memItemRight"><a class="el" href="#a5e8c3adb73e5c51c621e45773efd54b6">teclado</a> (makeKeymap(<a class="el" href="#aba7294cca67dcb1876d319effac39ebf">teclas</a>), <a class="el" href="#aaa28bed3d69a3e9fe3d0c0dfc37338a0">filas</a>, <a class="el" href="#a68fb1ba1a80af14b313fefec64393561">columnas</a>, <a class="el" href="config_8h.html#a95543175f06a656d469694e2c346cef5">KEYPAD_FILAS</a>, <a class="el" href="config_8h.html#a0b395b6631681c13ed295e3c7ebad84e">KEYPAD_COLUMNAS</a>)</td></tr>
+<tr class="memitem:a0b4e86e140a0852e95ef36627c74d1b6" id="r_a0b4e86e140a0852e95ef36627c74d1b6"><td class="memItemLeft">static StateMachine&#160;</td><td class="memItemRight"><a class="el" href="#a0b4e86e140a0852e95ef36627c74d1b6">fsm</a> (<a class="el" href="fsm_8h.html#a9d4630b1e0c310d9b8c562abd8114c49ac29f43ff912d044fcae451aac2686636">NUM_ESTADOS</a>, <a class="el" href="#ad950862c4c16e9cfe1e69d586427a937">NUM_TRANSICIONES</a>)</td></tr>
+<tr class="memitem:abd8b29858c9d9b8c53d57fd2a653a4ac" id="r_abd8b29858c9d9b8c53d57fd2a653a4ac"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#abd8b29858c9d9b8c53d57fd2a653a4ac">borrarBuffer</a> ()</td></tr>
+<tr class="memitem:a385b2e2e7ebcc026889f959884b6d264" id="r_a385b2e2e7ebcc026889f959884b6d264"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#a385b2e2e7ebcc026889f959884b6d264">mostrarAviso</a> (const char *texto)</td></tr>
+<tr class="memitem:a54922f5b74b6c92f66564b3e8f87c444" id="r_a54922f5b74b6c92f66564b3e8f87c444"><td class="memItemLeft">static bool&#160;</td><td class="memItemRight"><a class="el" href="#a54922f5b74b6c92f66564b3e8f87c444">cPuertaAbierta</a> ()</td></tr>
+<tr class="memitem:a94276fefd8b08ad5f4197d83cebabe15" id="r_a94276fefd8b08ad5f4197d83cebabe15"><td class="memItemLeft">static bool&#160;</td><td class="memItemRight"><a class="el" href="#a94276fefd8b08ad5f4197d83cebabe15">cIntrusion</a> ()</td></tr>
+<tr class="memitem:ad00b8ae427dfc0517d6950ca99350681" id="r_ad00b8ae427dfc0517d6950ca99350681"><td class="memItemLeft">static bool&#160;</td><td class="memItemRight"><a class="el" href="#ad00b8ae427dfc0517d6950ca99350681">cPuertaCerrada</a> ()</td></tr>
+<tr class="memitem:a3fb1dfbb4f419e393d1aa379da19f1be" id="r_a3fb1dfbb4f419e393d1aa379da19f1be"><td class="memItemLeft">static bool&#160;</td><td class="memItemRight"><a class="el" href="#a3fb1dfbb4f419e393d1aa379da19f1be">cGolpe</a> ()</td></tr>
+<tr class="memitem:ac0cc9b504c5868f31ae79b4e907b45a4" id="r_ac0cc9b504c5868f31ae79b4e907b45a4"><td class="memItemLeft">static bool&#160;</td><td class="memItemRight"><a class="el" href="#ac0cc9b504c5868f31ae79b4e907b45a4">cTarjeta</a> ()</td></tr>
+<tr class="memitem:a3595db12552a04d696cb588dcd230803" id="r_a3595db12552a04d696cb588dcd230803"><td class="memItemLeft">static bool&#160;</td><td class="memItemRight"><a class="el" href="#a3595db12552a04d696cb588dcd230803">cRfidValida</a> ()</td></tr>
+<tr class="memitem:a8411cea428d5e1bebe5911bc839f4e63" id="r_a8411cea428d5e1bebe5911bc839f4e63"><td class="memItemLeft">static bool&#160;</td><td class="memItemRight"><a class="el" href="#a8411cea428d5e1bebe5911bc839f4e63">cRfidInvalida</a> ()</td></tr>
+<tr class="memitem:a026c45ede0083887a832276356790fdd" id="r_a026c45ede0083887a832276356790fdd"><td class="memItemLeft">static bool&#160;</td><td class="memItemRight"><a class="el" href="#a026c45ede0083887a832276356790fdd">cClaveOK</a> ()</td></tr>
+<tr class="memitem:afbb233de0c901a746b45b440e242a8c8" id="r_afbb233de0c901a746b45b440e242a8c8"><td class="memItemLeft">static bool&#160;</td><td class="memItemRight"><a class="el" href="#afbb233de0c901a746b45b440e242a8c8">cClaveMal</a> ()</td></tr>
+<tr class="memitem:a890f2974369f52f5195fd61402aa0a1a" id="r_a890f2974369f52f5195fd61402aa0a1a"><td class="memItemLeft">static bool&#160;</td><td class="memItemRight"><a class="el" href="#a890f2974369f52f5195fd61402aa0a1a">cFinClave</a> ()</td></tr>
+<tr class="memitem:a69e76c40e09c179820bed9bc5f9877b3" id="r_a69e76c40e09c179820bed9bc5f9877b3"><td class="memItemLeft">static bool&#160;</td><td class="memItemRight"><a class="el" href="#a69e76c40e09c179820bed9bc5f9877b3">cRequiereCambio</a> ()</td></tr>
+<tr class="memitem:a8fa1552d69c598d3e214b32dafee0694" id="r_a8fa1552d69c598d3e214b32dafee0694"><td class="memItemLeft">static bool&#160;</td><td class="memItemRight"><a class="el" href="#a8fa1552d69c598d3e214b32dafee0694">cSinCambio</a> ()</td></tr>
+<tr class="memitem:ac83131acfd03f2e52f57c3d1c7b7c5e9" id="r_ac83131acfd03f2e52f57c3d1c7b7c5e9"><td class="memItemLeft">static bool&#160;</td><td class="memItemRight"><a class="el" href="#ac83131acfd03f2e52f57c3d1c7b7c5e9">cCambioListo</a> ()</td></tr>
+<tr class="memitem:a1de30d9068eff0ddab7f335081373f14" id="r_a1de30d9068eff0ddab7f335081373f14"><td class="memItemLeft">static bool&#160;</td><td class="memItemRight"><a class="el" href="#a1de30d9068eff0ddab7f335081373f14">cFinCambio</a> ()</td></tr>
+<tr class="memitem:a6a3aec358d0793efaf14e1a6e7e78c55" id="r_a6a3aec358d0793efaf14e1a6e7e78c55"><td class="memItemLeft">static bool&#160;</td><td class="memItemRight"><a class="el" href="#a6a3aec358d0793efaf14e1a6e7e78c55">cFinAbierto</a> ()</td></tr>
+<tr class="memitem:aaca9c889321a94d90d9cd98af6d2e0ed" id="r_aaca9c889321a94d90d9cd98af6d2e0ed"><td class="memItemLeft">static bool&#160;</td><td class="memItemRight"><a class="el" href="#aaca9c889321a94d90d9cd98af6d2e0ed">cFinPuerta</a> ()</td></tr>
+<tr class="memitem:ae315f3b856865053f736658772350f9b" id="r_ae315f3b856865053f736658772350f9b"><td class="memItemLeft">static bool&#160;</td><td class="memItemRight"><a class="el" href="#ae315f3b856865053f736658772350f9b">cBloquear</a> ()</td></tr>
+<tr class="memitem:a991a37fbaa7c1caee7e88d48fd86a42e" id="r_a991a37fbaa7c1caee7e88d48fd86a42e"><td class="memItemLeft">static bool&#160;</td><td class="memItemRight"><a class="el" href="#a991a37fbaa7c1caee7e88d48fd86a42e">cReintentar</a> ()</td></tr>
+<tr class="memitem:abf8b21974e69bdc1c380929c6f5b0324" id="r_abf8b21974e69bdc1c380929c6f5b0324"><td class="memItemLeft">static bool&#160;</td><td class="memItemRight"><a class="el" href="#abf8b21974e69bdc1c380929c6f5b0324">cFinBloqueo</a> ()</td></tr>
+<tr class="memitem:abf3ba590b78048bc4af88369f9122e9a" id="r_abf3ba590b78048bc4af88369f9122e9a"><td class="memItemLeft">static bool&#160;</td><td class="memItemRight"><a class="el" href="#abf3ba590b78048bc4af88369f9122e9a">cFinAlarma</a> ()</td></tr>
+<tr class="memitem:abf3e8e22c19887014f5c907a337b717b" id="r_abf3e8e22c19887014f5c907a337b717b"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#abf3e8e22c19887014f5c907a337b717b">alEntrarComun</a> ()</td></tr>
+<tr class="memitem:abd48560b284c68284c8f59c0e8e1479a" id="r_abd48560b284c68284c8f59c0e8e1479a"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#abd48560b284c68284c8f59c0e8e1479a">entrarInicio</a> ()</td></tr>
+<tr class="memitem:a856709c67374a0765e1e3496a041980e" id="r_a856709c67374a0765e1e3496a041980e"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#a856709c67374a0765e1e3496a041980e">salirInicio</a> ()</td></tr>
+<tr class="memitem:a23e04593717d792556c99643ba5c15f3" id="r_a23e04593717d792556c99643ba5c15f3"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#a23e04593717d792556c99643ba5c15f3">entrarLectura</a> ()</td></tr>
+<tr class="memitem:a8b1a7ffa4bce155a0008e71affcb9fd5" id="r_a8b1a7ffa4bce155a0008e71affcb9fd5"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#a8b1a7ffa4bce155a0008e71affcb9fd5">entrarValidarClave</a> ()</td></tr>
+<tr class="memitem:a0e608f4f2eedc018f5e97ef435b80b21" id="r_a0e608f4f2eedc018f5e97ef435b80b21"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#a0e608f4f2eedc018f5e97ef435b80b21">salirValidarClave</a> ()</td></tr>
+<tr class="memitem:a097b5e4e999bc625133e40a41be330ff" id="r_a097b5e4e999bc625133e40a41be330ff"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#a097b5e4e999bc625133e40a41be330ff">entrarCargarPerfil</a> ()</td></tr>
+<tr class="memitem:a11a3ec96323cd6ac5fdec6d4878c0e05" id="r_a11a3ec96323cd6ac5fdec6d4878c0e05"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#a11a3ec96323cd6ac5fdec6d4878c0e05">entrarCambioClave</a> ()</td></tr>
+<tr class="memitem:a4b92a4927816cdf12b8e09edca905c89" id="r_a4b92a4927816cdf12b8e09edca905c89"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#a4b92a4927816cdf12b8e09edca905c89">salirCambioClave</a> ()</td></tr>
+<tr class="memitem:a395001601d0940b8816fd9a884d8991c" id="r_a395001601d0940b8816fd9a884d8991c"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#a395001601d0940b8816fd9a884d8991c">entrarAutorizado</a> ()</td></tr>
+<tr class="memitem:af5f2283da833868a72ee63736b462b39" id="r_af5f2283da833868a72ee63736b462b39"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#af5f2283da833868a72ee63736b462b39">salirAutorizado</a> ()</td></tr>
+<tr class="memitem:a9ef8212629f52ab4265f14c2f66ac205" id="r_a9ef8212629f52ab4265f14c2f66ac205"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#a9ef8212629f52ab4265f14c2f66ac205">entrarPuertaAbierta</a> ()</td></tr>
+<tr class="memitem:a8ea74135a464cae5e2b44da0dba98617" id="r_a8ea74135a464cae5e2b44da0dba98617"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#a8ea74135a464cae5e2b44da0dba98617">salirPuertaAbierta</a> ()</td></tr>
+<tr class="memitem:ac918c6e007d72f112b25a88fdb35f0e6" id="r_ac918c6e007d72f112b25a88fdb35f0e6"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#ac918c6e007d72f112b25a88fdb35f0e6">entrarAlarma</a> ()</td></tr>
+<tr class="memitem:a25265b48b37ca6272323b8d20b3df3b4" id="r_a25265b48b37ca6272323b8d20b3df3b4"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#a25265b48b37ca6272323b8d20b3df3b4">salirAlarma</a> ()</td></tr>
+<tr class="memitem:a094989d9cb8b8b317787af40d0ece25f" id="r_a094989d9cb8b8b317787af40d0ece25f"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#a094989d9cb8b8b317787af40d0ece25f">entrarIncorrecto</a> ()</td></tr>
+<tr class="memitem:afa9838b6927210907db98edd830e9e27" id="r_afa9838b6927210907db98edd830e9e27"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#afa9838b6927210907db98edd830e9e27">salirIncorrecto</a> ()</td></tr>
+<tr class="memitem:a4a265ea930e8f0c28f1e505c7bad685c" id="r_a4a265ea930e8f0c28f1e505c7bad685c"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#a4a265ea930e8f0c28f1e505c7bad685c">entrarBloqueado</a> ()</td></tr>
+<tr class="memitem:a8e8ec305ff5b8b975715a146ef9b589b" id="r_a8e8ec305ff5b8b975715a146ef9b589b"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#a8e8ec305ff5b8b975715a146ef9b589b">salirBloqueado</a> ()</td></tr>
+<tr class="memitem:aaadbe497ea1b1dfb5be550de8f0b80ad" id="r_aaadbe497ea1b1dfb5be550de8f0b80ad"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#aaadbe497ea1b1dfb5be550de8f0b80ad">iniciarFSM</a> ()</td></tr>
+<tr class="memdesc:aaadbe497ea1b1dfb5be550de8f0b80ad"><td class="mdescLeft">&#160;</td><td class="mdescRight">Crea los estados y transiciones y arranca en INICIO.  <br /></td></tr>
+<tr class="memitem:a4aae8aa0f4b9a32516ea974de6576b7d" id="r_a4aae8aa0f4b9a32516ea974de6576b7d"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a4aae8aa0f4b9a32516ea974de6576b7d">actualizarFSM</a> ()</td></tr>
+<tr class="memdesc:a4aae8aa0f4b9a32516ea974de6576b7d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Revisa si toca cambiar de estado.  <br /></td></tr>
+<tr class="memitem:ac15b29af004138c2c963bf39f96da2eb" id="r_ac15b29af004138c2c963bf39f96da2eb"><td class="memItemLeft">const char *&#160;</td><td class="memItemRight"><a class="el" href="#ac15b29af004138c2c963bf39f96da2eb">nombreEstado</a> ()</td></tr>
+<tr class="memdesc:ac15b29af004138c2c963bf39f96da2eb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Nombre del estado actual, para el monitor serie.  <br /></td></tr>
+<tr class="memitem:aa1f9f6d4427e660225ecfc3133d3ef3a" id="r_aa1f9f6d4427e660225ecfc3133d3ef3a"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#aa1f9f6d4427e660225ecfc3133d3ef3a">teclaClave</a> (char k)</td></tr>
+<tr class="memitem:a1eaabcc334e7edf3fe5b65affc5074c7" id="r_a1eaabcc334e7edf3fe5b65affc5074c7"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#a1eaabcc334e7edf3fe5b65affc5074c7">teclaCambio</a> (char k)</td></tr>
+<tr class="memitem:ae2566335c0e835b9dc7d9b4bc35e064c" id="r_ae2566335c0e835b9dc7d9b4bc35e064c"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ae2566335c0e835b9dc7d9b4bc35e064c">procesarTeclado</a> ()</td></tr>
+<tr class="memdesc:ae2566335c0e835b9dc7d9b4bc35e064c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Lee el teclado y procesa la tecla según el estado.  <br /></td></tr>
+<tr class="memitem:ab452bae6d32821bf61e6eaf4a477c89b" id="r_ab452bae6d32821bf61e6eaf4a477c89b"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#ab452bae6d32821bf61e6eaf4a477c89b">lineaAmbiente</a> (const char *cod)</td></tr>
+<tr class="memitem:aa7ba322849ba015ad0e952d6b59bfb26" id="r_aa7ba322849ba015ad0e952d6b59bfb26"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#aa7ba322849ba015ad0e952d6b59bfb26">actualizarPantalla</a> ()</td></tr>
+<tr class="memdesc:aa7ba322849ba015ad0e952d6b59bfb26"><td class="mdescLeft">&#160;</td><td class="mdescRight">Escribe en la pantalla lo que corresponde al estado actual (lo llama taskLCD).  <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
+Variables</h2></td></tr>
+<tr class="memitem:aba7294cca67dcb1876d319effac39ebf" id="r_aba7294cca67dcb1876d319effac39ebf"><td class="memItemLeft">static char&#160;</td><td class="memItemRight"><a class="el" href="#aba7294cca67dcb1876d319effac39ebf">teclas</a> [<a class="el" href="config_8h.html#a95543175f06a656d469694e2c346cef5">KEYPAD_FILAS</a>][<a class="el" href="config_8h.html#a0b395b6631681c13ed295e3c7ebad84e">KEYPAD_COLUMNAS</a>]</td></tr>
+<tr class="memitem:aaa28bed3d69a3e9fe3d0c0dfc37338a0" id="r_aaa28bed3d69a3e9fe3d0c0dfc37338a0"><td class="memItemLeft">static byte&#160;</td><td class="memItemRight"><a class="el" href="#aaa28bed3d69a3e9fe3d0c0dfc37338a0">filas</a> [<a class="el" href="config_8h.html#a95543175f06a656d469694e2c346cef5">KEYPAD_FILAS</a>] = {<a class="el" href="config_8h.html#afb2c90339375243282e4f293de7be83f">PINES_FILAS</a>[0], <a class="el" href="config_8h.html#afb2c90339375243282e4f293de7be83f">PINES_FILAS</a>[1], <a class="el" href="config_8h.html#afb2c90339375243282e4f293de7be83f">PINES_FILAS</a>[2], <a class="el" href="config_8h.html#afb2c90339375243282e4f293de7be83f">PINES_FILAS</a>[3]}</td></tr>
+<tr class="memitem:a68fb1ba1a80af14b313fefec64393561" id="r_a68fb1ba1a80af14b313fefec64393561"><td class="memItemLeft">static byte&#160;</td><td class="memItemRight"><a class="el" href="#a68fb1ba1a80af14b313fefec64393561">columnas</a> [<a class="el" href="config_8h.html#a0b395b6631681c13ed295e3c7ebad84e">KEYPAD_COLUMNAS</a>] = {<a class="el" href="config_8h.html#ab170d81c38737ceb52332d2d336ac8fc">PINES_COLUMNAS</a>[0], <a class="el" href="config_8h.html#ab170d81c38737ceb52332d2d336ac8fc">PINES_COLUMNAS</a>[1], <a class="el" href="config_8h.html#ab170d81c38737ceb52332d2d336ac8fc">PINES_COLUMNAS</a>[2], <a class="el" href="config_8h.html#ab170d81c38737ceb52332d2d336ac8fc">PINES_COLUMNAS</a>[3]}</td></tr>
+<tr class="memitem:a181e5da69b2ed859f2ab22a40e27ec4f" id="r_a181e5da69b2ed859f2ab22a40e27ec4f"><td class="memItemLeft">static const char *const&#160;</td><td class="memItemRight"><a class="el" href="#a181e5da69b2ed859f2ab22a40e27ec4f">NOMBRES</a> [<a class="el" href="fsm_8h.html#a9d4630b1e0c310d9b8c562abd8114c49ac29f43ff912d044fcae451aac2686636">NUM_ESTADOS</a>]</td></tr>
+<tr class="memitem:a24a544150a14ad774fb3a5b0b9af9a80" id="r_a24a544150a14ad774fb3a5b0b9af9a80"><td class="memItemLeft">static byte&#160;</td><td class="memItemRight"><a class="el" href="#a24a544150a14ad774fb3a5b0b9af9a80">uidActual</a> [4]</td></tr>
+<tr class="memitem:abf45c2cd62c49c948901282f98fd2bb3" id="r_abf45c2cd62c49c948901282f98fd2bb3"><td class="memItemLeft">static int8_t&#160;</td><td class="memItemRight"><a class="el" href="#abf45c2cd62c49c948901282f98fd2bb3">usuarioActual</a> = -1</td></tr>
+<tr class="memitem:ad41a97e45df306b96038a3ff9b4f3154" id="r_ad41a97e45df306b96038a3ff9b4f3154"><td class="memItemLeft">static uint8_t&#160;</td><td class="memItemRight"><a class="el" href="#ad41a97e45df306b96038a3ff9b4f3154">intentos</a> = 0</td></tr>
+<tr class="memitem:a2673c0b3f447d95dd2ce6abdbed2a92f" id="r_a2673c0b3f447d95dd2ce6abdbed2a92f"><td class="memItemLeft">static <a class="el" href="#a9112264cf2945573eb079b99e33c4ead">MotivoError</a>&#160;</td><td class="memItemRight"><a class="el" href="#a2673c0b3f447d95dd2ce6abdbed2a92f">motivoError</a> = <a class="el" href="#a9112264cf2945573eb079b99e33c4eada4641661ec79f9e62a54c1265a0e4ac12">ERR_CLAVE</a></td></tr>
+<tr class="memitem:ae417fb7c1962049626a50deb1ddb4ae1" id="r_ae417fb7c1962049626a50deb1ddb4ae1"><td class="memItemLeft">static <a class="el" href="#a9c6ad6598d18ce4c5c77e87397d893cb">MotivoAlarma</a>&#160;</td><td class="memItemRight"><a class="el" href="#ae417fb7c1962049626a50deb1ddb4ae1">motivoAlarma</a> = <a class="el" href="#a9c6ad6598d18ce4c5c77e87397d893cba8ffa42ee7e4fd87e1a86d3b6c62416da">ALR_INTRUSION</a></td></tr>
+<tr class="memitem:a4b35c9b4b2186a5ca710f32847b2c9f4" id="r_a4b35c9b4b2186a5ca710f32847b2c9f4"><td class="memItemLeft">static char&#160;</td><td class="memItemRight"><a class="el" href="#a4b35c9b4b2186a5ca710f32847b2c9f4">buffer</a> [<a class="el" href="config_8h.html#a1d758b733862eb7be18ec13c00972f82">CLAVE_MAX</a>+1]</td></tr>
+<tr class="memitem:aafdcaf1cb1b75b124c39ad710a0a8016" id="r_aafdcaf1cb1b75b124c39ad710a0a8016"><td class="memItemLeft">static uint8_t&#160;</td><td class="memItemRight"><a class="el" href="#aafdcaf1cb1b75b124c39ad710a0a8016">largo</a> = 0</td></tr>
+<tr class="memitem:ab63cb4b40f021642320aa1b4f857faaa" id="r_ab63cb4b40f021642320aa1b4f857faaa"><td class="memItemLeft">static char&#160;</td><td class="memItemRight"><a class="el" href="#ab63cb4b40f021642320aa1b4f857faaa">primeraNueva</a> [<a class="el" href="config_8h.html#a1d758b733862eb7be18ec13c00972f82">CLAVE_MAX</a>+1]</td></tr>
+<tr class="memitem:a0bda00aa24ba940a2c91f8e91dfe71c2" id="r_a0bda00aa24ba940a2c91f8e91dfe71c2"><td class="memItemLeft">static uint8_t&#160;</td><td class="memItemRight"><a class="el" href="#a0bda00aa24ba940a2c91f8e91dfe71c2">faseCambio</a> = 1</td></tr>
+<tr class="memitem:adc83013331e932e1560c819fa4d2c217" id="r_adc83013331e932e1560c819fa4d2c217"><td class="memItemLeft">static bool&#160;</td><td class="memItemRight"><a class="el" href="#adc83013331e932e1560c819fa4d2c217">rfidValida</a> = false</td></tr>
+<tr class="memitem:af6dd901892180ba9c6939f783b616181" id="r_af6dd901892180ba9c6939f783b616181"><td class="memItemLeft">static bool&#160;</td><td class="memItemRight"><a class="el" href="#af6dd901892180ba9c6939f783b616181">claveOK</a> = false</td></tr>
+<tr class="memitem:a189233b9b7a4ce1bd1b600fc033d4c13" id="r_a189233b9b7a4ce1bd1b600fc033d4c13"><td class="memItemLeft">static bool&#160;</td><td class="memItemRight"><a class="el" href="#a189233b9b7a4ce1bd1b600fc033d4c13">claveMal</a> = false</td></tr>
+<tr class="memitem:ad0569a67af88676e3f782e1040228260" id="r_ad0569a67af88676e3f782e1040228260"><td class="memItemLeft">static bool&#160;</td><td class="memItemRight"><a class="el" href="#ad0569a67af88676e3f782e1040228260">cancelar</a> = false</td></tr>
+<tr class="memitem:aac0de7755236dc9427ca9a4c5d113b00" id="r_aac0de7755236dc9427ca9a4c5d113b00"><td class="memItemLeft">static bool&#160;</td><td class="memItemRight"><a class="el" href="#aac0de7755236dc9427ca9a4c5d113b00">requiereCambio</a> = false</td></tr>
+<tr class="memitem:ad934e54c29bb46ad921b38d718bf02c8" id="r_ad934e54c29bb46ad921b38d718bf02c8"><td class="memItemLeft">static bool&#160;</td><td class="memItemRight"><a class="el" href="#ad934e54c29bb46ad921b38d718bf02c8">cambioListo</a> = false</td></tr>
+<tr class="memitem:a270e404197959031b77157a392533d74" id="r_a270e404197959031b77157a392533d74"><td class="memItemLeft">static const char *&#160;</td><td class="memItemRight"><a class="el" href="#a270e404197959031b77157a392533d74">aviso</a> = nullptr</td></tr>
+<tr class="memitem:a21102289b852e38e3bc03c009c65f510" id="r_a21102289b852e38e3bc03c009c65f510"><td class="memItemLeft">static unsigned long&#160;</td><td class="memItemRight"><a class="el" href="#a21102289b852e38e3bc03c009c65f510">avisoHasta</a> = 0</td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Descripción detallada</h2>
+<div class="textblock"><p>Implementación de la máquina de estados y del teclado. </p>
+
+<p class="definition">Definición en el archivo <a class="el" href="fsm_8cpp_source.html">fsm.cpp</a>.</p>
+</div><a name="doc-define-members" id="doc-define-members"></a><h2 id="header-doc-define-members" class="groupheader">Documentación de «define»</h2>
+<a id="ad950862c4c16e9cfe1e69d586427a937" name="ad950862c4c16e9cfe1e69d586427a937"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad950862c4c16e9cfe1e69d586427a937">&#9670;&#160;</a></span>NUM_TRANSICIONES</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define NUM_TRANSICIONES&#160;&#160;&#160;23</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="fsm_8cpp_source.html#l00029">29</a> del archivo <a class="el" href="fsm_8cpp_source.html">fsm.cpp</a>.</p>
+
+</div>
+</div>
+<a name="doc-enum-members" id="doc-enum-members"></a><h2 id="header-doc-enum-members" class="groupheader">Documentación de enumeraciones</h2>
+<a id="a9c6ad6598d18ce4c5c77e87397d893cb" name="a9c6ad6598d18ce4c5c77e87397d893cb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9c6ad6598d18ce4c5c77e87397d893cb">&#9670;&#160;</a></span>MotivoAlarma</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="#a9c6ad6598d18ce4c5c77e87397d893cb">MotivoAlarma</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<table class="fieldtable">
+<tr><th colspan="2">Valores de enumeraciones</th></tr><tr><td class="fieldname"><a id="a9c6ad6598d18ce4c5c77e87397d893cba8ffa42ee7e4fd87e1a86d3b6c62416da" name="a9c6ad6598d18ce4c5c77e87397d893cba8ffa42ee7e4fd87e1a86d3b6c62416da"></a>ALR_INTRUSION&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a9c6ad6598d18ce4c5c77e87397d893cbaa7a149913673e80cc20ebb17e74f8cff" name="a9c6ad6598d18ce4c5c77e87397d893cbaa7a149913673e80cc20ebb17e74f8cff"></a>ALR_RUIDO&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a9c6ad6598d18ce4c5c77e87397d893cbadd52116baa31a1ec96202c27a19c1690" name="a9c6ad6598d18ce4c5c77e87397d893cbadd52116baa31a1ec96202c27a19c1690"></a>ALR_PUERTA&#160;</td><td class="fielddoc"></td></tr>
+</table>
+
+<p class="definition">Definición en la línea <a class="el" href="fsm_8cpp_source.html#l00040">40</a> del archivo <a class="el" href="fsm_8cpp_source.html">fsm.cpp</a>.</p>
+
+</div>
+</div>
+<a id="a9112264cf2945573eb079b99e33c4ead" name="a9112264cf2945573eb079b99e33c4ead"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9112264cf2945573eb079b99e33c4ead">&#9670;&#160;</a></span>MotivoError</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="#a9112264cf2945573eb079b99e33c4ead">MotivoError</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<table class="fieldtable">
+<tr><th colspan="2">Valores de enumeraciones</th></tr><tr><td class="fieldname"><a id="a9112264cf2945573eb079b99e33c4eadabc63c75d9511272154da0b77d7f1dc7b" name="a9112264cf2945573eb079b99e33c4eadabc63c75d9511272154da0b77d7f1dc7b"></a>ERR_TARJETA&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a9112264cf2945573eb079b99e33c4eada6c5d360915b1ab603f87f43bf6c2f301" name="a9112264cf2945573eb079b99e33c4eada6c5d360915b1ab603f87f43bf6c2f301"></a>ERR_HORARIO&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a9112264cf2945573eb079b99e33c4eada4641661ec79f9e62a54c1265a0e4ac12" name="a9112264cf2945573eb079b99e33c4eada4641661ec79f9e62a54c1265a0e4ac12"></a>ERR_CLAVE&#160;</td><td class="fielddoc"></td></tr>
+</table>
+
+<p class="definition">Definición en la línea <a class="el" href="fsm_8cpp_source.html#l00039">39</a> del archivo <a class="el" href="fsm_8cpp_source.html">fsm.cpp</a>.</p>
+
+</div>
+</div>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Documentación de funciones</h2>
+<a id="a4aae8aa0f4b9a32516ea974de6576b7d" name="a4aae8aa0f4b9a32516ea974de6576b7d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4aae8aa0f4b9a32516ea974de6576b7d">&#9670;&#160;</a></span>actualizarFSM()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void actualizarFSM </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Revisa si toca cambiar de estado. </p>
+<p>Se llama en cada vuelta de <a class="el" href="main_8ino.html#afe461d27b9c48d5921c00d521181f12f" title="Ciclo principal: teclado, tareas y máquina de estados.">loop()</a>. </p>
+
+<p class="definition">Definición en la línea <a class="el" href="fsm_8cpp_source.html#l00330">330</a> del archivo <a class="el" href="fsm_8cpp_source.html">fsm.cpp</a>.</p>
+
+</div>
+</div>
+<a id="aa7ba322849ba015ad0e952d6b59bfb26" name="aa7ba322849ba015ad0e952d6b59bfb26"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa7ba322849ba015ad0e952d6b59bfb26">&#9670;&#160;</a></span>actualizarPantalla()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void actualizarPantalla </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Escribe en la pantalla lo que corresponde al estado actual (lo llama taskLCD). </p>
+
+<p class="definition">Definición en la línea <a class="el" href="fsm_8cpp_source.html#l00438">438</a> del archivo <a class="el" href="fsm_8cpp_source.html">fsm.cpp</a>.</p>
+
+</div>
+</div>
+<a id="abf3e8e22c19887014f5c907a337b717b" name="abf3e8e22c19887014f5c907a337b717b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abf3e8e22c19887014f5c907a337b717b">&#9670;&#160;</a></span>alEntrarComun()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void alEntrarComun </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="fsm_8cpp_source.html#l00112">112</a> del archivo <a class="el" href="fsm_8cpp_source.html">fsm.cpp</a>.</p>
+
+</div>
+</div>
+<a id="abd8b29858c9d9b8c53d57fd2a653a4ac" name="abd8b29858c9d9b8c53d57fd2a653a4ac"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abd8b29858c9d9b8c53d57fd2a653a4ac">&#9670;&#160;</a></span>borrarBuffer()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void borrarBuffer </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="fsm_8cpp_source.html#l00063">63</a> del archivo <a class="el" href="fsm_8cpp_source.html">fsm.cpp</a>.</p>
+
+</div>
+</div>
+<a id="ae315f3b856865053f736658772350f9b" name="ae315f3b856865053f736658772350f9b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae315f3b856865053f736658772350f9b">&#9670;&#160;</a></span>cBloquear()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool cBloquear </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="fsm_8cpp_source.html#l00105">105</a> del archivo <a class="el" href="fsm_8cpp_source.html">fsm.cpp</a>.</p>
+
+</div>
+</div>
+<a id="ac83131acfd03f2e52f57c3d1c7b7c5e9" name="ac83131acfd03f2e52f57c3d1c7b7c5e9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac83131acfd03f2e52f57c3d1c7b7c5e9">&#9670;&#160;</a></span>cCambioListo()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool cCambioListo </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="fsm_8cpp_source.html#l00097">97</a> del archivo <a class="el" href="fsm_8cpp_source.html">fsm.cpp</a>.</p>
+
+</div>
+</div>
+<a id="afbb233de0c901a746b45b440e242a8c8" name="afbb233de0c901a746b45b440e242a8c8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afbb233de0c901a746b45b440e242a8c8">&#9670;&#160;</a></span>cClaveMal()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool cClaveMal </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="fsm_8cpp_source.html#l00093">93</a> del archivo <a class="el" href="fsm_8cpp_source.html">fsm.cpp</a>.</p>
+
+</div>
+</div>
+<a id="a026c45ede0083887a832276356790fdd" name="a026c45ede0083887a832276356790fdd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a026c45ede0083887a832276356790fdd">&#9670;&#160;</a></span>cClaveOK()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool cClaveOK </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="fsm_8cpp_source.html#l00092">92</a> del archivo <a class="el" href="fsm_8cpp_source.html">fsm.cpp</a>.</p>
+
+</div>
+</div>
+<a id="a6a3aec358d0793efaf14e1a6e7e78c55" name="a6a3aec358d0793efaf14e1a6e7e78c55"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6a3aec358d0793efaf14e1a6e7e78c55">&#9670;&#160;</a></span>cFinAbierto()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool cFinAbierto </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="fsm_8cpp_source.html#l00099">99</a> del archivo <a class="el" href="fsm_8cpp_source.html">fsm.cpp</a>.</p>
+
+</div>
+</div>
+<a id="abf3ba590b78048bc4af88369f9122e9a" name="abf3ba590b78048bc4af88369f9122e9a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abf3ba590b78048bc4af88369f9122e9a">&#9670;&#160;</a></span>cFinAlarma()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool cFinAlarma </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="fsm_8cpp_source.html#l00108">108</a> del archivo <a class="el" href="fsm_8cpp_source.html">fsm.cpp</a>.</p>
+
+</div>
+</div>
+<a id="abf8b21974e69bdc1c380929c6f5b0324" name="abf8b21974e69bdc1c380929c6f5b0324"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abf8b21974e69bdc1c380929c6f5b0324">&#9670;&#160;</a></span>cFinBloqueo()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool cFinBloqueo </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="fsm_8cpp_source.html#l00107">107</a> del archivo <a class="el" href="fsm_8cpp_source.html">fsm.cpp</a>.</p>
+
+</div>
+</div>
+<a id="a1de30d9068eff0ddab7f335081373f14" name="a1de30d9068eff0ddab7f335081373f14"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1de30d9068eff0ddab7f335081373f14">&#9670;&#160;</a></span>cFinCambio()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool cFinCambio </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="fsm_8cpp_source.html#l00098">98</a> del archivo <a class="el" href="fsm_8cpp_source.html">fsm.cpp</a>.</p>
+
+</div>
+</div>
+<a id="a890f2974369f52f5195fd61402aa0a1a" name="a890f2974369f52f5195fd61402aa0a1a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a890f2974369f52f5195fd61402aa0a1a">&#9670;&#160;</a></span>cFinClave()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool cFinClave </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="fsm_8cpp_source.html#l00094">94</a> del archivo <a class="el" href="fsm_8cpp_source.html">fsm.cpp</a>.</p>
+
+</div>
+</div>
+<a id="aaca9c889321a94d90d9cd98af6d2e0ed" name="aaca9c889321a94d90d9cd98af6d2e0ed"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aaca9c889321a94d90d9cd98af6d2e0ed">&#9670;&#160;</a></span>cFinPuerta()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool cFinPuerta </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="fsm_8cpp_source.html#l00100">100</a> del archivo <a class="el" href="fsm_8cpp_source.html">fsm.cpp</a>.</p>
+
+</div>
+</div>
+<a id="a3fb1dfbb4f419e393d1aa379da19f1be" name="a3fb1dfbb4f419e393d1aa379da19f1be"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3fb1dfbb4f419e393d1aa379da19f1be">&#9670;&#160;</a></span>cGolpe()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool cGolpe </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="fsm_8cpp_source.html#l00084">84</a> del archivo <a class="el" href="fsm_8cpp_source.html">fsm.cpp</a>.</p>
+
+</div>
+</div>
+<a id="a94276fefd8b08ad5f4197d83cebabe15" name="a94276fefd8b08ad5f4197d83cebabe15"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a94276fefd8b08ad5f4197d83cebabe15">&#9670;&#160;</a></span>cIntrusion()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool cIntrusion </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="fsm_8cpp_source.html#l00078">78</a> del archivo <a class="el" href="fsm_8cpp_source.html">fsm.cpp</a>.</p>
+
+</div>
+</div>
+<a id="a54922f5b74b6c92f66564b3e8f87c444" name="a54922f5b74b6c92f66564b3e8f87c444"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a54922f5b74b6c92f66564b3e8f87c444">&#9670;&#160;</a></span>cPuertaAbierta()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool cPuertaAbierta </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="fsm_8cpp_source.html#l00075">75</a> del archivo <a class="el" href="fsm_8cpp_source.html">fsm.cpp</a>.</p>
+
+</div>
+</div>
+<a id="ad00b8ae427dfc0517d6950ca99350681" name="ad00b8ae427dfc0517d6950ca99350681"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad00b8ae427dfc0517d6950ca99350681">&#9670;&#160;</a></span>cPuertaCerrada()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool cPuertaCerrada </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="fsm_8cpp_source.html#l00083">83</a> del archivo <a class="el" href="fsm_8cpp_source.html">fsm.cpp</a>.</p>
+
+</div>
+</div>
+<a id="a991a37fbaa7c1caee7e88d48fd86a42e" name="a991a37fbaa7c1caee7e88d48fd86a42e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a991a37fbaa7c1caee7e88d48fd86a42e">&#9670;&#160;</a></span>cReintentar()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool cReintentar </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="fsm_8cpp_source.html#l00106">106</a> del archivo <a class="el" href="fsm_8cpp_source.html">fsm.cpp</a>.</p>
+
+</div>
+</div>
+<a id="a69e76c40e09c179820bed9bc5f9877b3" name="a69e76c40e09c179820bed9bc5f9877b3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a69e76c40e09c179820bed9bc5f9877b3">&#9670;&#160;</a></span>cRequiereCambio()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool cRequiereCambio </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="fsm_8cpp_source.html#l00095">95</a> del archivo <a class="el" href="fsm_8cpp_source.html">fsm.cpp</a>.</p>
+
+</div>
+</div>
+<a id="a8411cea428d5e1bebe5911bc839f4e63" name="a8411cea428d5e1bebe5911bc839f4e63"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8411cea428d5e1bebe5911bc839f4e63">&#9670;&#160;</a></span>cRfidInvalida()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool cRfidInvalida </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="fsm_8cpp_source.html#l00091">91</a> del archivo <a class="el" href="fsm_8cpp_source.html">fsm.cpp</a>.</p>
+
+</div>
+</div>
+<a id="a3595db12552a04d696cb588dcd230803" name="a3595db12552a04d696cb588dcd230803"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3595db12552a04d696cb588dcd230803">&#9670;&#160;</a></span>cRfidValida()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool cRfidValida </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="fsm_8cpp_source.html#l00090">90</a> del archivo <a class="el" href="fsm_8cpp_source.html">fsm.cpp</a>.</p>
+
+</div>
+</div>
+<a id="a8fa1552d69c598d3e214b32dafee0694" name="a8fa1552d69c598d3e214b32dafee0694"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8fa1552d69c598d3e214b32dafee0694">&#9670;&#160;</a></span>cSinCambio()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool cSinCambio </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="fsm_8cpp_source.html#l00096">96</a> del archivo <a class="el" href="fsm_8cpp_source.html">fsm.cpp</a>.</p>
+
+</div>
+</div>
+<a id="ac0cc9b504c5868f31ae79b4e907b45a4" name="ac0cc9b504c5868f31ae79b4e907b45a4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac0cc9b504c5868f31ae79b4e907b45a4">&#9670;&#160;</a></span>cTarjeta()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool cTarjeta </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="fsm_8cpp_source.html#l00089">89</a> del archivo <a class="el" href="fsm_8cpp_source.html">fsm.cpp</a>.</p>
+
+</div>
+</div>
+<a id="ac918c6e007d72f112b25a88fdb35f0e6" name="ac918c6e007d72f112b25a88fdb35f0e6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac918c6e007d72f112b25a88fdb35f0e6">&#9670;&#160;</a></span>entrarAlarma()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void entrarAlarma </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="fsm_8cpp_source.html#l00217">217</a> del archivo <a class="el" href="fsm_8cpp_source.html">fsm.cpp</a>.</p>
+
+</div>
+</div>
+<a id="a395001601d0940b8816fd9a884d8991c" name="a395001601d0940b8816fd9a884d8991c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a395001601d0940b8816fd9a884d8991c">&#9670;&#160;</a></span>entrarAutorizado()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void entrarAutorizado </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="fsm_8cpp_source.html#l00194">194</a> del archivo <a class="el" href="fsm_8cpp_source.html">fsm.cpp</a>.</p>
+
+</div>
+</div>
+<a id="a4a265ea930e8f0c28f1e505c7bad685c" name="a4a265ea930e8f0c28f1e505c7bad685c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4a265ea930e8f0c28f1e505c7bad685c">&#9670;&#160;</a></span>entrarBloqueado()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void entrarBloqueado </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="fsm_8cpp_source.html#l00243">243</a> del archivo <a class="el" href="fsm_8cpp_source.html">fsm.cpp</a>.</p>
+
+</div>
+</div>
+<a id="a11a3ec96323cd6ac5fdec6d4878c0e05" name="a11a3ec96323cd6ac5fdec6d4878c0e05"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a11a3ec96323cd6ac5fdec6d4878c0e05">&#9670;&#160;</a></span>entrarCambioClave()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void entrarCambioClave </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="fsm_8cpp_source.html#l00177">177</a> del archivo <a class="el" href="fsm_8cpp_source.html">fsm.cpp</a>.</p>
+
+</div>
+</div>
+<a id="a097b5e4e999bc625133e40a41be330ff" name="a097b5e4e999bc625133e40a41be330ff"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a097b5e4e999bc625133e40a41be330ff">&#9670;&#160;</a></span>entrarCargarPerfil()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void entrarCargarPerfil </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="fsm_8cpp_source.html#l00168">168</a> del archivo <a class="el" href="fsm_8cpp_source.html">fsm.cpp</a>.</p>
+
+</div>
+</div>
+<a id="a094989d9cb8b8b317787af40d0ece25f" name="a094989d9cb8b8b317787af40d0ece25f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a094989d9cb8b8b317787af40d0ece25f">&#9670;&#160;</a></span>entrarIncorrecto()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void entrarIncorrecto </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="fsm_8cpp_source.html#l00230">230</a> del archivo <a class="el" href="fsm_8cpp_source.html">fsm.cpp</a>.</p>
+
+</div>
+</div>
+<a id="abd48560b284c68284c8f59c0e8e1479a" name="abd48560b284c68284c8f59c0e8e1479a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abd48560b284c68284c8f59c0e8e1479a">&#9670;&#160;</a></span>entrarInicio()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void entrarInicio </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="fsm_8cpp_source.html#l00119">119</a> del archivo <a class="el" href="fsm_8cpp_source.html">fsm.cpp</a>.</p>
+
+</div>
+</div>
+<a id="a23e04593717d792556c99643ba5c15f3" name="a23e04593717d792556c99643ba5c15f3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a23e04593717d792556c99643ba5c15f3">&#9670;&#160;</a></span>entrarLectura()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void entrarLectura </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="fsm_8cpp_source.html#l00135">135</a> del archivo <a class="el" href="fsm_8cpp_source.html">fsm.cpp</a>.</p>
+
+</div>
+</div>
+<a id="a9ef8212629f52ab4265f14c2f66ac205" name="a9ef8212629f52ab4265f14c2f66ac205"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9ef8212629f52ab4265f14c2f66ac205">&#9670;&#160;</a></span>entrarPuertaAbierta()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void entrarPuertaAbierta </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="fsm_8cpp_source.html#l00206">206</a> del archivo <a class="el" href="fsm_8cpp_source.html">fsm.cpp</a>.</p>
+
+</div>
+</div>
+<a id="a8b1a7ffa4bce155a0008e71affcb9fd5" name="a8b1a7ffa4bce155a0008e71affcb9fd5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8b1a7ffa4bce155a0008e71affcb9fd5">&#9670;&#160;</a></span>entrarValidarClave()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void entrarValidarClave </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="fsm_8cpp_source.html#l00156">156</a> del archivo <a class="el" href="fsm_8cpp_source.html">fsm.cpp</a>.</p>
+
+</div>
+</div>
+<a id="a0b4e86e140a0852e95ef36627c74d1b6" name="a0b4e86e140a0852e95ef36627c74d1b6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0b4e86e140a0852e95ef36627c74d1b6">&#9670;&#160;</a></span>fsm()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">StateMachine fsm </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="fsm_8h.html#a9d4630b1e0c310d9b8c562abd8114c49ac29f43ff912d044fcae451aac2686636">NUM_ESTADOS</a></td>          <td class="paramname"><span class="paramname"><em></em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="#ad950862c4c16e9cfe1e69d586427a937">NUM_TRANSICIONES</a></td>          <td class="paramname"><span class="paramname"><em></em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="aaadbe497ea1b1dfb5be550de8f0b80ad" name="aaadbe497ea1b1dfb5be550de8f0b80ad"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aaadbe497ea1b1dfb5be550de8f0b80ad">&#9670;&#160;</a></span>iniciarFSM()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void iniciarFSM </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Crea los estados y transiciones y arranca en INICIO. </p>
+
+<p class="definition">Definición en la línea <a class="el" href="fsm_8cpp_source.html#l00260">260</a> del archivo <a class="el" href="fsm_8cpp_source.html">fsm.cpp</a>.</p>
+
+</div>
+</div>
+<a id="ab452bae6d32821bf61e6eaf4a477c89b" name="ab452bae6d32821bf61e6eaf4a477c89b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab452bae6d32821bf61e6eaf4a477c89b">&#9670;&#160;</a></span>lineaAmbiente()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void lineaAmbiente </td>
+          <td>(</td>
+          <td class="paramtype">const char *</td>          <td class="paramname"><span class="paramname"><em>cod</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="fsm_8cpp_source.html#l00430">430</a> del archivo <a class="el" href="fsm_8cpp_source.html">fsm.cpp</a>.</p>
+
+</div>
+</div>
+<a id="a385b2e2e7ebcc026889f959884b6d264" name="a385b2e2e7ebcc026889f959884b6d264"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a385b2e2e7ebcc026889f959884b6d264">&#9670;&#160;</a></span>mostrarAviso()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void mostrarAviso </td>
+          <td>(</td>
+          <td class="paramtype">const char *</td>          <td class="paramname"><span class="paramname"><em>texto</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="fsm_8cpp_source.html#l00068">68</a> del archivo <a class="el" href="fsm_8cpp_source.html">fsm.cpp</a>.</p>
+
+</div>
+</div>
+<a id="ac15b29af004138c2c963bf39f96da2eb" name="ac15b29af004138c2c963bf39f96da2eb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac15b29af004138c2c963bf39f96da2eb">&#9670;&#160;</a></span>nombreEstado()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const char * nombreEstado </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Nombre del estado actual, para el monitor serie. </p>
+
+<p class="definition">Definición en la línea <a class="el" href="fsm_8cpp_source.html#l00337">337</a> del archivo <a class="el" href="fsm_8cpp_source.html">fsm.cpp</a>.</p>
+
+</div>
+</div>
+<a id="ae2566335c0e835b9dc7d9b4bc35e064c" name="ae2566335c0e835b9dc7d9b4bc35e064c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae2566335c0e835b9dc7d9b4bc35e064c">&#9670;&#160;</a></span>procesarTeclado()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void procesarTeclado </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Lee el teclado y procesa la tecla según el estado. </p>
+<p>Se llama directamente en <a class="el" href="main_8ino.html#afe461d27b9c48d5921c00d521181f12f" title="Ciclo principal: teclado, tareas y máquina de estados.">loop()</a>: la librería Keypad no frena el programa y así no se pierde ninguna tecla. </p>
+
+<p class="definition">Definición en la línea <a class="el" href="fsm_8cpp_source.html#l00413">413</a> del archivo <a class="el" href="fsm_8cpp_source.html">fsm.cpp</a>.</p>
+
+</div>
+</div>
+<a id="a25265b48b37ca6272323b8d20b3df3b4" name="a25265b48b37ca6272323b8d20b3df3b4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a25265b48b37ca6272323b8d20b3df3b4">&#9670;&#160;</a></span>salirAlarma()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void salirAlarma </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="fsm_8cpp_source.html#l00223">223</a> del archivo <a class="el" href="fsm_8cpp_source.html">fsm.cpp</a>.</p>
+
+</div>
+</div>
+<a id="af5f2283da833868a72ee63736b462b39" name="af5f2283da833868a72ee63736b462b39"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af5f2283da833868a72ee63736b462b39">&#9670;&#160;</a></span>salirAutorizado()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void salirAutorizado </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="fsm_8cpp_source.html#l00202">202</a> del archivo <a class="el" href="fsm_8cpp_source.html">fsm.cpp</a>.</p>
+
+</div>
+</div>
+<a id="a8e8ec305ff5b8b975715a146ef9b589b" name="a8e8ec305ff5b8b975715a146ef9b589b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8e8ec305ff5b8b975715a146ef9b589b">&#9670;&#160;</a></span>salirBloqueado()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void salirBloqueado </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="fsm_8cpp_source.html#l00250">250</a> del archivo <a class="el" href="fsm_8cpp_source.html">fsm.cpp</a>.</p>
+
+</div>
+</div>
+<a id="a4b92a4927816cdf12b8e09edca905c89" name="a4b92a4927816cdf12b8e09edca905c89"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4b92a4927816cdf12b8e09edca905c89">&#9670;&#160;</a></span>salirCambioClave()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void salirCambioClave </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="fsm_8cpp_source.html#l00187">187</a> del archivo <a class="el" href="fsm_8cpp_source.html">fsm.cpp</a>.</p>
+
+</div>
+</div>
+<a id="afa9838b6927210907db98edd830e9e27" name="afa9838b6927210907db98edd830e9e27"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afa9838b6927210907db98edd830e9e27">&#9670;&#160;</a></span>salirIncorrecto()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void salirIncorrecto </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="fsm_8cpp_source.html#l00238">238</a> del archivo <a class="el" href="fsm_8cpp_source.html">fsm.cpp</a>.</p>
+
+</div>
+</div>
+<a id="a856709c67374a0765e1e3496a041980e" name="a856709c67374a0765e1e3496a041980e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a856709c67374a0765e1e3496a041980e">&#9670;&#160;</a></span>salirInicio()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void salirInicio </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="fsm_8cpp_source.html#l00130">130</a> del archivo <a class="el" href="fsm_8cpp_source.html">fsm.cpp</a>.</p>
+
+</div>
+</div>
+<a id="a8ea74135a464cae5e2b44da0dba98617" name="a8ea74135a464cae5e2b44da0dba98617"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8ea74135a464cae5e2b44da0dba98617">&#9670;&#160;</a></span>salirPuertaAbierta()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void salirPuertaAbierta </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="fsm_8cpp_source.html#l00212">212</a> del archivo <a class="el" href="fsm_8cpp_source.html">fsm.cpp</a>.</p>
+
+</div>
+</div>
+<a id="a0e608f4f2eedc018f5e97ef435b80b21" name="a0e608f4f2eedc018f5e97ef435b80b21"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0e608f4f2eedc018f5e97ef435b80b21">&#9670;&#160;</a></span>salirValidarClave()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void salirValidarClave </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="fsm_8cpp_source.html#l00163">163</a> del archivo <a class="el" href="fsm_8cpp_source.html">fsm.cpp</a>.</p>
+
+</div>
+</div>
+<a id="a1eaabcc334e7edf3fe5b65affc5074c7" name="a1eaabcc334e7edf3fe5b65affc5074c7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1eaabcc334e7edf3fe5b65affc5074c7">&#9670;&#160;</a></span>teclaCambio()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void teclaCambio </td>
+          <td>(</td>
+          <td class="paramtype">char</td>          <td class="paramname"><span class="paramname"><em>k</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="fsm_8cpp_source.html#l00373">373</a> del archivo <a class="el" href="fsm_8cpp_source.html">fsm.cpp</a>.</p>
+
+</div>
+</div>
+<a id="aa1f9f6d4427e660225ecfc3133d3ef3a" name="aa1f9f6d4427e660225ecfc3133d3ef3a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa1f9f6d4427e660225ecfc3133d3ef3a">&#9670;&#160;</a></span>teclaClave()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void teclaClave </td>
+          <td>(</td>
+          <td class="paramtype">char</td>          <td class="paramname"><span class="paramname"><em>k</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="fsm_8cpp_source.html#l00343">343</a> del archivo <a class="el" href="fsm_8cpp_source.html">fsm.cpp</a>.</p>
+
+</div>
+</div>
+<a id="a5e8c3adb73e5c51c621e45773efd54b6" name="a5e8c3adb73e5c51c621e45773efd54b6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5e8c3adb73e5c51c621e45773efd54b6">&#9670;&#160;</a></span>teclado()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">Keypad teclado </td>
+          <td>(</td>
+          <td class="paramtype">makeKeymap(<a class="el" href="#aba7294cca67dcb1876d319effac39ebf">teclas</a>)</td>          <td class="paramname"><span class="paramname"><em></em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="#aaa28bed3d69a3e9fe3d0c0dfc37338a0">filas</a></td>          <td class="paramname"><span class="paramname"><em></em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="#a68fb1ba1a80af14b313fefec64393561">columnas</a></td>          <td class="paramname"><span class="paramname"><em></em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="config_8h.html#a95543175f06a656d469694e2c346cef5">KEYPAD_FILAS</a></td>          <td class="paramname"><span class="paramname"><em></em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="config_8h.html#a0b395b6631681c13ed295e3c7ebad84e">KEYPAD_COLUMNAS</a></td>          <td class="paramname"><span class="paramname"><em></em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a name="doc-var-members" id="doc-var-members"></a><h2 id="header-doc-var-members" class="groupheader">Documentación de variables</h2>
+<a id="a270e404197959031b77157a392533d74" name="a270e404197959031b77157a392533d74"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a270e404197959031b77157a392533d74">&#9670;&#160;</a></span>aviso</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const char* aviso = nullptr</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="fsm_8cpp_source.html#l00060">60</a> del archivo <a class="el" href="fsm_8cpp_source.html">fsm.cpp</a>.</p>
+
+</div>
+</div>
+<a id="a21102289b852e38e3bc03c009c65f510" name="a21102289b852e38e3bc03c009c65f510"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a21102289b852e38e3bc03c009c65f510">&#9670;&#160;</a></span>avisoHasta</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">unsigned long avisoHasta = 0</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="fsm_8cpp_source.html#l00061">61</a> del archivo <a class="el" href="fsm_8cpp_source.html">fsm.cpp</a>.</p>
+
+</div>
+</div>
+<a id="a4b35c9b4b2186a5ca710f32847b2c9f4" name="a4b35c9b4b2186a5ca710f32847b2c9f4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4b35c9b4b2186a5ca710f32847b2c9f4">&#9670;&#160;</a></span>buffer</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">char buffer[<a class="el" href="config_8h.html#a1d758b733862eb7be18ec13c00972f82">CLAVE_MAX</a>+1]</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="fsm_8cpp_source.html#l00048">48</a> del archivo <a class="el" href="fsm_8cpp_source.html">fsm.cpp</a>.</p>
+
+</div>
+</div>
+<a id="ad934e54c29bb46ad921b38d718bf02c8" name="ad934e54c29bb46ad921b38d718bf02c8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad934e54c29bb46ad921b38d718bf02c8">&#9670;&#160;</a></span>cambioListo</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool cambioListo = false</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="fsm_8cpp_source.html#l00058">58</a> del archivo <a class="el" href="fsm_8cpp_source.html">fsm.cpp</a>.</p>
+
+</div>
+</div>
+<a id="ad0569a67af88676e3f782e1040228260" name="ad0569a67af88676e3f782e1040228260"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad0569a67af88676e3f782e1040228260">&#9670;&#160;</a></span>cancelar</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool cancelar = false</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="fsm_8cpp_source.html#l00056">56</a> del archivo <a class="el" href="fsm_8cpp_source.html">fsm.cpp</a>.</p>
+
+</div>
+</div>
+<a id="a189233b9b7a4ce1bd1b600fc033d4c13" name="a189233b9b7a4ce1bd1b600fc033d4c13"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a189233b9b7a4ce1bd1b600fc033d4c13">&#9670;&#160;</a></span>claveMal</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool claveMal = false</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="fsm_8cpp_source.html#l00055">55</a> del archivo <a class="el" href="fsm_8cpp_source.html">fsm.cpp</a>.</p>
+
+</div>
+</div>
+<a id="af6dd901892180ba9c6939f783b616181" name="af6dd901892180ba9c6939f783b616181"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af6dd901892180ba9c6939f783b616181">&#9670;&#160;</a></span>claveOK</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool claveOK = false</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="fsm_8cpp_source.html#l00054">54</a> del archivo <a class="el" href="fsm_8cpp_source.html">fsm.cpp</a>.</p>
+
+</div>
+</div>
+<a id="a68fb1ba1a80af14b313fefec64393561" name="a68fb1ba1a80af14b313fefec64393561"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a68fb1ba1a80af14b313fefec64393561">&#9670;&#160;</a></span>columnas</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">byte columnas[<a class="el" href="config_8h.html#a0b395b6631681c13ed295e3c7ebad84e">KEYPAD_COLUMNAS</a>] = {<a class="el" href="config_8h.html#ab170d81c38737ceb52332d2d336ac8fc">PINES_COLUMNAS</a>[0], <a class="el" href="config_8h.html#ab170d81c38737ceb52332d2d336ac8fc">PINES_COLUMNAS</a>[1], <a class="el" href="config_8h.html#ab170d81c38737ceb52332d2d336ac8fc">PINES_COLUMNAS</a>[2], <a class="el" href="config_8h.html#ab170d81c38737ceb52332d2d336ac8fc">PINES_COLUMNAS</a>[3]}</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="fsm_8cpp_source.html#l00024">24</a> del archivo <a class="el" href="fsm_8cpp_source.html">fsm.cpp</a>.</p>
+
+</div>
+</div>
+<a id="a0bda00aa24ba940a2c91f8e91dfe71c2" name="a0bda00aa24ba940a2c91f8e91dfe71c2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0bda00aa24ba940a2c91f8e91dfe71c2">&#9670;&#160;</a></span>faseCambio</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint8_t faseCambio = 1</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="fsm_8cpp_source.html#l00051">51</a> del archivo <a class="el" href="fsm_8cpp_source.html">fsm.cpp</a>.</p>
+
+</div>
+</div>
+<a id="aaa28bed3d69a3e9fe3d0c0dfc37338a0" name="aaa28bed3d69a3e9fe3d0c0dfc37338a0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aaa28bed3d69a3e9fe3d0c0dfc37338a0">&#9670;&#160;</a></span>filas</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">byte filas[<a class="el" href="config_8h.html#a95543175f06a656d469694e2c346cef5">KEYPAD_FILAS</a>] = {<a class="el" href="config_8h.html#afb2c90339375243282e4f293de7be83f">PINES_FILAS</a>[0], <a class="el" href="config_8h.html#afb2c90339375243282e4f293de7be83f">PINES_FILAS</a>[1], <a class="el" href="config_8h.html#afb2c90339375243282e4f293de7be83f">PINES_FILAS</a>[2], <a class="el" href="config_8h.html#afb2c90339375243282e4f293de7be83f">PINES_FILAS</a>[3]}</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="fsm_8cpp_source.html#l00023">23</a> del archivo <a class="el" href="fsm_8cpp_source.html">fsm.cpp</a>.</p>
+
+</div>
+</div>
+<a id="ad41a97e45df306b96038a3ff9b4f3154" name="ad41a97e45df306b96038a3ff9b4f3154"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad41a97e45df306b96038a3ff9b4f3154">&#9670;&#160;</a></span>intentos</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint8_t intentos = 0</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="fsm_8cpp_source.html#l00044">44</a> del archivo <a class="el" href="fsm_8cpp_source.html">fsm.cpp</a>.</p>
+
+</div>
+</div>
+<a id="aafdcaf1cb1b75b124c39ad710a0a8016" name="aafdcaf1cb1b75b124c39ad710a0a8016"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aafdcaf1cb1b75b124c39ad710a0a8016">&#9670;&#160;</a></span>largo</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint8_t largo = 0</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="fsm_8cpp_source.html#l00049">49</a> del archivo <a class="el" href="fsm_8cpp_source.html">fsm.cpp</a>.</p>
+
+</div>
+</div>
+<a id="ae417fb7c1962049626a50deb1ddb4ae1" name="ae417fb7c1962049626a50deb1ddb4ae1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae417fb7c1962049626a50deb1ddb4ae1">&#9670;&#160;</a></span>motivoAlarma</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#a9c6ad6598d18ce4c5c77e87397d893cb">MotivoAlarma</a> motivoAlarma = <a class="el" href="#a9c6ad6598d18ce4c5c77e87397d893cba8ffa42ee7e4fd87e1a86d3b6c62416da">ALR_INTRUSION</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="fsm_8cpp_source.html#l00046">46</a> del archivo <a class="el" href="fsm_8cpp_source.html">fsm.cpp</a>.</p>
+
+</div>
+</div>
+<a id="a2673c0b3f447d95dd2ce6abdbed2a92f" name="a2673c0b3f447d95dd2ce6abdbed2a92f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2673c0b3f447d95dd2ce6abdbed2a92f">&#9670;&#160;</a></span>motivoError</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#a9112264cf2945573eb079b99e33c4ead">MotivoError</a> motivoError = <a class="el" href="#a9112264cf2945573eb079b99e33c4eada4641661ec79f9e62a54c1265a0e4ac12">ERR_CLAVE</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="fsm_8cpp_source.html#l00045">45</a> del archivo <a class="el" href="fsm_8cpp_source.html">fsm.cpp</a>.</p>
+
+</div>
+</div>
+<a id="a181e5da69b2ed859f2ab22a40e27ec4f" name="a181e5da69b2ed859f2ab22a40e27ec4f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a181e5da69b2ed859f2ab22a40e27ec4f">&#9670;&#160;</a></span>NOMBRES</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const char* const NOMBRES[<a class="el" href="fsm_8h.html#a9d4630b1e0c310d9b8c562abd8114c49ac29f43ff912d044fcae451aac2686636">NUM_ESTADOS</a>]</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<b>Valor inicial:</b><div class="fragment"><div class="line">                                = {</div>
+<div class="line">  <span class="stringliteral">&quot;INICIO&quot;</span>, <span class="stringliteral">&quot;LECTURA_RFID&quot;</span>, <span class="stringliteral">&quot;VALIDAR_CLAVE&quot;</span>, <span class="stringliteral">&quot;CARGAR_PERFIL&quot;</span>, <span class="stringliteral">&quot;AUTORIZADO&quot;</span>,</div>
+<div class="line">  <span class="stringliteral">&quot;PUERTA_ABIERTA&quot;</span>, <span class="stringliteral">&quot;ALARMA&quot;</span>, <span class="stringliteral">&quot;INCORRECTO&quot;</span>, <span class="stringliteral">&quot;BLOQUEADO&quot;</span>, <span class="stringliteral">&quot;CAMBIO_CLAVE&quot;</span></div>
+<div class="line">}</div>
+</div><!-- fragment -->
+<p class="definition">Definición en la línea <a class="el" href="fsm_8cpp_source.html#l00032">32</a> del archivo <a class="el" href="fsm_8cpp_source.html">fsm.cpp</a>.</p>
+
+</div>
+</div>
+<a id="ab63cb4b40f021642320aa1b4f857faaa" name="ab63cb4b40f021642320aa1b4f857faaa"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab63cb4b40f021642320aa1b4f857faaa">&#9670;&#160;</a></span>primeraNueva</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">char primeraNueva[<a class="el" href="config_8h.html#a1d758b733862eb7be18ec13c00972f82">CLAVE_MAX</a>+1]</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="fsm_8cpp_source.html#l00050">50</a> del archivo <a class="el" href="fsm_8cpp_source.html">fsm.cpp</a>.</p>
+
+</div>
+</div>
+<a id="aac0de7755236dc9427ca9a4c5d113b00" name="aac0de7755236dc9427ca9a4c5d113b00"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aac0de7755236dc9427ca9a4c5d113b00">&#9670;&#160;</a></span>requiereCambio</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool requiereCambio = false</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="fsm_8cpp_source.html#l00057">57</a> del archivo <a class="el" href="fsm_8cpp_source.html">fsm.cpp</a>.</p>
+
+</div>
+</div>
+<a id="adc83013331e932e1560c819fa4d2c217" name="adc83013331e932e1560c819fa4d2c217"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adc83013331e932e1560c819fa4d2c217">&#9670;&#160;</a></span>rfidValida</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool rfidValida = false</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="fsm_8cpp_source.html#l00053">53</a> del archivo <a class="el" href="fsm_8cpp_source.html">fsm.cpp</a>.</p>
+
+</div>
+</div>
+<a id="aba7294cca67dcb1876d319effac39ebf" name="aba7294cca67dcb1876d319effac39ebf"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aba7294cca67dcb1876d319effac39ebf">&#9670;&#160;</a></span>teclas</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">char teclas[<a class="el" href="config_8h.html#a95543175f06a656d469694e2c346cef5">KEYPAD_FILAS</a>][<a class="el" href="config_8h.html#a0b395b6631681c13ed295e3c7ebad84e">KEYPAD_COLUMNAS</a>]</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<b>Valor inicial:</b><div class="fragment"><div class="line">                   = {</div>
+<div class="line">  {<span class="charliteral">&#39;1&#39;</span>, <span class="charliteral">&#39;2&#39;</span>, <span class="charliteral">&#39;3&#39;</span>, <span class="charliteral">&#39;A&#39;</span>},</div>
+<div class="line">  {<span class="charliteral">&#39;4&#39;</span>, <span class="charliteral">&#39;5&#39;</span>, <span class="charliteral">&#39;6&#39;</span>, <span class="charliteral">&#39;B&#39;</span>},</div>
+<div class="line">  {<span class="charliteral">&#39;7&#39;</span>, <span class="charliteral">&#39;8&#39;</span>, <span class="charliteral">&#39;9&#39;</span>, <span class="charliteral">&#39;C&#39;</span>},</div>
+<div class="line">  {<span class="charliteral">&#39;*&#39;</span>, <span class="charliteral">&#39;0&#39;</span>, <span class="charliteral">&#39;#&#39;</span>, <span class="charliteral">&#39;D&#39;</span>}</div>
+<div class="line">}</div>
+</div><!-- fragment -->
+<p class="definition">Definición en la línea <a class="el" href="fsm_8cpp_source.html#l00016">16</a> del archivo <a class="el" href="fsm_8cpp_source.html">fsm.cpp</a>.</p>
+
+</div>
+</div>
+<a id="a24a544150a14ad774fb3a5b0b9af9a80" name="a24a544150a14ad774fb3a5b0b9af9a80"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a24a544150a14ad774fb3a5b0b9af9a80">&#9670;&#160;</a></span>uidActual</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">byte uidActual[4]</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="fsm_8cpp_source.html#l00042">42</a> del archivo <a class="el" href="fsm_8cpp_source.html">fsm.cpp</a>.</p>
+
+</div>
+</div>
+<a id="abf45c2cd62c49c948901282f98fd2bb3" name="abf45c2cd62c49c948901282f98fd2bb3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abf45c2cd62c49c948901282f98fd2bb3">&#9670;&#160;</a></span>usuarioActual</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int8_t usuarioActual = -1</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="fsm_8cpp_source.html#l00043">43</a> del archivo <a class="el" href="fsm_8cpp_source.html">fsm.cpp</a>.</p>
+
+</div>
+</div>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="fsm_8cpp.html">fsm.cpp</a></li>
+    <li class="footer">Generado por <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>
