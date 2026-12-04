@@ -95,12 +95,12 @@ void mostrarClave(const char *prefijo, uint8_t n) {
   escribirLinea(1, buf);
 }
 
-void mostrarConfort(float pmv, const char *luz) {
+void mostrarConfort(float pmv, float ppd) {
   char sP[6];
   dtostrf(pmv, 4, 1, sP);
   // dtostrf no pone el "+" en positivos; lo agregamos para que se lea "PMV+0.3".
   char buf[LCD_COLUMNAS + 1];
-  snprintf(buf, sizeof(buf), "PMV%s%s Luz %s", (pmv >= 0 ? "+" : ""), sP + (sP[0] == ' ' ? 1 : 0), luz);
+  snprintf(buf, sizeof(buf), "PMV%s%s PPD %d%%", (pmv >= 0 ? "+" : ""), sP + (sP[0] == ' ' ? 1 : 0), (int)(ppd + 0.5f));
   escribirLinea(1, buf);
 }
 

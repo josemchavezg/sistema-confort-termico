@@ -54,15 +54,20 @@ float humedadMedia()      { return hayDatosDHT() ? hums.mean()  : NAN; }
 // ---------------- Luz ----------------
 
 void leerLuz() {
-  luz.push(analogRead(PIN_LUZ));
+  int v = analogRead(PIN_LUZ);
+#if LUZ_INVERTIDA
+  v = 1023 - v;   // El módulo entrega LOW con luz: se invierte para que más luz = número mayor
+#endif
+  luz.push(v);
 }
 
 const char *nivelLuz() {
   if (luz.getCount() == 0) return "--";
   float m = luz.mean();
-  if (m < LUZ_BAJA) return "Baja";
-  if (m > LUZ_ALTA) return "Alta";
-  return "OK";
+  if (m < LUZ_POCA)  return "Poca";
+  if (m < LUZ_TENUE) return "Tenue";
+  if (m <= LUZ_ALTA) return "Normal";
+  return "Alta";
 }
 
 // ---------------- Micrófono ----------------

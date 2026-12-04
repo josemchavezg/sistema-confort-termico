@@ -153,20 +153,24 @@ static void tareaConfort() {
   ppd = calcularPPD(pmv);
   controlarVentilador(pmv, ingresos);
 
-  // Alarma A6: PMV fuera de ±PMV_ALERTA durante T_ALERTA
+  // Alarma A6:
+  //  - "CALOR!" en cuanto la temperatura promedio llega a TEMP_CALOR.
+  //  - "FRIO!" si el PMV queda por debajo de -PMV_ALERTA durante T_ALERTA.
   unsigned long ahora = millis();
-  if (!isnan(pmv) && fabs(pmv) > PMV_ALERTA) {
+  if (t >= TEMP_CALOR) {
+    alerta = "CALOR!";
+    fueraDeRangoDesde = 0;
+  } else if (!isnan(pmv) && pmv < -PMV_ALERTA) {
     if (fueraDeRangoDesde == 0) fueraDeRangoDesde = ahora;
-    if (ahora - fueraDeRangoDesde >= T_ALERTA) {
-      alerta = (pmv > 0) ? "CALOR!" : "FRIO!";
-      if (modoParpadeo == PARPADEO_NADA && ahora - ultimoPitidoAlerta >= P_PITIDO_ALERTA) {
-        pitido();
-        ultimoPitidoAlerta = ahora;
-      }
-    }
+    alerta = (ahora - fueraDeRangoDesde >= T_ALERTA) ? "FRIO!" : nullptr;
   } else {
     fueraDeRangoDesde = 0;
     alerta = nullptr;
+  }
+  // Mientras haya alerta, un pitido cada P_PITIDO_ALERTA (si no está sonando la alarma)
+  if (alerta != nullptr && modoParpadeo == PARPADEO_NADA && ahora - ultimoPitidoAlerta >= P_PITIDO_ALERTA) {
+    pitido();
+    ultimoPitidoAlerta = ahora;
   }
 
   // Registro por Serial (útil para las pruebas 13, 14 y 15)

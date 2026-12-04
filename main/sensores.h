@@ -38,7 +38,10 @@ float humedadMedia();
 /** @brief Lee el sensor de luz y lo agrega a su promedio. */
 void leerLuz();
 
-/** @brief Nivel de luz según el promedio: "Baja", "OK" o "Alta". */
+/**
+ * @brief Nivel de luz según el promedio de las últimas 20 lecturas.
+ * @return "Poca", "Tenue", "Normal" o "Alta" (umbrales LUZ_POCA, LUZ_TENUE y LUZ_ALTA).
+ */
 const char *nivelLuz();
 
 // ---------------- Micrófono ----------------

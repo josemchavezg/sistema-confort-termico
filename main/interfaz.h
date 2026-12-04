@@ -64,11 +64,11 @@ void mostrarCuenta(const char *msg, uint8_t seg);
 void mostrarClave(const char *prefijo, uint8_t n);
 
 /**
- * @brief Escribe en la línea 2 el PMV y el nivel de luz: "PMV+0.3 Luz OK".
+ * @brief Escribe en la línea 2 el PMV y el PPD: "PMV+0.3 PPD 7%".
  * @param pmv Índice PMV calculado.
- * @param luz Texto corto del nivel de luz ("OK", "Baja", "Alta").
+ * @param ppd Porcentaje estimado de inconformes.
  */
-void mostrarConfort(float pmv, const char *luz);
+void mostrarConfort(float pmv, float ppd);
 
 /**
  * @brief Borra la pantalla. Usar solo al cambiar de estado, para que no parpadee.

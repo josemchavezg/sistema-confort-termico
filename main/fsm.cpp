@@ -442,16 +442,19 @@ void actualizarPantalla() {
   switch (fsm.GetState()) {
     case S0_INICIO: {
       lineaAmbiente("IDLE");
-      // La línea 2 alterna cada 3 s entre el mensaje y el confort (y la alerta, si la hay)
+      // La línea 2 rota cada 3 s: mensaje, confort, luz (y la alerta, si la hay)
       const char *alerta = alertaAmbiente();
-      uint8_t opciones = alerta ? 3 : 2;
+      uint8_t opciones = alerta ? 4 : 3;
       uint8_t turno = (millis() / 3000) % opciones;
       if (turno == 0) {
         mostrarMensaje("Acerque tarjeta");
       } else if (turno == 1) {
         float p = pmvActual();
         if (isnan(p)) mostrarMensaje("PMV --");
-        else mostrarConfort(p, nivelLuz());
+        else mostrarConfort(p, ppdActual());
+      } else if (turno == 2) {
+        snprintf(texto, sizeof(texto), "Luz: %s", nivelLuz());
+        mostrarMensaje(texto);
       } else {
         mostrarMensaje(alerta);
       }
